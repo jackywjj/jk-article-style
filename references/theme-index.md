@@ -1,0 +1,56 @@
+# 公众号排版主题索引
+
+16 套主题按读者需要完成的阅读任务分类，均可按主题名调用。建议字数按中文正文估算，图注、表格和代码另计。目录识别色用于辅助选型，正文配色按主题组件。启用行内背景强调时使用各主题的关键词浅底。
+
+[样张画廊](../article-style-demo/index.html) · [统一预览与属性对照](../article-style-demo/all-theme-preview.html) · [公众号文章排版规范](../docs/公众号文章排版规范.md)
+
+## 叙事与细读
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 云白书页 | 读书栏目、长文阅读栏目 | 书评、读书札记、人文随笔 | 由一个细节入题 → 展开读感 → 回到主题 | 1,400–3,200 | `#455447` ／ `#E5DED2` | 暖砂白 `#D2C1A2` | [组件与规范](cloud-white-page.md) · [原始样张](../article-style-demo/cloud-white-page-preview.html) |
+| 暖棕副刊 | 人物访谈、媒体副刊、机构故事 | 人物特写、故事型书评、纪实随笔 | 现场入场 → 按片段叙事 → 插入原声 → 首尾照应 | 1,800–4,200 | `#69483B` ／ `#EAD9CD` | 烘焙棕 `#8A4D2A` | [组件库（27）](theme-mocha-edition.md) · [样张](../article-style-demo/theme-previews/theme-mocha-edition.html) |
+| 墨笺小集 | 古典阅读、博物馆导读、文本研读 | 诗文导读、文献释读、展品题记 | 原文先行 → 逐句释义 → 旁批对读 → 题跋收束 | 700–2,200 | `#2F463A` ／ `#EDE1C5` | 松墨绿 `#12392C` | [组件库（24）](theme-ink-annotations.md) · [样张](../article-style-demo/theme-previews/theme-ink-annotations.html) |
+
+## 影像与展陈
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 图记 | 自然观察、摄影专栏、展览与街区采风 | 自然特写、摄影图文、展览纪行 | 首图与图注 → 居中短题 → 图组与观察短记 → 尾图 | 350–1,300 | 叶光 `#054204` ／ `#E5F1C8`；雾蓝 `#375C62` ／ `#DCEAE6` | 透光叶绿 `#79B425`；雾海蓝 `#6BA9D1` | [共用骨架与两份样张](theme-photo-notes.md) · [叶光一键复制](../article-style-demo/leaflight-photo-notes-copy.html) |
+| 云白展陈 | 作品集更新、客户交付展示、成果说明 | 设计案例、作品发布、单项成果介绍 | 先展示成果 → 交代目标与方案 → 放大细节 → 对照成果 | 500–1,600 | `#DFEBFE` ／ `#E1ECFB` | 冰蓝白 `#DFEBFE` | [组件库（24）](theme-cloud-showcase.md) · [样张](../article-style-demo/theme-previews/theme-cloud-showcase.html) |
+
+## 分析与决策
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 蓝线观察报告 | 经营会议、项目复盘、行业研究 | 数据报告、横向测评、趋势观察 | 结论先行 → 指标与基准 → 分组证据 → 局限和口径 | 1,600–3,800 | `#173E68` ／ `#DCE6F0` | 钴蓝 `#1E56C5` | [组件库（24）](theme-classic-blue-report.md) · [样张](../article-style-demo/theme-previews/theme-classic-blue-report.html) |
+| 紫刊论场 | 行业讨论、专栏研判、争议回应 | 观点文章、正反评论、议题研判 | 提出争点 → 立论与证据 → 回应异议 → 给出条件结论 | 1,500–3,500 | `#4D3774` ／ `#E9DFF4` | 莓紫 `#8039A4` | [组件库（24）](theme-violet-debate.md) · [样张](../article-style-demo/theme-previews/theme-violet-debate.html) |
+| 铜青双案 | 团队选型、方案评审、决策沟通 | 工具选型、方案对比、改版前后对照 | 列可比条件 → 逐维度对读 → 说清取舍 → 分情境建议 | 1,100–2,600 | `#164E53` ／ `#D5E8E3` | 湖青 `#22A293` | [组件库（24）](theme-copper-compare.md) · [样张](../article-style-demo/theme-previews/theme-copper-compare.html) |
+
+## 知识与教程
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 新绿操作手册 | 新人上手、日常操作、故障处理 | 实操教程、SOP 指南、排错手册 | 交代结果 → 备齐材料 → 编号操作 → 验收与排错 | 900–2,400 | `#36562B` ／ `#DFEACF` | 常青绿 `#1D7550` | [组件库（24）](theme-greenery-handbook.md) · [样张](../article-style-demo/theme-previews/theme-greenery-handbook.html) |
+| 柠石图解 | 概念教学、培训课程、科普栏目 | 原理科普、框架讲解、课堂讲义 | 提出问题 → 一句定义 → 因果图解 → 用实例检验理解 | 900–2,400 | `#EDBE24` ／ `#F4E5A5` | 柠檬黄 `#EDBE24` | [组件库（25）](theme-lemon-diagram.md) · [样张](../article-style-demo/theme-previews/theme-lemon-diagram.html) |
+| 石墨问答索引 | 客服答疑、社群置顶、规则更新 | FAQ、规则说明、服务指南 | 高频问题置顶 → 分组定位 → 一问一答 → 条件和例外 | 500–1,800 | `#525560` ／ `#E2E4EB` | 石墨灰 `#525560` | [组件库（27）](theme-graphite-faq.md) · [样张](../article-style-demo/theme-previews/theme-graphite-faq.html) |
+| 紫藤专题地图 | 专题主页、学习栏目、资料整理 | 资源导航、专题合集、学习路线 | 给出总图 → 按目标分路线 → 选择起点 → 延伸阅读 | 900–2,200 | `#3D336B` ／ `#E5DDF4` | 藤花紫 `#AA87D8` | [组件库（25）](theme-wisteria-map.md) · [样张](../article-style-demo/theme-previews/theme-wisteria-map.html) |
+
+## 资讯与行动
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 朱线简报 | 团队周报、要闻速览、政策或规则变动 | 资讯简报、通告梳理、会议要点 | 开头给三条要点 → 按优先级列事实和影响 → 给出待办 | 300–1,000 | `#B52E48` ／ `#F5DCE2` | 朱砂红 `#B52E48` | [组件库（24）](theme-vermilion-brief.md) · [样张](../article-style-demo/theme-previews/theme-vermilion-brief.html) |
+| 晴橙行动帖 | 活动运营、社群动员、征集招募 | 活动邀请、共创招募、征集公告 | 先写对象与期限 → 给行动步骤 → 列所需材料 → 引向单一入口 | 400–1,200 | `#6F341C` ／ `#F5D8C0` | 日照橙 `#D56B19` | [组件库（24）](theme-sunny-action.md) · [样张](../article-style-demo/theme-previews/theme-sunny-action.html) |
+
+## 记录与复盘
+
+| 主题 | 使用场景 | 文章类型 | 叙事结构 | 建议字数 | 样张主色／关键词浅底 | 目录识别色 | 组件库与样张 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 桃黄便笺 | 个人周计划、读书打卡、练习日志 | 个人周记、读书计划、练习记录 | 设今日行动 → 按时段记录 → 勾选进度 → 留下次续做点 | 350–1,100 | `#7A3F58` ／ `#F7E6B7` | 桃粉 `#EB8CA0` | [组件库（24）](theme-peach-memo.md) · [样张](../article-style-demo/theme-previews/theme-peach-memo.html) |
+| 夜紫运行志 | 工程值班、变更交接、技术实验 | 故障复盘、变更记录、技术实验日志 | 先报状态 → 按时间列证据 → 分析原因 → 复验与交接 | 900–2,600 | `#C0B5F4` ／ `#E2DBF3` | 深夜紫 `#251747` | [组件库（24）](theme-night-runbook.md) · [样张](../article-style-demo/theme-previews/theme-night-runbook.html) |
+
+## 共用配方
+
+- [图记](theme-photo-notes.md) 提供叶光与雾蓝两种配色。沿用「叶光图记」和「雾蓝图记」名称调用时，会选中对应配色。
+- [书评共用配方](book-review-recipe.md) 适用于云白书页与暖棕副刊。云白用于连续细读，暖棕用于场景叙事与人物特写。

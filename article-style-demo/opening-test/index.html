@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>五个开头公式 · 17 种风格首屏实测</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1b2a34;
+    --muted: #4c606e;
+    --line: #cbd6dd;
+    --accent: #235876;
+    --canvas: #edf1f3;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--canvas);
+    font: 15px/1.65 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .wrap { max-width: 1270px; margin: 0 auto; padding-inline: 28px; }
+  .mast { border-bottom: 1px solid var(--line); background: #f8fafb; }
+  .mast .wrap { padding-block: 28px 24px; }
+  h1 {
+    margin: 12px 0 4px;
+    font-family: "Songti SC", "Noto Serif SC", serif;
+    font-size: clamp(32px, 5vw, 53px);
+    line-height: 1.18;
+  }
+  .source-title { margin: 14px 0 3px; font-size: 16px; font-weight: 650; }
+  .description { margin: 2px 0 0; color: var(--muted); }
+  .jump { display: flex; flex-wrap: wrap; gap: 7px; margin: 18px 0 0; }
+  .jump a {
+    padding: 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: white;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .jump a:hover { background: #e4eef4; }
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 390px), 390px));
+    justify-content: center;
+    align-items: start;
+    gap: 23px 20px;
+    padding-block: 24px 40px;
+  }
+  .card {
+    min-width: 0;
+    border-radius: 9px;
+    background: #fff;
+    overflow: hidden;
+    outline: 1px solid var(--line);
+  }
+  .card:target { outline: 2px solid var(--accent); }
+  .card-head {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--line);
+    background: #f8fafb;
+  }
+  .card-head h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+  .card-head a { flex: none; font-size: 13px; }
+  iframe { display: block; width: 100%; height: 844px; border: 0; background: #fff; }
+  @media (max-width: 480px) {
+    .wrap { padding-inline: 12px; }
+    .mast .wrap { padding-block: 18px; }
+  }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <a href="../index.html">← 文章排版样张</a>
+    <h1>17 种风格首屏实测</h1>
+    <p class="source-title">我靠仿写，一篇文章841万，告诉你5个开头公式，新手直接抄！</p>
+    <p class="description">以 390 × 844 像素并排看首屏，窄屏随窗口缩小。框内可滚动，也可打开完整正文。</p>
+    <nav class="jump" aria-label="跳到主题">
+      <a href="#cloud-white-page">云白书页</a>
+      <a href="#mocha-edition">暖棕副刊</a>
+      <a href="#ink-annotations">墨笺小集</a>
+      <a href="#leaflight-photo-notes">图记 · 叶光</a>
+      <a href="#mist-photo-notes">图记 · 雾蓝</a>
+      <a href="#cloud-showcase">云白展陈</a>
+      <a href="#classic-blue-report">蓝线观察报告</a>
+      <a href="#violet-debate">紫刊论场</a>
+      <a href="#copper-compare">铜青双案</a>
+      <a href="#greenery-handbook">新绿操作手册</a>
+      <a href="#lemon-diagram">柠石图解</a>
+      <a href="#graphite-faq">石墨问答索引</a>
+      <a href="#wisteria-map">紫藤专题地图</a>
+      <a href="#vermilion-brief">朱线简报</a>
+      <a href="#sunny-action">晴橙行动帖</a>
+      <a href="#peach-memo">桃黄便笺</a>
+      <a href="#night-runbook">夜紫运行志</a>
+    </nav>
+  </div>
+</header>
+<main class="gallery wrap" aria-label="各主题首屏">
+    <article class="card" id="cloud-white-page" aria-labelledby="cloud-white-page-title">
+      <header class="card-head">
+        <h2 id="cloud-white-page-title">云白书页</h2>
+        <a href="articles/cloud-white-page-preview.html" aria-label="打开云白书页完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/cloud-white-page-preview.html#copy-target" loading="lazy" title="云白书页手机首屏"></iframe>
+    </article>
+    <article class="card" id="mocha-edition" aria-labelledby="mocha-edition-title">
+      <header class="card-head">
+        <h2 id="mocha-edition-title">暖棕副刊</h2>
+        <a href="articles/mocha-edition-preview.html" aria-label="打开暖棕副刊完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/mocha-edition-preview.html#copy-target" loading="lazy" title="暖棕副刊手机首屏"></iframe>
+    </article>
+    <article class="card" id="ink-annotations" aria-labelledby="ink-annotations-title">
+      <header class="card-head">
+        <h2 id="ink-annotations-title">墨笺小集</h2>
+        <a href="articles/ink-annotations-preview.html" aria-label="打开墨笺小集完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/ink-annotations-preview.html#copy-target" loading="lazy" title="墨笺小集手机首屏"></iframe>
+    </article>
+    <article class="card" id="leaflight-photo-notes" aria-labelledby="leaflight-photo-notes-title">
+      <header class="card-head">
+        <h2 id="leaflight-photo-notes-title">图记 · 叶光</h2>
+        <a href="articles/leaflight-photo-notes-preview.html" aria-label="打开图记 · 叶光完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/leaflight-photo-notes-preview.html#copy-target" loading="lazy" title="图记 · 叶光手机首屏"></iframe>
+    </article>
+    <article class="card" id="mist-photo-notes" aria-labelledby="mist-photo-notes-title">
+      <header class="card-head">
+        <h2 id="mist-photo-notes-title">图记 · 雾蓝</h2>
+        <a href="articles/mist-photo-notes-preview.html" aria-label="打开图记 · 雾蓝完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/mist-photo-notes-preview.html#copy-target" loading="lazy" title="图记 · 雾蓝手机首屏"></iframe>
+    </article>
+    <article class="card" id="cloud-showcase" aria-labelledby="cloud-showcase-title">
+      <header class="card-head">
+        <h2 id="cloud-showcase-title">云白展陈</h2>
+        <a href="articles/cloud-showcase-preview.html" aria-label="打开云白展陈完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/cloud-showcase-preview.html#copy-target" loading="lazy" title="云白展陈手机首屏"></iframe>
+    </article>
+    <article class="card" id="classic-blue-report" aria-labelledby="classic-blue-report-title">
+      <header class="card-head">
+        <h2 id="classic-blue-report-title">蓝线观察报告</h2>
+        <a href="articles/classic-blue-report-preview.html" aria-label="打开蓝线观察报告完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/classic-blue-report-preview.html#copy-target" loading="lazy" title="蓝线观察报告手机首屏"></iframe>
+    </article>
+    <article class="card" id="violet-debate" aria-labelledby="violet-debate-title">
+      <header class="card-head">
+        <h2 id="violet-debate-title">紫刊论场</h2>
+        <a href="articles/violet-debate-preview.html" aria-label="打开紫刊论场完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/violet-debate-preview.html#copy-target" loading="lazy" title="紫刊论场手机首屏"></iframe>
+    </article>
+    <article class="card" id="copper-compare" aria-labelledby="copper-compare-title">
+      <header class="card-head">
+        <h2 id="copper-compare-title">铜青双案</h2>
+        <a href="articles/copper-compare-preview.html" aria-label="打开铜青双案完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/copper-compare-preview.html#copy-target" loading="lazy" title="铜青双案手机首屏"></iframe>
+    </article>
+    <article class="card" id="greenery-handbook" aria-labelledby="greenery-handbook-title">
+      <header class="card-head">
+        <h2 id="greenery-handbook-title">新绿操作手册</h2>
+        <a href="articles/greenery-handbook-preview.html" aria-label="打开新绿操作手册完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/greenery-handbook-preview.html#copy-target" loading="lazy" title="新绿操作手册手机首屏"></iframe>
+    </article>
+    <article class="card" id="lemon-diagram" aria-labelledby="lemon-diagram-title">
+      <header class="card-head">
+        <h2 id="lemon-diagram-title">柠石图解</h2>
+        <a href="articles/lemon-diagram-preview.html" aria-label="打开柠石图解完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/lemon-diagram-preview.html#copy-target" loading="lazy" title="柠石图解手机首屏"></iframe>
+    </article>
+    <article class="card" id="graphite-faq" aria-labelledby="graphite-faq-title">
+      <header class="card-head">
+        <h2 id="graphite-faq-title">石墨问答索引</h2>
+        <a href="articles/graphite-faq-preview.html" aria-label="打开石墨问答索引完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/graphite-faq-preview.html#copy-target" loading="lazy" title="石墨问答索引手机首屏"></iframe>
+    </article>
+    <article class="card" id="wisteria-map" aria-labelledby="wisteria-map-title">
+      <header class="card-head">
+        <h2 id="wisteria-map-title">紫藤专题地图</h2>
+        <a href="articles/wisteria-map-preview.html" aria-label="打开紫藤专题地图完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/wisteria-map-preview.html#copy-target" loading="lazy" title="紫藤专题地图手机首屏"></iframe>
+    </article>
+    <article class="card" id="vermilion-brief" aria-labelledby="vermilion-brief-title">
+      <header class="card-head">
+        <h2 id="vermilion-brief-title">朱线简报</h2>
+        <a href="articles/vermilion-brief-preview.html" aria-label="打开朱线简报完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/vermilion-brief-preview.html#copy-target" loading="lazy" title="朱线简报手机首屏"></iframe>
+    </article>
+    <article class="card" id="sunny-action" aria-labelledby="sunny-action-title">
+      <header class="card-head">
+        <h2 id="sunny-action-title">晴橙行动帖</h2>
+        <a href="articles/sunny-action-preview.html" aria-label="打开晴橙行动帖完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/sunny-action-preview.html#copy-target" loading="lazy" title="晴橙行动帖手机首屏"></iframe>
+    </article>
+    <article class="card" id="peach-memo" aria-labelledby="peach-memo-title">
+      <header class="card-head">
+        <h2 id="peach-memo-title">桃黄便笺</h2>
+        <a href="articles/peach-memo-preview.html" aria-label="打开桃黄便笺完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/peach-memo-preview.html#copy-target" loading="lazy" title="桃黄便笺手机首屏"></iframe>
+    </article>
+    <article class="card" id="night-runbook" aria-labelledby="night-runbook-title">
+      <header class="card-head">
+        <h2 id="night-runbook-title">夜紫运行志</h2>
+        <a href="articles/night-runbook-preview.html" aria-label="打开夜紫运行志完整正文">完整正文 ↗</a>
+      </header>
+      <iframe src="articles/night-runbook-preview.html#copy-target" loading="lazy" title="夜紫运行志手机首屏"></iframe>
+    </article>
+</main>
+</body>
+</html>

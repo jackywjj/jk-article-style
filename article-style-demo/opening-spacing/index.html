@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>首屏留白对照 · 三种公众号风格</title>
+<style>
+  :root { color-scheme: light; --paper:#f6f7f4; --ink:#202c29; --muted:#50615a; --line:#d6ddd7; }
+  * { box-sizing:border-box; }
+  body { margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap { max-width:880px;margin:auto;padding-inline:24px; }
+  .mast { padding:30px 0 23px;border-bottom:1px solid var(--line);background:#fff; }
+  h1 { margin:0 0 8px;font:700 clamp(34px,6vw,51px)/1.2 "Songti SC",serif; }
+  p { margin:6px 0;color:var(--muted); }
+  a { color:#305c4c;text-underline-offset:4px; }
+  a:focus-visible { outline:2px solid #305c4c;outline-offset:2px; }
+  .jump { display:flex;gap:17px;flex-wrap:wrap;margin-top:14px; }
+  .pair { padding-block:28px;border-bottom:1px solid var(--line); }
+  .pair h2 { margin:0;font-size:23px;line-height:1.35; }
+  .pair p { margin:5px 0 13px;font-variant-numeric:tabular-nums; }
+  .panes { display:grid;grid-template-columns:repeat(2,minmax(0,390px));gap:18px; }
+  .pane { min-width:0;background:#fff;outline:1px solid var(--line);border-radius:8px;overflow:hidden; }
+  .pane-head { display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid var(--line); }
+  .pane-head h3 { margin:0;font-size:15px; }
+  .pane-head a { font-size:13px; }
+  iframe { display:block;width:100%;height:844px;border:0; }
+  @media (max-width:839px) { .panes { grid-template-columns:minmax(0,390px); } .wrap { padding-inline:12px; } }
+</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap">
+    <h1>首屏留白对照</h1>
+    <p>同一份 NASA 英文原稿。每对只调整题头、署名卡和首图周围的间距。</p>
+    <p>手机对照框为 390 × 844 px，窄窗口随宽度缩小。框内可继续滚动。</p>
+    <p><a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-moon-base/">NASA 原文 · What Is the Moon Base?</a> · <a href="https://sti.nasa.gov/disclaimers/">NASA 使用说明</a></p>
+    <nav class="jump" aria-label="直接查看主题">
+      <a href="#vermilion-brief">朱线简报</a><a href="#greenery-handbook">新绿操作手册</a><a href="#mocha-edition">暖棕副刊</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="pair" id="vermilion-brief">
+    <h2>朱线简报</h2>
+    <p>第一节标题上移 76 px。优化前超出首屏 323 px，优化后超出首屏 247 px。</p>
+    <div class="panes">
+      <article class="pane">
+        <header class="pane-head"><h3>优化前</h3><a href="vermilion-brief-before.html" aria-label="打开朱线简报优化前完整正文">完整正文 ↗</a></header>
+        <iframe src="vermilion-brief-before.html" title="朱线简报优化前手机首屏" loading="lazy"></iframe>
+      </article>
+      <article class="pane">
+        <header class="pane-head"><h3>优化后</h3><a href="vermilion-brief-after.html" aria-label="打开朱线简报优化后完整正文">完整正文 ↗</a></header>
+        <iframe src="vermilion-brief-after.html" title="朱线简报优化后手机首屏" loading="lazy"></iframe>
+      </article>
+    </div>
+  </section>
+  <section class="pair" id="greenery-handbook">
+    <h2>新绿操作手册</h2>
+    <p>第一节标题上移 81 px。优化前超出首屏 355 px，优化后超出首屏 274 px。</p>
+    <div class="panes">
+      <article class="pane">
+        <header class="pane-head"><h3>优化前</h3><a href="greenery-handbook-before.html" aria-label="打开新绿操作手册优化前完整正文">完整正文 ↗</a></header>
+        <iframe src="greenery-handbook-before.html" title="新绿操作手册优化前手机首屏" loading="lazy"></iframe>
+      </article>
+      <article class="pane">
+        <header class="pane-head"><h3>优化后</h3><a href="greenery-handbook-after.html" aria-label="打开新绿操作手册优化后完整正文">完整正文 ↗</a></header>
+        <iframe src="greenery-handbook-after.html" title="新绿操作手册优化后手机首屏" loading="lazy"></iframe>
+      </article>
+    </div>
+  </section>
+  <section class="pair" id="mocha-edition">
+    <h2>暖棕副刊</h2>
+    <p>第一节标题上移 98 px。优化前超出首屏 283 px，优化后超出首屏 185 px。</p>
+    <div class="panes">
+      <article class="pane">
+        <header class="pane-head"><h3>优化前</h3><a href="mocha-edition-before.html" aria-label="打开暖棕副刊优化前完整正文">完整正文 ↗</a></header>
+        <iframe src="mocha-edition-before.html" title="暖棕副刊优化前手机首屏" loading="lazy"></iframe>
+      </article>
+      <article class="pane">
+        <header class="pane-head"><h3>优化后</h3><a href="mocha-edition-after.html" aria-label="打开暖棕副刊优化后完整正文">完整正文 ↗</a></header>
+        <iframe src="mocha-edition-after.html" title="暖棕副刊优化后手机首屏" loading="lazy"></iframe>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>

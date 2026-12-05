@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>@@TITLE@@ · 公众号正文复制</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      color: #25342a;
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .toolbar {
+      box-sizing: border-box;
+      width: min(100%, 677px);
+      margin: 0 auto;
+      padding: 20px;
+      border-bottom: 1px solid #d0dfce;
+      background: #f7fbee;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-row strong { color: #054204; }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #054204;
+      border-radius: 5px;
+      background: #054204;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid #1d6517;
+      outline-offset: 3px;
+    }
+    #copy-status { margin: 7px 0 0; }
+    #copy-status:empty { margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="toolbar" aria-label="正文复制">
+    <div class="toolbar-row">
+      <strong>@@TITLE@@</strong>
+      <button type="button" id="copy-button">复制公众号正文</button>
+    </div>
+    <p id="copy-status" role="status"></p>
+  </header>
+  <main id="copy-target">
+@@ARTICLE@@
+  </main>
+  <script>
+    const article = document.getElementById("copy-target").firstElementChild;
+    const button = document.getElementById("copy-button");
+    const copyStatus = document.getElementById("copy-status");
+
+    function copyFromSelection(html, text) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNode(article);
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      function writeFormats(event) {
+        if (!event.clipboardData) return;
+        event.clipboardData.setData("text/html", html);
+        event.clipboardData.setData("text/plain", text);
+        event.preventDefault();
+      }
+
+      document.addEventListener("copy", writeFormats);
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        // Keep the article selected for manual copy.
+      } finally {
+        document.removeEventListener("copy", writeFormats);
+      }
+      if (copied) selection.removeAllRanges();
+      return copied;
+    }
+
+    button.addEventListener("click", async () => {
+      const html = article.outerHTML;
+      const text = article.innerText;
+      let copied = false;
+      if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })]);
+          copied = true;
+        } catch {
+          copied = copyFromSelection(html, text);
+        }
+      } else {
+        copied = copyFromSelection(html, text);
+      }
+      copyStatus.textContent = copied
+        ? "已复制正文，可粘贴到公众号编辑器。"
+        : "已选中正文，请按 ⌘C 或 Ctrl+C 复制。";
+    });
+  </script>
+</body>
+</html>
