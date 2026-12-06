@@ -14,6 +14,7 @@ Desktop.ini
 /.codex/
 /.aws/
 /_knowledge_base/
+/tools/
 .env
 .env.*
 !.env.example

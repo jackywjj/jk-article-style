@@ -9,6 +9,7 @@
 - [版式与配色试配](article-style-demo/layout-palette-mixer/index.html)用同一篇文章独立切换版式和配色。左栏展示原配，右栏展示当前试配。
 - [附件配色样张](article-style-demo/attachment-palette-demos/index.html)展示已入库的七款附件配色与对应参照。
 - [首屏实测](article-style-demo/opening-test/index.html)和[首屏留白对照](article-style-demo/opening-spacing/index.html)用于比较不同开头和留白处理。
+- [长标题与深色模式对照](article-style-demo/layout-quality/index.html)用同一篇文章检查标题断行、图注和关键词在深底上的可读性。
 
 在浏览器直接打开画廊即可查看。也可以在项目根目录启动本地静态服务，再访问 [本地演示](http://127.0.0.1:8000/)。
 

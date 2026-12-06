@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -34,6 +35,7 @@ class LayoutValidationTests(unittest.TestCase):
             ('<section><section style="height:1px;"></section></section>', "装饰性空元素"),
             ('<section><p><span leaf="" style="font-weight:700;text-decoration:underline">强调词</span></p></section>', "关键词强调"),
             ('<section><p><span leaf="">{{标题}}</span></p></section>', "模板占位符"),
+            ('<section style="color:#333 ! IMPORTANT; color:#444;"><p><span leaf="">正文。</span></p></section>', "!important"),
         )
         for html, message in cases:
             with self.subTest(message=message, html=html):
@@ -80,6 +82,36 @@ class LayoutValidationTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 1)
         self.assertIn("ERROR", result.stdout)
+
+
+@unittest.skipUnless(os.environ.get("JK_LAYOUT_CHROME"), "set JK_LAYOUT_CHROME to run rendered layout checks")
+class RenderedLayoutTests(unittest.TestCase):
+    def test_measures_real_lines_paragraph_gaps_and_text_surfaces(self):
+        source = '''<section style="max-width:677px;padding:0 20px;font-size:17px;line-height:1.8;color:#243442;background:#FFFFFF;">
+<h2 style="font-size:24px;line-height:1.45"><span leaf="">当漫长的月夜到来，我们如何为第一座月球基地留住关键的电力？</span></h2>
+<p style="line-height:12px"><span leaf="">普通正文需要在较窄的屏幕中排成多行，请检查文字是否会重叠并挡住读者理解这段文字。这里还有一句话。</span></p>
+<p style="line-height:12px"><span leaf="">一行短句。</span></p>
+<p style="line-height:0"><span leaf="">强制首行<br>强制次行。</span></p>
+<section style="height:2px;font-size:0;line-height:0"><span leaf=""><br></span></section>
+<p data-jk-role="body-paragraph" style="margin:0 0 20px"><span leaf="">第一段。</span></p>
+<p data-jk-role="body-paragraph" style="margin:0 0 28px"><span leaf="">第二段。</span></p>
+<p data-jk-role="body-paragraph" style="margin:0 0 20px"><span leaf="">第三段。</span></p>
+<p style="color:#777777;background-color:#191919"><span leaf="">深底弱对比。</span></p>
+<p style="background-image:linear-gradient(#FFFFFF,#EEEEEE)"><span leaf="">渐变背景需要另外复查。</span></p>
+</section>'''
+        with tempfile.TemporaryDirectory() as directory:
+            article = Path(directory) / "article.html"
+            article.write_text(source, encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, str(ROOT / "scripts/check_rendered_layout.py"), str(article),
+                 "--width", "375", "--paragraph-gap", "20", "--chrome", os.environ["JK_LAYOUT_CHROME"]],
+                capture_output=True, text=True, timeout=25,
+            )
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertEqual(result.stdout.count("ERROR [line-height]"), 2, result.stdout)
+        self.assertIn("ERROR [contrast]", result.stdout)
+        for code in ("title-tail", "paragraph-gap", "text-gradient"):
+            self.assertIn(f"WARNING [{code}]", result.stdout)
 
 
 if __name__ == "__main__":

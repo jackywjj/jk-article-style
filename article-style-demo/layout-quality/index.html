@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同文排版对照 · 长标题与深色模式</title>
+<style>
+  :root { color-scheme:light; --ink:#142c43; --muted:#455d73; --paper:#eaf0f5; --line:#c4d1dc; --blue:#145773; --white:#fdfefe; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+  a { color:var(--blue); text-underline-offset:4px; }
+  button:focus-visible,a:focus-visible,[tabindex]:focus-visible { outline:2px solid #237fa3; outline-offset:3px; }
+  .wrap { max-width:1200px; margin:auto; padding-inline:clamp(16px,4.8vw,65px); }
+  .mast { background:#e2ebf2; border-bottom:1px solid var(--line); }
+  .mast .wrap { padding-block:18px 34px; }
+  .mast h1 { color:#10273c; font:700 clamp(38px,7vw,70px)/1.06 "Songti SC",STSong,serif; letter-spacing:-.035em; margin:22px 0 12px; }
+  .mast p,.note { color:var(--muted); margin:0; }
+  .controls { display:flex; align-items:flex-end; justify-content:space-between; gap:16px 28px; flex-wrap:wrap; padding:23px 0 18px; }
+  fieldset { border:0; margin:0; padding:0; }
+  legend { color:var(--muted); padding:0; margin:0 0 5px; font-size:13px; }
+  .buttons { display:inline-flex; background:#dce7ef; border:1px solid var(--line); border-radius:8px; padding:3px; gap:3px; }
+  button { font:600 14px/1.35 system-ui,"PingFang SC",sans-serif; color:var(--ink); border:0; border-radius:5px; padding:8px 13px; background:transparent; cursor:pointer; }
+  button[aria-pressed="true"] { background:#124960; color:white; }
+  .note { font-size:14px; margin-bottom:14px; min-height:23px; }
+  .scroller { overflow-x:auto; padding:1px 1px 14px; }
+  .pair { --sample-width:375px; display:grid; grid-template-columns:repeat(2,var(--sample-width)); align-items:start; gap:16px; width:max-content; }
+  .pane { background:var(--white); border-radius:9px; box-shadow:inset 0 0 0 1px var(--line); overflow:hidden; }
+  .label { padding:13px 16px 14px; min-height:82px; border-bottom:1px solid var(--line); border-top:4px solid #637d93; }
+  .pane:last-child .label { border-top-color:#237fa3; }
+  .label h2 { font-size:16px; margin:0 0 3px; }
+  .stat { color:var(--muted); display:block; font-size:13px; font-variant-numeric:tabular-nums; }
+  .article { --surface:#fff; --body:#243442; --heading:#162e47; --caption:#506575; --highlight:#dfeefa; --highlight-ink:#18394d;
+    --card:#ebf3f8; --card-ink:#214051; --rule:#39708a; background:var(--surface); color:var(--body);
+    padding:23px 20px 26px; font:400 17px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; letter-spacing:.5px; overflow-wrap:break-word; }
+  .article[data-tone="dark-before"] { --surface:#191919; --body:#b6c5d1; --heading:#e4eef7; --caption:#707680;
+    --highlight:#3f4d60; --highlight-ink:#8d96a3; --card:linear-gradient(135deg,#34485e,#191919); --card-ink:#8d9aa7; --rule:#5683a1; }
+  .article[data-tone="dark-after"] { --surface:#191919; --body:#e1e9ef; --heading:#edf3fa; --caption:#b9c6d0;
+    --highlight:#dceafa; --highlight-ink:#203a4c; --card:#25394b; --card-ink:#e5eef5; --rule:#7cbacf; }
+  .article [data-jk-role="title"] { margin:0 0 18px; color:var(--heading); font-size:24px; line-height:1.45; letter-spacing:0; font-weight:700; }
+  .article p { margin:0 0 24px; }
+  .article h3 { color:var(--heading); margin:0 0 10px; font-size:20px; line-height:1.45; }
+  .article .keyword { color:var(--highlight-ink); background-color:var(--highlight); font-weight:700; padding:1px 4px; border-radius:3px; }
+  .article .figure { margin:0 0 24px; }
+  .article .figure p { margin:8px 0 0; color:var(--caption); font-size:13px; line-height:1.7; }
+  .article .callout { border-left:3px solid var(--rule); padding:12px; margin:0 0 24px; color:var(--card-ink); background:var(--card); }
+  .article .callout p { margin:0; }
+  .article > p:last-child { margin-bottom:0; }
+  .source { padding-block:17px 32px; color:var(--muted); font-size:13px; }
+  @media (max-width:520px) { .mast .wrap { padding-block:14px 27px; } .controls { gap:13px; } .label { min-height:76px; } }
+</style>
+<script defer src="inspect.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap">
+      <a href="../index.html">← 排版画廊</a>
+      <h1>同文排版对照</h1>
+      <p>用同一篇月球基地短文，分别看长标题换行和深色模式下的可读性。</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="controls">
+      <fieldset><legend>对照项目</legend><div class="buttons">
+        <button type="button" data-mode="title" aria-pressed="true">长标题</button>
+        <button type="button" data-mode="dark" aria-pressed="false">深色模式</button>
+      </div></fieldset>
+      <fieldset><legend>每栏宽度</legend><div class="buttons">
+        <button type="button" data-width="375" aria-pressed="true">375px</button>
+        <button type="button" data-width="390" aria-pressed="false">390px</button>
+        <button type="button" data-width="677" aria-pressed="false">桌面</button>
+      </div></fieldset>
+    </div>
+    <p id="note" class="note" aria-live="polite"></p>
+    <div class="scroller" tabindex="0" aria-label="同文对照，窄屏可以横滑">
+      <div class="pair" id="pair">
+        <section class="pane">
+          <header class="label"><h2></h2><output class="stat"></output></header>
+          <div class="sample"></div>
+        </section>
+        <section class="pane">
+          <header class="label"><h2></h2><output class="stat"></output></header>
+          <div class="sample"></div>
+        </section>
+      </div>
+    </div>
+    <p class="source">配图来源 <a href="https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-moon-base/">NASA · What Is the Moon Base?</a></p>
+  </main>
+  <template id="source-article">
+    <section class="article">
+      <h2 data-jk-role="title"><span leaf="">当漫长的月夜到来，我们如何为第一座月球基地留住关键的电力？</span></h2>
+      <p data-jk-role="body-paragraph"><span leaf="">月球基地的供电难题，常常在太阳落到地平线以下时变得直观。基地不能把照明、通信和温控一并关掉，值班团队必须提前安排</span><span leaf="" class="keyword">哪些设备持续供电</span><span leaf="">。</span></p>
+      <p data-jk-role="body-paragraph"><span leaf="">设想一张用电清单。最上面是关系到人员安全的设备，中间是需要定时运行的设备，最后才是可推迟到白天的工作。先把顺序分清，再谈发电量。</span></p>
+      <section class="figure">
+        <span leaf=""><img src="../opening-spacing/images/moon-base-1.jpg" width="1100" height="619" alt="月球基地概念图，包含月面设施、车辆和宇航员" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+        <p><span leaf="">月球基地概念图。图源 NASA。</span></p>
+      </section>
+      <h3><span leaf="">把电留给最不能停止的工作</span></h3>
+      <section class="callout"><p><span leaf="">供电安排同时考虑连续运行和应急余量。普通任务可以等，安全系统需要预先留出可靠的用电空间。</span></p></section>
+      <p data-jk-role="body-paragraph"><span leaf="">回到那张清单，真正有用的并非设备越多越好，而是遇到电量不足时，每个人都能看懂该保留哪一项，又该先推迟哪一项。</span></p>
+    </section>
+  </template>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const pair = document.querySelector('#pair');
+      const source = document.querySelector('#source-article');
+      const note = document.querySelector('#note');
+      const panes = [...pair.children];
+      const segments = ['当漫长的月夜到来，', '我们如何为第一座月球基地', '留住关键的电力？'];
+      let mode = 'title';
+      let width = '375';
+
+      function render() {
+        pair.style.setProperty('--sample-width', `${width}px`);
+        const dark = mode === 'dark';
+        note.textContent = dark ? '浏览器深色模拟。对照图注、关键词和提示框，微信客户端呈现需实贴核对。窄屏可横滑。'
+          : '标题文字相同。左栏由浏览器自动换行，右栏按语义安排断点。窄屏可横滑。';
+        panes.forEach((pane, index) => {
+          pane.querySelector('h2').textContent = dark ? ['深色调整前', '深色对比调整后'][index]
+            : ['自动换行', '按语义断行'][index];
+          const article = source.content.firstElementChild.cloneNode(true);
+          if (dark) article.dataset.tone = index ? 'dark-after' : 'dark-before';
+          pane.querySelector('.sample').replaceChildren(article);
+          if (dark || index) {
+            const title = article.querySelector('[data-jk-role="title"]');
+            const lines = articleLayout.inspect(article).titles[0];
+            if (width !== '677' || lines.length > 1) {
+              title.replaceChildren();
+              const chunks = width === '677' ? [segments[0], segments.slice(1).join('')] : segments;
+              const leaf = document.createElement('span');
+              leaf.setAttribute('leaf', '');
+              chunks.forEach((chunk, part) => {
+                if (part) leaf.append(document.createElement('br'));
+                leaf.append(chunk);
+              });
+              title.append(leaf);
+            }
+          }
+          const report = articleLayout.inspect(article);
+          pane.querySelector('output').textContent = dark
+            ? `已测最低 ${report.lowestContrast.toFixed(2)}∶1${report.findings.some(item => item.code === 'text-gradient') ? ' · 另有渐变文字背景' : ''}`
+            : `实际 ${report.titles[0].length} 行 · 每行字符 ${report.titles[0].map(line => line.length).join(' / ')}`;
+        });
+      }
+
+      for (const attribute of ['mode', 'width']) {
+        const buttons = [...document.querySelectorAll(`button[data-${attribute}]`)];
+        buttons.forEach(button => button.addEventListener('click', () => {
+          buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+          if (attribute === 'mode') mode = button.dataset.mode;
+          else width = button.dataset.width;
+          render();
+        }));
+      }
+      document.fonts.ready.then(render);
+    });
+  </script>
+</body>
+</html>
