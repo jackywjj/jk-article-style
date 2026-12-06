@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>附件配色 · 排版对照</title>
+  <style>
+    :root { color-scheme: light; --paper:#EFEEE7; --ink:#263632; --line:#CBD3CA; --muted:#4A5B56; --column:min(390px,100vw); }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif; }
+    [hidden] { display:none !important; }
+    a { color:inherit; }
+    a:focus-visible, .lane:focus-visible { outline:2px solid #205D6B; outline-offset:2px; }
+    .hero { background:#293E36; color:#FDFBF0; border-bottom:3px solid #F5DA77; }
+    .hero-inner { max-width:1226px; margin:auto; padding:26px 18px 18px; }
+    .hero h1 { margin:0 0 5px; font:700 clamp(29px,4.3vw,46px)/1.25 "Songti SC",STSong,SimSun,serif; }
+    .hero p { margin:0; color:#F0F3E7; }
+    .groups { display:flex; gap:7px; flex-wrap:wrap; margin-top:17px; }
+    .groups a { min-height:40px; padding:7px 13px; display:grid; place-items:center; border:1px solid #87A095; border-radius:5px; font-weight:700; text-decoration:none; }
+    .groups a[aria-current="true"] { color:#263632; background:#F8F6EB; border-color:#F8F6EB; }
+    main { max-width:1226px; margin:auto; }
+    .group { padding-bottom:28px; }
+    .group-head { padding:17px 18px 11px; }
+    .group-head h2 { margin:0 0 3px; font:700 23px/1.3 "Songti SC",STSong,SimSun,serif; }
+    .group-head p { margin:0; color:var(--muted); }
+    .jump { display:flex; flex-wrap:wrap; gap:5px; margin-top:8px; }
+    .jump a { min-height:38px; padding:6px 8px; border:1px solid #B7C3BB; border-radius:5px; background:#FCFBF7; color:#263C36; text-decoration:none; font-size:13px; font-weight:680; }
+    .lane { overflow-x:auto; width:max-content; max-width:100%; scroll-snap-type:x mandatory; scroll-padding-inline:12px; }
+    .columns { display:grid; width:max-content; grid-auto-columns:var(--column); grid-auto-flow:column; align-items:start; gap:16px; padding:1px 12px 16px; }
+    .sample { min-width:0; background:#FEFDF8; outline:1px solid var(--line); border-radius:7px; overflow:hidden; scroll-snap-align:start; }
+    .sample-head { padding:11px 16px 10px; border-bottom:1px solid #DADFD6; }
+    .sample-title { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px; margin:0 0 7px; }
+    .sample-title h3 { margin:0; font-size:16px; line-height:1.35; }
+    .sample-title span { font-size:12px; color:#4C5D55; }
+    .palette { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:0; }
+    #recipe .palette { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; }
+    .palette div { min-width:0; }
+    .palette dt, .palette dd { margin:0; font-size:11px; line-height:1.55; color:#4A5B56; }
+    .palette i { display:block; height:5px; margin:2px 0 1px; border:1px solid #29252224; }
+    .palette dd { font:11px/1.5 ui-monospace,Menlo,monospace; }
+    @media (min-width:840px) { .group[data-count="2"] .jump { display:none; } }
+    @media (min-width:1230px) { .group[data-count="3"] .jump { display:none; } }
+    @media (max-width:440px) {
+      .hero-inner { padding:17px 13px 12px; }
+      .groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; margin-top:10px; }
+      .groups a { min-height:40px; padding:4px 6px; font-size:13px; }
+      .group-head { padding:11px 12px 9px; }
+      .group-head h2 { font-size:20px; }
+      .group-head p { font-size:13px; }
+      .jump { margin-top:6px; }
+      .jump a { min-height:40px; }
+      .lane { scroll-padding-inline:0; }
+      .columns { gap:10px; padding:1px 0 10px; }
+      .sample { border-radius:0; outline:none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>附件配色 · 排版对照</h1>
+      <p>7 款已入库的附件配色、3 款原有配色参照。每栏 390 px。<a href="../layout-palette-mixer/index.html">独立试配版式和配色</a></p>
+      <nav class="groups" aria-label="选择对照组">
+        <a href="#atlas">主题图鉴</a>
+        <a href="#close-reading">一图细读</a>
+        <a href="#recipe">配色示范</a>
+        <a href="#photo-notes">图记</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+<section class="group" id="atlas" data-count="2" aria-labelledby="atlas-heading">
+<header class="group-head"><h2 id="atlas-heading">主题图鉴</h2><p>三处独立场景，用相同条目格式逐项看。</p><nav class="jump" aria-label="横向定位配色"><a href="#sky-lemon">晴空柠檬</a>
+<a href="#mint-lime">薄荷青柠</a></nav></header>
+<div class="lane" tabindex="0" role="region" aria-label="主题图鉴并排样张，可横向滚动">
+<div class="columns">
+<article class="sample" id="sky-lemon">
+<header class="sample-head"><div class="sample-title"><h3>晴空柠檬</h3><span>图 1 · 晴朗</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFFDED"></i>#FFFDED</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#204F67"></i>#204F67</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#91D1F0"></i>#91D1F0</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#FBEC7F"></i>#FBEC7F</dd></div></dl></header>
+<!-- Sample: sky-lemon -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FFFDED;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<h2 style="margin:0 0 8px;color:#204F67;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">海边小镇的三个停留点</span></h2>
+<p style="margin:0 0 14px;"><span leaf="">从码头走到街角，再拐进一间旧书屋。三个地方各有一处值得停下来的细节。</span></p>
+<p style="margin:0 0 18px;padding:7px 10px;color:#204F67;font-size:14px;font-weight:700;background-color:#E9F6FC;border-left:4px solid #FBEC7F;border-bottom:2px solid #91D1F0;"><span leaf="">码头　／　花摊　／　旧书屋</span></p>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">码头的蓝</span></h3>
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" alt="蓝白小船靠岸，右下方有临水石阶" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">蓝白小船靠岸，右下方有临水石阶</span></p>
+<p style="margin:7px 0 0;"><span leaf="">水面和蓝边白船把视线往外带，一只橙色救生圈把它拉回船边。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">街角的花摊</span></h3>
+<span leaf=""><img src="flower-stall.webp" alt="雨棚底下摆着一排白花和陶罐" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">雨棚底下摆着一排白花和陶罐</span></p>
+<p style="margin:7px 0 0;"><span leaf="">浅蓝遮阳布和浅石墙拉开颜色的冷暖。白花只占街角一小片，停下来才看得清。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">靠窗的旧书屋</span></h3>
+<span leaf=""><img src="window-bookshop.webp" alt="旧书屋木桌上有一册翻开的书，窗外是海" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">旧书屋木桌上有一册翻开的书，窗外是海</span></p>
+<p style="margin:7px 0 0;"><span leaf="">木桌接住窗光。摊开的书和一杯茶都在近处，海岸线留在窗框之外。</span></p>
+</section>
+<section style="padding:9px 11px;border-left:4px solid #FBEC7F;background-color:#F9F5DE;">
+<p style="margin:0 0 4px;color:#204F67;font-size:13px;font-weight:700;line-height:1.65;"><span leaf="">三个停留点回看</span></p>
+<p style="margin:0;"><span leaf="">想看开阔水面，去码头。想看街角光色，去花摊。想坐下来翻几页书，走到窗边。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+<article class="sample" id="mint-lime">
+<header class="sample-head"><div class="sample-title"><h3>薄荷青柠</h3><span>图 4 · 清新</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#F7FCF6"></i>#F7FCF6</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#24594B"></i>#24594B</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#A5E3BA"></i>#A5E3BA</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#EAF784"></i>#EAF784</dd></div></dl></header>
+<!-- Sample: mint-lime -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#F7FCF6;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<h2 style="margin:0 0 8px;color:#24594B;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">海边小镇的三个停留点</span></h2>
+<p style="margin:0 0 14px;"><span leaf="">从码头走到街角，再拐进一间旧书屋。三个地方各有一处值得停下来的细节。</span></p>
+<p style="margin:0 0 18px;padding:7px 10px;color:#24594B;font-size:14px;font-weight:700;background-color:#E9F7EE;border-left:4px solid #EAF784;border-bottom:2px solid #A5E3BA;"><span leaf="">码头　／　花摊　／　旧书屋</span></p>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #B5E8EE;">
+<h3 style="margin:0 0 8px;color:#24594B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">码头的蓝</span></h3>
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" alt="蓝白小船靠岸，右下方有临水石阶" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">蓝白小船靠岸，右下方有临水石阶</span></p>
+<p style="margin:7px 0 0;"><span leaf="">水面和蓝边白船把视线往外带，一只橙色救生圈把它拉回船边。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #B5E8EE;">
+<h3 style="margin:0 0 8px;color:#24594B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">街角的花摊</span></h3>
+<span leaf=""><img src="flower-stall.webp" alt="雨棚底下摆着一排白花和陶罐" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">雨棚底下摆着一排白花和陶罐</span></p>
+<p style="margin:7px 0 0;"><span leaf="">浅蓝遮阳布和浅石墙拉开颜色的冷暖。白花只占街角一小片，停下来才看得清。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #B5E8EE;">
+<h3 style="margin:0 0 8px;color:#24594B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">靠窗的旧书屋</span></h3>
+<span leaf=""><img src="window-bookshop.webp" alt="旧书屋木桌上有一册翻开的书，窗外是海" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:left;"><span leaf="">旧书屋木桌上有一册翻开的书，窗外是海</span></p>
+<p style="margin:7px 0 0;"><span leaf="">木桌接住窗光。摊开的书和一杯茶都在近处，海岸线留在窗框之外。</span></p>
+</section>
+<section style="padding:9px 11px;border-left:4px solid #EAF784;background-color:#F3F8DE;">
+<p style="margin:0 0 4px;color:#24594B;font-size:13px;font-weight:700;line-height:1.65;"><span leaf="">三个停留点回看</span></p>
+<p style="margin:0;"><span leaf="">想看开阔水面，去码头。想看街角光色，去花摊。想坐下来翻几页书，走到窗边。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+</div>
+</div>
+</section>
+<section class="group" id="close-reading" data-count="2" aria-labelledby="close-reading-heading">
+<header class="group-head"><h2 id="close-reading-heading">一图细读</h2><p>沿用渔港试排，比较同一幅图在蓝橙和紫粉里的阅读效果。</p><nav class="jump" aria-label="横向定位配色"><a href="#coast">海岸蓝橙</a>
+<a href="#lilac">葡萄紫粉</a></nav></header>
+<div class="lane" tabindex="0" role="region" aria-label="一图细读并排样张，可横向滚动">
+<div class="columns">
+<article class="sample" id="coast">
+<header class="sample-head"><div class="sample-title"><h3>海岸蓝橙</h3><span>库内参照 · 图 6</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFF8EE"></i>#FFF8EE</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#1B4E78"></i>#1B4E78</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#3673B5"></i>#3673B5</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#EE8D50"></i>#EE8D50</dd></div></dl></header>
+<!-- Sample: coast -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFF8EE;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+          <h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">目光怎样走进清晨渔港</span></h2>
+          <p style="margin:0 0 16px;"><span leaf="">这幅插画想让目光从开阔的水面走到船边，再顺着倒影回到岸上。为什么最先被看见的，会是船边那只小小的救生圈？</span></p>
+
+          <section style="margin:0 0 20px;">
+            <span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+          </section>
+
+          <section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让海水留出空间</span></h3>
+            <p style="margin:0 0 17px;"><span leaf="">左侧留给大片蓝水。几笔浅金色的浮光从画面左上散开，零零落落，一直到白船旁边。</span></p>
+
+            <h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让救生圈成为焦点</span></h3>
+            <span leaf=""><img src="../harbor-layout-comparison/harbor-ring.webp" width="672" height="338" alt="蓝白船舷上的橙色救生圈和水里的橙色倒影" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 8px;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">局部｜救生圈和被水纹打散的倒影</span></p>
+            <p style="margin:0 0 17px;"><span leaf="">船身只有蓝和白，</span><span leaf="" style="background-color:#E4F2FC;color:#292522;font-weight:700;">一小块橙色</span><span leaf="">便显得格外清楚。水里的橙更淡、更碎，目光也跟着向下走了一步。</span></p>
+
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让石阶接住视线</span></h3>
+            <p style="margin:0 0 20px;"><span leaf="">再往右下看，石阶的亮面和黄色缆绳都比水面暖。石阶一层一层伸进水边，把远处的船和眼前的岸连在一起。</span></p>
+          </section>
+
+          <section style="margin:0 0 18px;padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+            <p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「把画缩小再看一次，橙色仍然能在蓝色里一眼找到。」</span></p>
+          </section>
+          <section style="padding:11px 12px;border-top:2px solid #3673B5;background-color:#E4F2FC;">
+            <p style="margin:0;"><span leaf="">救生圈先被看见，靠的是它附近大片冷蓝。倒影和石阶随后接力，让目光在画面里多走了一程。</span></p>
+          </section>
+        </section>
+<!-- End sample -->
+</article>
+<article class="sample" id="lilac">
+<header class="sample-head"><div class="sample-title"><h3>葡萄紫粉</h3><span>图 5 · 浪漫</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFFAF6"></i>#FFFAF6</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#533D6D"></i>#533D6D</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#AF97CD"></i>#AF97CD</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#F2C1D2"></i>#F2C1D2</dd></div></dl></header>
+<!-- Sample: lilac -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFFAF6;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+          <h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#533D6D;"><span leaf="">目光怎样走进清晨渔港</span></h2>
+          <p style="margin:0 0 16px;"><span leaf="">这幅插画想让目光从开阔的水面走到船边，再顺着倒影回到岸上。为什么最先被看见的，会是船边那只小小的救生圈？</span></p>
+
+          <section style="margin:0 0 20px;">
+            <span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+          </section>
+
+          <section style="padding-left:13px;border-left:1px solid #D8C4E8;">
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#533D6D;"><span leaf="">让海水留出空间</span></h3>
+            <p style="margin:0 0 17px;"><span leaf="">左侧留给大片蓝水。几笔浅金色的浮光从画面左上散开，零零落落，一直到白船旁边。</span></p>
+
+            <h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#533D6D;"><span leaf="">让救生圈成为焦点</span></h3>
+            <span leaf=""><img src="../harbor-layout-comparison/harbor-ring.webp" width="672" height="338" alt="蓝白船舷上的橙色救生圈和水里的橙色倒影" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 8px;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">局部｜救生圈和被水纹打散的倒影</span></p>
+            <p style="margin:0 0 17px;"><span leaf="">船身只有蓝和白，</span><span leaf="" style="background-color:#EFE6F8;color:#292522;font-weight:700;">一小块橙色</span><span leaf="">便显得格外清楚。水里的橙更淡、更碎，目光也跟着向下走了一步。</span></p>
+
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#533D6D;"><span leaf="">让石阶接住视线</span></h3>
+            <p style="margin:0 0 20px;"><span leaf="">再往右下看，石阶的亮面和黄色缆绳都比水面暖。石阶一层一层伸进水边，把远处的船和眼前的岸连在一起。</span></p>
+          </section>
+
+          <section style="margin:0 0 18px;padding:9px 12px;border-left:3px solid #F2C1D2;background-color:#F8E8EE;">
+            <p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「把画缩小再看一次，橙色仍然能在蓝色里一眼找到。」</span></p>
+          </section>
+          <section style="padding:11px 12px;border-top:2px solid #AF97CD;background-color:#EFE6F8;">
+            <p style="margin:0;"><span leaf="">救生圈先被看见，靠的是它附近大片冷蓝。倒影和石阶随后接力，让目光在画面里多走了一程。</span></p>
+          </section>
+        </section>
+<!-- End sample -->
+</article>
+</div>
+</div>
+</section>
+<section class="group" id="recipe" data-count="3" aria-labelledby="recipe-heading">
+<header class="group-head"><h2 id="recipe-heading">配色示范</h2><p>同一套图文，第一个例子是封面，第二个例子是正文提示卡。</p><nav class="jump" aria-label="横向定位配色"><a href="#party">钴蓝花火</a>
+<a href="#warm">西柚日光</a>
+<a href="#peach">蜜桃橘光</a></nav></header>
+<div class="lane" tabindex="0" role="region" aria-label="配色示范并排样张，可横向滚动">
+<div class="columns">
+<article class="sample" id="party">
+<header class="sample-head"><div class="sample-title"><h3>钴蓝花火</h3><span>图 8 · 尽兴</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FCF9EF"></i>#FCF9EF</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#23497B"></i>#23497B</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#6198EE"></i>#6198EE</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#F096AD"></i>#F096AD</dd></div><div><dt>辅助</dt><dd><i aria-hidden="true" style="background:#F1A863"></i>#F1A863</dd></div></dl></header>
+<!-- Sample: party -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FCF9EF;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<h2 style="margin:0 0 8px;color:#23497B;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">给海边手记做一套配色</span></h2>
+<p style="margin:0 0 16px;"><span leaf="">一张封面负责让人停下，一张正文卡负责把信息说清。把同一组颜色放进两处，看看各自该占多少地方。</span></p>
+<section style="margin:0 0 18px;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">先给颜色分工</span></h3>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #FCF9EF;background-color:#EAF1FF;">
+<p style="margin:0;"><span leaf="" style="color:#23497B;font-weight:700;">底色</span><span leaf="">　给长标题和正文留空。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #6198EE;background-color:#EAF1FF;">
+<p style="margin:0;"><span leaf="" style="color:#23497B;font-weight:700;">主色</span><span leaf="">　封面上铺一片，正文里收成一线。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F096AD;background-color:#EAF1FF;">
+<p style="margin:0;"><span leaf="" style="color:#23497B;font-weight:700;">点睛色</span><span leaf="">　只放在日期题签和提醒侧边。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F1A863;background-color:#EAF1FF;">
+<p style="margin:0;"><span leaf="" style="color:#23497B;font-weight:700;">辅助色</span><span leaf="">　留在短分隔线，帮助区分内容。</span></p>
+</section>
+</section>
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在封面</span></h3>
+<section style="padding:15px;background-color:#6198EE;border-bottom:3px solid #F1A863;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#292522;"><span leaf="">周末随手记</span></p>
+<section style="padding:15px 13px;background-color:#FCF9EF;">
+<h2 style="margin:0 0 8px;color:#23497B;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">海边的一天</span></h2>
+<p style="margin:0;color:#23497B;font-size:14px;"><span leaf="">码头 · 花摊 · 旧书屋</span></p>
+</section>
+<p style="margin:10px 0 0;font-size:13px;line-height:1.7;"><span leaf="" style="display:inline-block;padding:2px 8px;background-color:#F096AD;color:#292522;font-weight:700;">周六上午</span></p>
+</section>
+<p style="margin:6px 0 18px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">主色给封面划出边界，标题落在纸底上。</span></p>
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在正文提示卡</span></h3>
+<section style="padding:11px 12px;background-color:#EAF1FF;border-top:3px solid #6198EE;border-left:4px solid #F096AD;border-bottom:2px solid #F1A863;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">到书屋坐一会儿</span></h3>
+<p style="margin:0;"><span leaf="">窗边桌子能看见海。想找那幅小船插画，翻到</span><span leaf="" style="color:#292522;background-color:#FBE8EF;font-weight:700;">铺着蓝水的那页</span><span leaf="">。</span></p>
+</section>
+<p style="margin:6px 0 14px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">正文里保留小色条，把多出来的面积还给文字。</span></p>
+<section style="padding:9px 11px;border-left:4px solid #F096AD;background-color:#FBE8EF;">
+<p style="margin:0 0 4px;color:#23497B;font-size:13px;font-weight:700;line-height:1.65;"><span leaf="">套用这组配色时</span></p>
+<p style="margin:0;"><span leaf="">先定纸底和标题，再选栏目主色。最后才给一处需要读者注意的信息上点睛色。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+<article class="sample" id="warm">
+<header class="sample-head"><div class="sample-title"><h3>西柚日光</h3><span>图 3 · 活力</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFFBF2"></i>#FFFBF2</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#733A23"></i>#733A23</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#EF8B6F"></i>#EF8B6F</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#F1B366"></i>#F1B366</dd></div><div><dt>辅助</dt><dd><i aria-hidden="true" style="background:#F9E07D"></i>#F9E07D</dd></div></dl></header>
+<!-- Sample: warm -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FFFBF2;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<h2 style="margin:0 0 8px;color:#733A23;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">给海边手记做一套配色</span></h2>
+<p style="margin:0 0 16px;"><span leaf="">一张封面负责让人停下，一张正文卡负责把信息说清。把同一组颜色放进两处，看看各自该占多少地方。</span></p>
+<section style="margin:0 0 18px;">
+<h3 style="margin:0 0 8px;color:#733A23;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">先给颜色分工</span></h3>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #FFFBF2;background-color:#FDECE3;">
+<p style="margin:0;"><span leaf="" style="color:#733A23;font-weight:700;">底色</span><span leaf="">　给长标题和正文留空。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #EF8B6F;background-color:#FDECE3;">
+<p style="margin:0;"><span leaf="" style="color:#733A23;font-weight:700;">主色</span><span leaf="">　封面上铺一片，正文里收成一线。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F1B366;background-color:#FDECE3;">
+<p style="margin:0;"><span leaf="" style="color:#733A23;font-weight:700;">点睛色</span><span leaf="">　只放在日期题签和提醒侧边。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F9E07D;background-color:#FDECE3;">
+<p style="margin:0;"><span leaf="" style="color:#733A23;font-weight:700;">辅助色</span><span leaf="">　留在短分隔线，帮助区分内容。</span></p>
+</section>
+</section>
+<h3 style="margin:0 0 8px;color:#733A23;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在封面</span></h3>
+<section style="padding:15px;background-color:#EF8B6F;border-bottom:3px solid #F9E07D;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#292522;"><span leaf="">周末随手记</span></p>
+<section style="padding:15px 13px;background-color:#FFFBF2;">
+<h2 style="margin:0 0 8px;color:#733A23;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">海边的一天</span></h2>
+<p style="margin:0;color:#733A23;font-size:14px;"><span leaf="">码头 · 花摊 · 旧书屋</span></p>
+</section>
+<p style="margin:10px 0 0;font-size:13px;line-height:1.7;"><span leaf="" style="display:inline-block;padding:2px 8px;background-color:#F1B366;color:#292522;font-weight:700;">周六上午</span></p>
+</section>
+<p style="margin:6px 0 18px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">主色给封面划出边界，标题落在纸底上。</span></p>
+<h3 style="margin:0 0 8px;color:#733A23;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在正文提示卡</span></h3>
+<section style="padding:11px 12px;background-color:#FDECE3;border-top:3px solid #EF8B6F;border-left:4px solid #F1B366;border-bottom:2px solid #F9E07D;">
+<h3 style="margin:0 0 8px;color:#733A23;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">到书屋坐一会儿</span></h3>
+<p style="margin:0;"><span leaf="">窗边桌子能看见海。想找那幅小船插画，翻到</span><span leaf="" style="color:#292522;background-color:#FFF1B9;font-weight:700;">铺着蓝水的那页</span><span leaf="">。</span></p>
+</section>
+<p style="margin:6px 0 14px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">正文里保留小色条，把多出来的面积还给文字。</span></p>
+<section style="padding:9px 11px;border-left:4px solid #F1B366;background-color:#FFF1B9;">
+<p style="margin:0 0 4px;color:#733A23;font-size:13px;font-weight:700;line-height:1.65;"><span leaf="">套用这组配色时</span></p>
+<p style="margin:0;"><span leaf="">先定纸底和标题，再选栏目主色。最后才给一处需要读者注意的信息上点睛色。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+<article class="sample" id="peach">
+<header class="sample-head"><div class="sample-title"><h3>蜜桃橘光</h3><span>图 2 · 心动</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FEFEF1"></i>#FEFEF1</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#713D47"></i>#713D47</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#EEACAC"></i>#EEACAC</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#F0A568"></i>#F0A568</dd></div><div><dt>辅助</dt><dd><i aria-hidden="true" style="background:#F9E193"></i>#F9E193</dd></div></dl></header>
+<!-- Sample: peach -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FEFEF1;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<h2 style="margin:0 0 8px;color:#713D47;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">给海边手记做一套配色</span></h2>
+<p style="margin:0 0 16px;"><span leaf="">一张封面负责让人停下，一张正文卡负责把信息说清。把同一组颜色放进两处，看看各自该占多少地方。</span></p>
+<section style="margin:0 0 18px;">
+<h3 style="margin:0 0 8px;color:#713D47;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">先给颜色分工</span></h3>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #FEFEF1;background-color:#F9E9E6;">
+<p style="margin:0;"><span leaf="" style="color:#713D47;font-weight:700;">底色</span><span leaf="">　给长标题和正文留空。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #EEACAC;background-color:#F9E9E6;">
+<p style="margin:0;"><span leaf="" style="color:#713D47;font-weight:700;">主色</span><span leaf="">　封面上铺一片，正文里收成一线。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F0A568;background-color:#F9E9E6;">
+<p style="margin:0;"><span leaf="" style="color:#713D47;font-weight:700;">点睛色</span><span leaf="">　只放在日期题签和提醒侧边。</span></p>
+</section>
+<section style="padding:4px 10px;margin:0 0 6px;border-left:5px solid #F9E193;background-color:#F9E9E6;">
+<p style="margin:0;"><span leaf="" style="color:#713D47;font-weight:700;">辅助色</span><span leaf="">　留在短分隔线，帮助区分内容。</span></p>
+</section>
+</section>
+<h3 style="margin:0 0 8px;color:#713D47;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在封面</span></h3>
+<section style="padding:15px;background-color:#EEACAC;border-bottom:3px solid #F9E193;">
+<p style="margin:0 0 8px;font-size:13px;font-weight:700;color:#292522;"><span leaf="">周末随手记</span></p>
+<section style="padding:15px 13px;background-color:#FEFEF1;">
+<h2 style="margin:0 0 8px;color:#713D47;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">海边的一天</span></h2>
+<p style="margin:0;color:#713D47;font-size:14px;"><span leaf="">码头 · 花摊 · 旧书屋</span></p>
+</section>
+<p style="margin:10px 0 0;font-size:13px;line-height:1.7;"><span leaf="" style="display:inline-block;padding:2px 8px;background-color:#F0A568;color:#292522;font-weight:700;">周六上午</span></p>
+</section>
+<p style="margin:6px 0 18px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">主色给封面划出边界，标题落在纸底上。</span></p>
+<h3 style="margin:0 0 8px;color:#713D47;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">用在正文提示卡</span></h3>
+<section style="padding:11px 12px;background-color:#F9E9E6;border-top:3px solid #EEACAC;border-left:4px solid #F0A568;border-bottom:2px solid #F9E193;">
+<h3 style="margin:0 0 8px;color:#713D47;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;text-align:left;"><span leaf="">到书屋坐一会儿</span></h3>
+<p style="margin:0;"><span leaf="">窗边桌子能看见海。想找那幅小船插画，翻到</span><span leaf="" style="color:#292522;background-color:#FDF0CA;font-weight:700;">铺着蓝水的那页</span><span leaf="">。</span></p>
+</section>
+<p style="margin:6px 0 14px;color:#444E47;font-size:13px;line-height:1.65;"><span leaf="">正文里保留小色条，把多出来的面积还给文字。</span></p>
+<section style="padding:9px 11px;border-left:4px solid #F0A568;background-color:#FDF0CA;">
+<p style="margin:0 0 4px;color:#713D47;font-size:13px;font-weight:700;line-height:1.65;"><span leaf="">套用这组配色时</span></p>
+<p style="margin:0;"><span leaf="">先定纸底和标题，再选栏目主色。最后才给一处需要读者注意的信息上点睛色。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+</div>
+</div>
+</section>
+<section class="group" id="photo-notes" data-count="3" aria-labelledby="photo-notes-heading">
+<header class="group-head"><h2 id="photo-notes-heading">图记</h2><p>同一组街角和窗边插画，对照纸底、图注和短记的用色。</p><nav class="jump" aria-label="横向定位配色"><a href="#sage">奶油鼠尾草</a>
+<a href="#leaflight">叶光</a>
+<a href="#mist">雾蓝</a></nav></header>
+<div class="lane" tabindex="0" role="region" aria-label="图记并排样张，可横向滚动">
+<div class="columns">
+<article class="sample" id="sage">
+<header class="sample-head"><div class="sample-title"><h3>奶油鼠尾草</h3><span>图 7 · 治愈</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FAF6EB"></i>#FAF6EB</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#43533F"></i>#43533F</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#B4B99E"></i>#B4B99E</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#F8DD9D"></i>#F8DD9D</dd></div></dl></header>
+<!-- Sample: sage -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:20px 20px 24px;background-color:#FAF6EB;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 17px;">
+<span leaf=""><img src="flower-stall.webp" alt="雨棚底下摆着一排白花和陶罐" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">街角｜花摊旁的浅蓝布棚</span></p>
+</section>
+<section style="margin:0 0 17px;padding:0 0 15px;border-bottom:1px solid #D4D1BD;">
+<h2 style="margin:0 0 8px;color:#43533F;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:center;"><span leaf="">从街角走到窗边</span></h2>
+<p style="margin:0;text-align:center;color:#292522;"><span leaf="">沿着海边慢慢走，记下两处光落到物件上的样子。</span></p>
+</section>
+<p style="margin:0 0 17px;"><span leaf="">花摊开得早。雨棚底下是</span><span leaf="" style="color:#292522;background-color:#F9ECCB;font-weight:700;">一片白花</span><span leaf="">，旁边陶罐的暖色，把木桌的边缘衬得很清楚。</span></p>
+<section style="margin:0 0 13px;">
+<span leaf=""><img src="window-bookshop.webp" alt="旧书屋木桌上有一册翻开的书，窗外是海" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">书屋｜木桌上摊着一本书</span></p>
+</section>
+<section style="padding:9px 11px;background-color:#F2E8D7;border-top:1px solid #D4D1BD;">
+<p style="margin:0;"><span leaf="">再走几步进了书屋。窗外是海，窗内的书页也画着海。合上书之前，又多坐了一会儿。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+<article class="sample" id="leaflight">
+<header class="sample-head"><div class="sample-title"><h3>叶光</h3><span>库内参照</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFFFFF"></i>#FFFFFF</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#054204"></i>#054204</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#054204"></i>#054204</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#79B425"></i>#79B425</dd></div></dl></header>
+<!-- Sample: leaflight -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:20px 20px 24px;background-color:#FFFFFF;color:#202720;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 17px;">
+<span leaf=""><img src="flower-stall.webp" alt="雨棚底下摆着一排白花和陶罐" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">街角｜花摊旁的浅蓝布棚</span></p>
+</section>
+<section style="margin:0 0 17px;padding:0 0 15px;border-bottom:1px solid #CAD9AF;">
+<h2 style="margin:0 0 8px;color:#054204;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:center;"><span leaf="">从街角走到窗边</span></h2>
+<p style="margin:0;text-align:center;color:#202720;"><span leaf="">沿着海边慢慢走，记下两处光落到物件上的样子。</span></p>
+</section>
+<p style="margin:0 0 17px;"><span leaf="">花摊开得早。雨棚底下是</span><span leaf="" style="color:#202720;background-color:#E5F1C8;font-weight:700;">一片白花</span><span leaf="">，旁边陶罐的暖色，把木桌的边缘衬得很清楚。</span></p>
+<section style="margin:0 0 13px;">
+<span leaf=""><img src="window-bookshop.webp" alt="旧书屋木桌上有一册翻开的书，窗外是海" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">书屋｜木桌上摊着一本书</span></p>
+</section>
+<section style="padding:9px 11px;background-color:#F7FBEE;border-top:1px solid #CAD9AF;">
+<p style="margin:0;"><span leaf="">再走几步进了书屋。窗外是海，窗内的书页也画着海。合上书之前，又多坐了一会儿。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+<article class="sample" id="mist">
+<header class="sample-head"><div class="sample-title"><h3>雾蓝</h3><span>库内参照</span></div><dl class="palette"><div><dt>纸底</dt><dd><i aria-hidden="true" style="background:#FFFFFF"></i>#FFFFFF</dd></div><div><dt>标题</dt><dd><i aria-hidden="true" style="background:#375C62"></i>#375C62</dd></div><div><dt>主色</dt><dd><i aria-hidden="true" style="background:#375C62"></i>#375C62</dd></div><div><dt>点睛</dt><dd><i aria-hidden="true" style="background:#735949"></i>#735949</dd></div></dl></header>
+<!-- Sample: mist -->
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:20px 20px 24px;background-color:#FFFFFF;color:#2D3838;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 17px;">
+<span leaf=""><img src="flower-stall.webp" alt="雨棚底下摆着一排白花和陶罐" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">街角｜花摊旁的浅蓝布棚</span></p>
+</section>
+<section style="margin:0 0 17px;padding:0 0 15px;border-bottom:1px solid #D4E1DD;">
+<h2 style="margin:0 0 8px;color:#375C62;font:700 24px/1.42 'Songti SC',STSong,SimSun,serif;text-align:center;"><span leaf="">从街角走到窗边</span></h2>
+<p style="margin:0;text-align:center;color:#2D3838;"><span leaf="">沿着海边慢慢走，记下两处光落到物件上的样子。</span></p>
+</section>
+<p style="margin:0 0 17px;"><span leaf="">花摊开得早。雨棚底下是</span><span leaf="" style="color:#2D3838;background-color:#DCEAE6;font-weight:700;">一片白花</span><span leaf="">，旁边陶罐的暖色，把木桌的边缘衬得很清楚。</span></p>
+<section style="margin:0 0 13px;">
+<span leaf=""><img src="window-bookshop.webp" alt="旧书屋木桌上有一册翻开的书，窗外是海" width="1536" height="1024" loading="lazy" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.65;text-align:center;"><span leaf="">书屋｜木桌上摊着一本书</span></p>
+</section>
+<section style="padding:9px 11px;background-color:#EEF4F2;border-top:1px solid #D4E1DD;">
+<p style="margin:0;"><span leaf="">再走几步进了书屋。窗外是海，窗内的书页也画着海。合上书之前，又多坐了一会儿。</span></p>
+</section>
+</section>
+<!-- End sample -->
+</article>
+</div>
+</div>
+</section>
+  </main>
+  <script>
+    const groups = document.querySelectorAll('.group');
+    const groupLinks = document.querySelectorAll('.groups a');
+    function selectGroup(hash) {
+      const key = Array.from(groups).some((group) => '#' + group.id === hash) ? hash : '#atlas';
+      groups.forEach((group) => { group.hidden = '#' + group.id !== key; });
+      groupLinks.forEach((link) => {
+        if (link.hash === key) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    groupLinks.forEach((link) => link.addEventListener('click', (event) => {
+      event.preventDefault();
+      history.pushState(null, '', link.hash);
+      selectGroup(link.hash);
+      window.scrollTo(0, 0);
+    }));
+    window.addEventListener('popstate', () => selectGroup(location.hash));
+    window.addEventListener('hashchange', () => selectGroup(location.hash));
+    document.querySelectorAll('.jump a').forEach((link) => link.addEventListener('click', (event) => {
+      const group = link.closest('.group');
+      const lane = group.querySelector('.lane');
+      const target = document.getElementById(link.hash.slice(1));
+      if (!target) return;
+      event.preventDefault();
+      const first = lane.querySelector('.sample');
+      lane.scrollLeft = target.offsetLeft - first.offsetLeft;
+    }));
+    selectGroup(location.hash);
+  </script>
+</body>
+</html>

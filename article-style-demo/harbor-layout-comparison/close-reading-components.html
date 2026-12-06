@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>一图细读 × 海岸蓝橙 · 组件样张</title>
+  <style>
+    :root { color-scheme: light; --surface: #F2F0E9; --navy: #173C58; --paper: #FFF8EE; --ink: #292522; --line: #C8D2D4; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--surface); font: 15px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+    h1, h2, p, dl, dd { margin: 0; }
+    a { color: var(--navy); }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 2px solid #1B4E78; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .mast { padding: 29px 20px 0; color: #F5F9FD; background: var(--navy); }
+    .mast-inner { max-width: 981px; margin: 0 auto; }
+    .mast h1 { margin-bottom: 6px; font: 700 clamp(27px, 5vw, 42px)/1.22 "Songti SC", STSong, SimSun, serif; }
+    .mast p { color: #E4F2FC; }
+    .mast::after { content: ""; display: block; height: 3px; margin: 21px -20px 0; background: #EE8D50; }
+    .wrap { max-width: 1021px; display: grid; grid-template-columns: 214px minmax(0, 1fr); gap: 24px; align-items: start; margin: 0 auto; padding: 21px 20px 36px; }
+    .rail { position: sticky; top: 15px; max-height: calc(100vh - 30px); overflow: auto; padding: 14px; background: #FCFBF7; border: 1px solid var(--line); border-radius: 8px; }
+    .rail h2, .rail summary { color: var(--navy); font-size: 14px; font-weight: 750; }
+    .rail summary { cursor: pointer; }
+    .swatches { margin: 8px 0 13px; }
+    .swatches div { display: grid; grid-template-columns: 13px 1fr auto; align-items: center; gap: 6px; margin: 5px 0; font-size: 12px; }
+    .swatches i { width: 13px; height: 13px; border: 1px solid #29252230; }
+    .swatches dd { color: #444E47; font-variant-numeric: tabular-nums; }
+    .jump { display: grid; gap: 3px; margin-top: 4px; }
+    .jump a { padding: 3px 4px; font-size: 13px; text-underline-offset: 2px; }
+    .workspace { min-width: 0; }
+    .controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin-bottom: 14px; }
+    .controls div { display: flex; gap: 4px; }
+    button { min-height: 38px; padding: 5px 10px; border: 1px solid #ADBCC4; border-radius: 5px; background: #FFFFFF; color: var(--navy); font: 650 13px/1.35 system-ui, sans-serif; cursor: pointer; }
+    button[aria-pressed="true"] { border-color: var(--navy); background: var(--navy); color: #FFFFFF; }
+    .paper { width: 100%; max-width: 390px; margin: 0 auto; outline: 1px solid var(--line); background: var(--paper); }
+    .workspace[data-width="desktop"] .paper { max-width: 677px; }
+    #components > section > h2 { display: none; }
+    .paper [data-demo-group] { scroll-margin-top: 16px; }
+    @media (max-width: 740px) {
+      .mast { padding-top: 17px; }
+      .mast::after { margin-top: 14px; }
+      .wrap { display: flex; flex-direction: column; gap: 12px; max-width: 677px; padding: 12px 0 24px; }
+      .rail { position: static; overflow: visible; max-height: none; margin: 0 12px; width: calc(100% - 24px); padding: 8px 10px; }
+      .rail .jump { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .workspace { width: 100%; }
+      .controls { padding: 0 9px; margin-bottom: 9px; }
+      .controls button { min-height: 41px; }
+      .paper { outline: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <h1>一图细读 × 海岸蓝橙</h1>
+      <p>48 个组件 · 8 组</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside class="rail" aria-label="样张配色与目录">
+      <details id="preview-index" open>
+        <summary>配色与区块目录</summary>
+        <dl class="swatches">
+          <div><i aria-hidden="true" style="background:#FFF8EE"></i><dt>页面底</dt><dd>#FFF8EE</dd></div>
+          <div><i aria-hidden="true" style="background:#292522"></i><dt>正文</dt><dd>#292522</dd></div>
+          <div><i aria-hidden="true" style="background:#1B4E78"></i><dt>标题</dt><dd>#1B4E78</dd></div>
+          <div><i aria-hidden="true" style="background:#3673B5"></i><dt>主色章线</dt><dd>#3673B5</dd></div>
+          <div><i aria-hidden="true" style="background:#A1CDEF"></i><dt>观察导线</dt><dd>#A1CDEF</dd></div>
+          <div><i aria-hidden="true" style="background:#EE8D50"></i><dt>点睛侧线</dt><dd>#EE8D50</dd></div>
+          <div><i aria-hidden="true" style="background:#FCEAD8"></i><dt>摘句底</dt><dd>#FCEAD8</dd></div>
+          <div><i aria-hidden="true" style="background:#E4F2FC"></i><dt>关键词浅底</dt><dd>#E4F2FC</dd></div>
+        </dl>
+        <nav class="jump" aria-label="跳到组件组">
+          <a href="#opening">开篇与读图定位</a>
+          <a href="#text">章题与正文</a>
+          <a href="#observations">局部观察与引文</a>
+          <a href="#media">主图、局部与图注</a>
+          <a href="#callouts">说明、提醒与复核</a>
+          <a href="#structures">列表、流程、数据与对照</a>
+          <a href="#technical">代码、资料与延伸</a>
+          <a href="#closing">回看与篇尾</a>
+        </nav>
+      </details>
+    </aside>
+    <section class="workspace" data-width="phone" aria-label="文章排版预览">
+      <div class="controls">
+        <div role="group" aria-label="预览内容">
+          <button type="button" data-view="components" aria-controls="components" aria-pressed="true">全部组件</button>
+          <button type="button" data-view="complete-article" aria-controls="complete-article" aria-pressed="false">整篇试排</button>
+        </div>
+        <div role="group" aria-label="预览宽度">
+          <button type="button" data-width-choice="phone" aria-pressed="true">手机 390</button>
+          <button type="button" data-width-choice="desktop" aria-pressed="false">桌面 677</button>
+        </div>
+      </div>
+      <div class="paper" id="components">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFF8EE;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<!-- THEME-NAME: 一图细读 -->
+<!-- THEME-ID: theme-close-reading -->
+<!-- THEME-DESCRIPTION: 带着一个问题看全图，按画面位置逐处观察，回到开头的问题。 -->
+<!-- THEME-COLOR: #3673B5 -->
+<!-- THEME-BACKGROUND-COLOR: #FFF8EE -->
+<!-- THEME-TEXT-COLOR: #292522 -->
+<!-- THEME-ACCENT-COLOR: #EE8D50 -->
+<!-- THEME-DECORATION-COLOR: #A1CDEF -->
+<!-- THEME-FONT-PREFERENCE: system -->
+<!-- THEME-DESIGN-TECHNIQUE-TAGS: 问题开场，全图与局部，单列观察 -->
+<!-- THEME-STYLE-FEATURE-TAGS: 宋体章题，暖纸底，蓝色细导线 -->
+<!-- THEME-SCENE-TAGS: 插画赏析，绘本跨页，封面解读 -->
+<!-- THEME-RADIUS-PREFERENCE: 0 -->
+<!-- THEME-SHADOW-PREFERENCE: 无 -->
+<!-- THEME-KEYWORD-BACKGROUND: #E4F2FC -->
+<!-- THEME-KEYWORD-TEXT-COLOR: #292522 -->
+<h2 style="margin:0 0 7px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">一图细读 × 海岸蓝橙</span></h2>
+<p style="margin:0 0 25px;"><span leaf="">从一个观看问题进入，给出完整图，逐处读细节。</span></p>
+<section data-demo-group="opening" id="opening" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">开篇与读图定位</span></h2>
+<!-- Block: 标题与提问 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">标题与提问</span></p>
+<h2 style="margin:0 0 10px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">目光怎样走进清晨渔港</span></h2>
+<p style="margin:0;"><span leaf="">蓝色铺满水面，为什么最先被认出来的，却是船边那只小小的救生圈？</span></p>
+</section>
+<!-- Block: 带主图的开篇 -->
+<!-- Anchor -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">带主图的开篇</span></p>
+<h2 style="margin:0 0 10px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">清晨渔港</span></h2>
+<p style="margin:0 0 12px;"><span leaf="">先看完整画面，记下目光第一次停留的位置。</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+</section>
+</section>
+<!-- Block: 导读提要 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">导读提要</span></p>
+<section style="padding:9px 12px;border-left:3px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">先看哪里</span></p>
+<p style="margin:0;"><span leaf="">先看水面留下的空间，再看船边的橙，最后顺着倒影回到岸上。</span></p>
+</section>
+</section>
+<!-- Block: 观看顺序 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">观看顺序</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">左侧　</span><span leaf="">看散开的水纹。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">右上　</span><span leaf="">找救生圈和倒影。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">右下　</span><span leaf="">看石阶把目光带回岸边。</span></p>
+</section>
+</section>
+<!-- Block: 作品信息 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">作品信息</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;padding:7px 0;border-block:1px solid #A1CDEF;"><span leaf="">题名｜清晨渔港　媒材｜数字水粉</span></p>
+</section>
+</section>
+<section data-demo-group="text" id="text" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">章题与正文</span></h2>
+<!-- Block: 观察章题 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">观察章题</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让海水留出空间</span></h3>
+<p style="margin:0;"><span leaf="">左侧留给大片蓝水，浅金色的浮光一直散到船旁。</span></p>
+</section>
+</section>
+<!-- Block: 定位小标题 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">定位小标题</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">船舷下方　</span><span leaf="">水纹把倒影分成几段。</span></p>
+</section>
+<!-- Block: 连续正文 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">连续正文</span></p>
+<p style="margin:0 0 9px;"><span leaf="">近处的水比较亮，越过浮光往远处看，蓝色一点点压深。白船进入画面时，水面依然留着充足的空间。</span></p>
+<p style="margin:0;"><span leaf="">把目光拉回右下角，石阶和缆绳把蓝色里那点暖意接到了岸上。</span></p>
+</section>
+<!-- Block: 浅底关键词 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">浅底关键词</span></p>
+<p style="margin:0;"><span leaf="">在大片冷蓝里，</span><span leaf="" style="font-weight:700;color:#292522;background-color:#E4F2FC;">一小块橙色</span><span leaf="">就足以标出船的位置。</span></p>
+</section>
+<!-- Block: 纯粗体 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">纯粗体</span></p>
+<p style="margin:0;"><span leaf="">第一眼可以先找</span><span leaf="" style="font-weight:700;">白船与橙圈的交界</span><span leaf="">。</span></p>
+</section>
+<!-- Block: 图文转场 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">图文转场</span></p>
+<p style="margin:0;padding:9px 0;border-top:1px solid #A1CDEF;color:#1B4E78;"><span leaf="">顺着倒影往右看，下一处是受光的石阶。</span></p>
+</section>
+<!-- Block: 章节分隔 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">章节分隔</span></p>
+<section style="width:36px;height:2px;background-color:#3673B5;font-size:0;line-height:0;margin:12px 0;">
+<span leaf=""><br></span>
+</section>
+</section>
+</section>
+<section data-demo-group="observations" id="observations" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">局部观察与引文</span></h2>
+<!-- Block: 连续观察组 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">连续观察组</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">水面先铺开</span></h3>
+<p style="margin:0 0 12px;"><span leaf="">冷蓝建立画面的大关系。</span></p>
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">橙色把目光拉近</span></h3>
+<p style="margin:0 0 12px;"><span leaf="">船和水之间，暖色只集中在一个很小的物件上。</span></p>
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">由倒影回到石阶</span></h3>
+<p style="margin:0;"><span leaf="">走到这里，画面的远近才连在一起。</span></p>
+</section>
+</section>
+<!-- Block: 局部图与观察 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">局部图与观察</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">船舷和倒影</span></h3>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor-ring.webp" width="672" height="338" alt="蓝白船舷上的橙色救生圈和水里的橙色倒影" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">局部｜救生圈和被水纹打散的倒影</span></p>
+</section>
+<p style="margin:8px 0 0;"><span leaf="">救生圈的实色集中在船身上，倒影则分散在水纹里。</span></p>
+</section>
+</section>
+<!-- Block: 篇首题记 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">篇首题记</span></p>
+<p style="margin:0;padding:8px 0;text-align:center;color:#1B4E78;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「天色还早，船边已经亮了。」</span></p>
+</section>
+<!-- Block: 正文侧引 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">正文侧引</span></p>
+<section style="padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「把画缩小再看一次，橙色仍然能在蓝色里一眼找到。」</span></p>
+</section>
+</section>
+<!-- Block: 带出处的引文 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">带出处的引文</span></p>
+<section style="padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「先给水面留白，船的位置自然会被看见。」</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:5px;"><span leaf="">摘自本篇构图笔记</span></p>
+</section>
+</section>
+<!-- Block: 一句观察结论 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">一句观察结论</span></p>
+<section style="padding:8px 0;border-block:1px solid #A1CDEF;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;font-weight:700;color:#1B4E78;"><span leaf="">暖色把视线拉近，倒影再把它交给水面。</span></p>
+</section>
+</section>
+</section>
+<section data-demo-group="media" id="media" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">主图、局部与图注</span></h2>
+<!-- Block: 完整主图 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">完整主图</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+</section>
+</section>
+<!-- Block: 独立局部图版 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">独立局部图版</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor-stairs.webp" width="700" height="352" alt="受光的石阶上盘着一卷黄缆绳" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">局部｜石阶朝水面逐级下降</span></p>
+</section>
+</section>
+<!-- Block: 两张图依次呈现 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">两张图依次呈现</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+</section>
+<section style="margin:14px 0 0;">
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor-ring.webp" width="672" height="338" alt="蓝白船舷上的橙色救生圈和水里的橙色倒影" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">局部｜救生圈和被水纹打散的倒影</span></p>
+</section>
+</section>
+</section>
+<!-- Block: 小幅参考图 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">小幅参考图</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="210" height="140" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">缩略看全图｜看救生圈是否还清楚</span></p>
+</section>
+</section>
+<!-- Block: 图注单行 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">图注单行</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;padding-top:6px;border-top:1px solid #A1CDEF;"><span leaf="">局部｜船舷外缘与救生圈</span></p>
+</section>
+<!-- Block: 图注与来源 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">图注与来源</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:2px;"><span leaf="">画面来源｜本篇示范插画</span></p>
+</section>
+<!-- Block: 缺图说明 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">缺图说明</span></p>
+<section style="padding:9px 12px;border-left:3px solid #A1CDEF;background-color:#F4F5EF;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">局部图待补</span></p>
+<p style="margin:0;"><span leaf="">可先在全图右上方找到橙色救生圈，对照船舷和倒影。</span></p>
+</section>
+</section>
+</section>
+<section data-demo-group="callouts" id="callouts" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">说明、提醒与复核</span></h2>
+<!-- Block: 观察提示 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">观察提示</span></p>
+<section style="padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">试试看</span></p>
+<p style="margin:0;"><span leaf="">遮住右上方的救生圈，看看视线会不会先落在石阶。</span></p>
+</section>
+</section>
+<!-- Block: 适用条件 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">适用条件</span></p>
+<section style="padding:9px 12px;border-left:3px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">观看条件</span></p>
+<p style="margin:0;"><span leaf="">同一张图保留完整画幅，比较缩略图和原尺寸时沿用同一裁切。</span></p>
+</section>
+</section>
+<!-- Block: 辨识提醒 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">辨识提醒</span></p>
+<section style="padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">辨识提醒</span></p>
+<p style="margin:0;"><span leaf="">深蓝倒影紧贴船体。观察橙色水纹时，要把它和船底的暗部区分开。</span></p>
+</section>
+</section>
+<!-- Block: 复看回执 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">复看回执</span></p>
+<section style="padding:9px 12px;border-left:3px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">复看结果</span></p>
+<p style="margin:0;"><span leaf="">缩小画面后仍能找到救生圈，说明主焦点在小尺寸下也成立。</span></p>
+</section>
+</section>
+<!-- Block: 附注 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">附注</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">附注｜看水面时可以先忽略岸边的植物和绳结。</span></p>
+</section>
+</section>
+<section data-demo-group="structures" id="structures" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">列表、流程、数据与对照</span></h2>
+<!-- Block: 观察要点列表 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">观察要点列表</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">•　</span><span leaf="">左边看浮光的间距。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">•　</span><span leaf="">右上看救生圈的轮廓。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">•　</span><span leaf="">右下看石阶的亮边。</span></p>
+</section>
+</section>
+<!-- Block: 有序观察清单 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">有序观察清单</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">1.　</span><span leaf="">看整图，找第一眼停留处。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">2.　</span><span leaf="">看局部，说明颜色怎样分布。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">3.　</span><span leaf="">回到整图，检查是否还能辨认。</span></p>
+</section>
+</section>
+<!-- Block: 勾选检查表 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">勾选检查表</span></p>
+<section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">✓　</span><span leaf="">橙圈在缩略图上仍然清楚。</span></p>
+<p style="margin:0;"><span leaf="" style="color:#1B4E78;font-weight:700;">□　</span><span leaf="">在深色屏幕背景下再看一次。</span></p>
+</section>
+</section>
+<!-- Block: 阅读流程 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">阅读流程</span></p>
+<p style="margin:0;padding:9px 10px;background-color:#E4F2FC;color:#1B4E78;font-weight:700;"><span leaf="">看全图 → 定位橙圈 → 看倒影 → 回到全图</span></p>
+</section>
+<!-- Block: 单项观察指标 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">单项观察指标</span></p>
+<section style="padding:9px 12px;border-top:2px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;color:#1B4E78;font-size:22px;line-height:1.45;font-weight:700;"><span leaf="">3 处观察位置</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">水面、船舷、石阶</span></p>
+</section>
+</section>
+<!-- Block: 区域对照表 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">区域对照表</span></p>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:14px;line-height:1.65;">
+<thead style="background-color:#E4F2FC;color:#1B4E78;"><tr><th scope="col" style="padding:7px;border-bottom:1px solid #A1CDEF;text-align:left;overflow-wrap:break-word;"><span leaf="">画面位置</span></th><th scope="col" style="padding:7px;border-bottom:1px solid #A1CDEF;text-align:left;overflow-wrap:break-word;"><span leaf="">颜色关系</span></th><th scope="col" style="padding:7px;border-bottom:1px solid #A1CDEF;text-align:left;overflow-wrap:break-word;"><span leaf="">观看作用</span></th></tr></thead>
+<tbody>
+<tr><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">左侧水面</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">冷蓝为主</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">铺开空间</span></td></tr>
+<tr><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">右上船舷</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">蓝白衬橙</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">定位焦点</span></td></tr>
+<tr><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">右下石阶</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">暖白与淡黄</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">收回目光</span></td></tr>
+</tbody>
+</table>
+</section>
+<!-- Block: 原图与缩略对照 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">原图与缩略对照</span></p>
+<table style="width:100%;border-collapse:collapse;table-layout:fixed;text-align:left;font-size:14px;line-height:1.65;">
+<thead style="background-color:#E4F2FC;color:#1B4E78;"><tr><th scope="col" style="padding:7px;border-bottom:1px solid #A1CDEF;text-align:left;overflow-wrap:break-word;"><span leaf="">观看方式</span></th><th scope="col" style="padding:7px;border-bottom:1px solid #A1CDEF;text-align:left;overflow-wrap:break-word;"><span leaf="">保留的细节</span></th></tr></thead>
+<tbody>
+<tr><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">完整画幅</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">能看见橙圈和分开的倒影。</span></td></tr>
+<tr><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">缩略画幅</span></td><td style="padding:7px;border-bottom:1px solid #D8E1E5;overflow-wrap:break-word;"><span leaf="">橙圈仍在，水纹细节变弱。</span></td></tr>
+</tbody>
+</table>
+</section>
+<!-- Block: 观察问答 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">观察问答</span></p>
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">为什么橙色更显眼？</span></h3>
+<p style="margin:0;"><span leaf="">它面积小，位置集中，周围又是大面积冷蓝。</span></p>
+</section>
+</section>
+<section data-demo-group="technical" id="technical" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">代码、资料与延伸</span></h2>
+<!-- Block: 行内代码 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">行内代码</span></p>
+<p style="margin:0;"><span leaf="">图稿字段 </span><span leaf="" style="font-family:Consolas,Menlo,monospace;background-color:#E4F2FC;padding:1px 3px;">focus</span><span leaf=""> 用来记录第一眼的停留位置。</span></p>
+</section>
+<!-- Block: 代码围栏 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">代码围栏</span></p>
+<section style="padding:10px 12px;background-color:#163B58;color:#F5F9FD;">
+<p style="margin:0;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.6;"><span leaf="">focus: life_ring</span></p>
+<p style="margin:0;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.6;"><span leaf="">panel: harbor</span></p>
+<p style="margin:0;font-family:Consolas,Menlo,monospace;font-size:14px;line-height:1.6;"><span leaf="">crop: right_upper</span></p>
+</section>
+</section>
+<!-- Block: 资料条目 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">资料条目</span></p>
+<section style="padding:9px 12px;border-left:3px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:4px;"><span leaf="">配图资料</span></p>
+<p style="margin:0;"><span leaf="">《清晨渔港》全图与两处局部，用于对照构图与着色。</span></p>
+</section>
+</section>
+<!-- Block: 延伸阅读 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">延伸阅读</span></p>
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">看另一种取景</span></h3>
+<p style="margin:0;"><span leaf="">试着读一张把主物件放在画面中央的图，对照第一次停留的位置。</span></p>
+</section>
+<!-- Block: 图源与署名 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">图源与署名</span></p>
+<section style="padding-top:7px;border-top:1px solid #A1CDEF;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">插画｜本篇示范图</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">文字｜排版试读稿</span></p>
+</section>
+</section>
+<!-- Block: 勘误与联系 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">勘误与联系</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;padding:7px 0;border-bottom:1px solid #A1CDEF;"><span leaf="">勘误联系｜本刊编辑部</span></p>
+</section>
+</section>
+<section data-demo-group="closing" id="closing" style="margin:0 0 28px;">
+<h2 style="margin:0 0 13px;font:700 24px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">回看与篇尾</span></h2>
+<!-- Block: 回应开篇问题 -->
+<!-- Anchor -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">回应开篇问题</span></p>
+<section style="padding:11px 12px;border-top:2px solid #3673B5;background-color:#E4F2FC;">
+<p style="margin:0;"><span leaf="">救生圈先被看见，靠的是它附近大片冷蓝。倒影和石阶随后接力，让目光在画面里多走了一程。</span></p>
+</section>
+</section>
+<!-- Block: 留一个复看问题 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">留一个复看问题</span></p>
+<h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">再看一遍，眼睛停在哪里？</span></h3>
+<p style="margin:0;"><span leaf="">从橙圈开始找一条新路线，看看这次是否还会沿水面走到石阶。</span></p>
+</section>
+<!-- Block: 尾图回望 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">尾图回望</span></p>
+<section style="margin:0;">
+<span leaf=""><img src="../harbor-layout-comparison/harbor.webp" width="350" height="233" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="display:block;max-width:100%;height:auto;margin:0 auto;"></span>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;margin-top:6px;"><span leaf="">回到全图｜蓝水、橙圈和石阶现在连成一条视线路线</span></p>
+</section>
+</section>
+<!-- Block: 作者落款 -->
+<section style="margin:0 0 22px;padding-top:10px;border-top:1px solid #D8E1E5;">
+<p style="margin:0;font-size:13px;line-height:1.6;color:#1B4E78;font-weight:700;margin-bottom:7px;"><span leaf="">作者落款</span></p>
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;padding-top:7px;border-top:1px solid #A1CDEF;"><span leaf="">文字与排版｜栏目编辑</span></p>
+</section>
+</section>
+</section>
+      </div>
+      <div class="paper" id="complete-article" hidden>
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFF8EE;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+          <h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">目光怎样走进清晨渔港</span></h2>
+          <p style="margin:0 0 16px;"><span leaf="">这幅插画想让目光从开阔的水面走到船边，再顺着倒影回到岸上。为什么最先被看见的，会是船边那只小小的救生圈？</span></p>
+
+          <section style="margin:0 0 20px;">
+            <span leaf=""><img src="harbor.webp" width="1536" height="1024" alt="清晨的小渔港，蓝水映着白船，右下方是临水石阶" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 0;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">全图｜蓝水、白船和临水石阶</span></p>
+          </section>
+
+          <section style="padding-left:13px;border-left:1px solid #A1CDEF;">
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让海水留出空间</span></h3>
+            <p style="margin:0 0 17px;"><span leaf="">左侧留给大片蓝水。几笔浅金色的浮光从画面左上散开，零零落落，一直到白船旁边。</span></p>
+
+            <h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让救生圈成为焦点</span></h3>
+            <span leaf=""><img src="harbor-ring.webp" width="672" height="338" alt="蓝白船舷上的橙色救生圈和水里的橙色倒影" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span>
+            <p style="margin:6px 0 8px;color:#444E47;font-size:13px;line-height:1.6;"><span leaf="">局部｜救生圈和被水纹打散的倒影</span></p>
+            <p style="margin:0 0 17px;"><span leaf="">船身只有蓝和白，</span><span leaf="" style="background-color:#E4F2FC;color:#292522;font-weight:700;">一小块橙色</span><span leaf="">便显得格外清楚。水里的橙更淡、更碎，目光也跟着向下走了一步。</span></p>
+
+            <h3 style="margin:0 0 5px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">让石阶接住视线</span></h3>
+            <p style="margin:0 0 20px;"><span leaf="">再往右下看，石阶的亮面和黄色缆绳都比水面暖。石阶一层一层伸进水边，把远处的船和眼前的岸连在一起。</span></p>
+          </section>
+
+          <section style="margin:0 0 18px;padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+            <p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">「把画缩小再看一次，橙色仍然能在蓝色里一眼找到。」</span></p>
+          </section>
+          <section style="padding:11px 12px;border-top:2px solid #3673B5;background-color:#E4F2FC;">
+            <p style="margin:0;"><span leaf="">救生圈先被看见，靠的是它附近大片冷蓝。倒影和石阶随后接力，让目光在画面里多走了一程。</span></p>
+          </section>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script>
+    const index = document.querySelector('#preview-index');
+    const jump = index.querySelector('.jump');
+    const workspace = document.querySelector('.workspace');
+    const viewButtons = document.querySelectorAll('[data-view]');
+    const widthButtons = document.querySelectorAll('[data-width-choice]');
+    if (matchMedia('(max-width: 740px)').matches) index.open = false;
+    function showView(view) {
+      viewButtons.forEach((button) => {
+        const active = button.dataset.view === view;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.dataset.view).hidden = !active;
+      });
+    }
+    viewButtons.forEach((button) => button.addEventListener('click', () => showView(button.dataset.view)));
+    widthButtons.forEach((button) => button.addEventListener('click', () => {
+      workspace.dataset.width = button.dataset.widthChoice;
+      widthButtons.forEach((other) => other.setAttribute('aria-pressed', String(other === button)));
+    }));
+    jump.addEventListener('click', (event) => {
+      if (!event.target.closest('a')) return;
+      showView('components');
+      if (matchMedia('(max-width: 740px)').matches) index.open = false;
+    });
+  </script>
+</body>
+</html>
