@@ -7,6 +7,7 @@
 - [样张画廊](article-style-demo/index.html)汇总所有主题，可按风格分组或搜索，查看配色和手机样张。
 - [统一预览](article-style-demo/all-theme-preview.html)可用同一篇文章查看各主题排版、并排同步滚动，并对照组件和属性。
 - [首屏实测](article-style-demo/opening-test/index.html)和[首屏留白对照](article-style-demo/opening-spacing/index.html)用于比较不同开头和留白处理。
+- [长标题与深色模式对照](article-style-demo/layout-quality/index.html)用同一篇文章检查标题断行、图注和关键词在深底上的可读性。
 
 在浏览器直接打开画廊即可查看。也可以在项目根目录启动本地静态服务，再访问 [本地演示](http://127.0.0.1:8000/)。
 

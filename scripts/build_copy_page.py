@@ -3,43 +3,10 @@
 
 import argparse
 from html import escape
-from html.parser import HTMLParser
 from pathlib import Path
 import re
 
-
-class ArticleRoot(HTMLParser):
-    """Check the fragment boundary without normalizing inline markup."""
-
-    def __init__(self):
-        super().__init__()
-        self.section_depth = 0
-        self.has_root = False
-
-    def handle_starttag(self, tag, attrs):
-        if self.section_depth == 0:
-            if tag != "section" or self.has_root:
-                raise ValueError("正文需要一个独立的根 section。")
-            self.has_root = True
-        if tag == "section":
-            self.section_depth += 1
-
-    def handle_endtag(self, tag):
-        if self.section_depth == 0:
-            raise ValueError("正文根 section 之外存在结束标签。")
-        if tag == "section":
-            self.section_depth -= 1
-
-    def handle_startendtag(self, tag, attrs):
-        if self.section_depth == 0 or tag == "section":
-            raise ValueError("正文需要一个完整的根 section。")
-
-    def handle_decl(self, decl):
-        raise ValueError("请提供正文片段。")
-
-    def handle_data(self, data):
-        if self.section_depth == 0 and data.strip():
-            raise ValueError("正文根 section 之外存在文字。")
+from validate_gzh_html import inspect_fragment
 
 
 def main():
@@ -51,21 +18,23 @@ def main():
     if args.article.resolve() == args.output.resolve():
         parser.error("正文与复制页需要分别保存。")
 
-    article = args.article.read_text(encoding="utf-8-sig")
-    article = re.sub(r"<!--.*?-->", "", article, flags=re.S).strip()
-    root = ArticleRoot()
+    template = Path(__file__).resolve().parents[1] / "assets" / "wechat-copy.template.html"
     try:
-        root.feed(article)
-        root.close()
-        if not root.has_root or root.section_depth:
-            raise ValueError("正文需要一个完整的根 section。")
-    except ValueError as error:
+        source = args.article.read_text(encoding="utf-8-sig")
+        shell = template.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as error:
         parser.error(str(error))
 
-    template = Path(__file__).resolve().parents[1] / "assets" / "wechat-copy.template.html"
+    errors = inspect_fragment(source).errors
+    if errors:
+        parser.error("正文验收失败：\n" + "\n".join(errors))
+    article = re.sub(r"<!--.*?-->", "", source, flags=re.S).strip()
     values = {"TITLE": escape(args.title), "ARTICLE": article}
-    page = re.sub(r"@@(TITLE|ARTICLE)@@", lambda match: values[match[1]], template.read_text(encoding="utf-8"))
-    args.output.write_text(page, encoding="utf-8")
+    page = re.sub(r"@@(TITLE|ARTICLE)@@", lambda match: values[match[1]], shell)
+    try:
+        args.output.write_text(page, encoding="utf-8")
+    except OSError as error:
+        parser.error(str(error))
 
 
 if __name__ == "__main__":
