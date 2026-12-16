@@ -1,8 +1,10 @@
 # Jacky 排版工坊 · v1.0.2
 
-把写好的中文文章排成微信公众号正文。23 套版式和 45 款配色可分别选择，也可以用同一篇稿子比较两种效果。
+把写好的中文文章排成微信公众号正文。30 套版式和 52 款配色可分别选择，也可以用同一篇稿子比较两种效果。
 
 [使用指南](references/first-run.md) · [版式一览](references/theme-index.md) · [配色库](references/palette-library.md) · [更新记录](CHANGELOG.md)
+
+新增原色构成、精密刻度、赤墨印场、清水构筑、暗场聚焦、微光展台和数据切片。可打开[阅读灯同文对照](references/seven-studies.html)，或在[统一预览](references/all-theme-preview.html)与原有版式比较。
 
 ## 第一次用
 
@@ -22,6 +24,7 @@
 | --- | --- |
 | 按文章类型找版式 | [样张画廊](references/preview-gallery.html) |
 | 并排读同一篇样文 | [完整样文与对照](references/all-theme-preview.html) |
+| 对比七套新版式 | [阅读灯同文对照](references/seven-studies.html) |
 | 试配颜色、复制配图建议 | [版式与配色试配](references/layout-palette-mixer.html) |
 | 查看手机断行、段距与明暗对比 | [长标题与深色对照](references/layout-quality.html) |
 | 试用复制按钮 | [叶光图记复制页](references/leaflight-photo-notes-copy.html) |

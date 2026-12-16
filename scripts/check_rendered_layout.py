@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check rendered line height, contrast, title wraps, and marked paragraph spacing."""
+"""Check rendered text, contrast, spacing, alignment, and marked visual groups."""
 
 import argparse
 from pathlib import Path
@@ -17,6 +17,7 @@ def main():
     parser.add_argument('--width', action='append', type=int, help='浏览器视口宽度，可多次指定。默认 390 和 375。')
     parser.add_argument('--paragraph-selector', default='p[data-jk-role="body-paragraph"]', help='仅匹配普通正文段落的 CSS 选择器')
     parser.add_argument('--paragraph-gap', type=float, help='普通正文段距参考值，单位 px')
+    parser.add_argument('--grayscale-dir', type=Path, help='按视口宽度保存整篇灰度 PNG，供人工审阅。')
     parser.add_argument('--chrome', help='已有 Chrome / Chromium 的可执行文件路径')
     args = parser.parse_args()
     widths = args.width or [390, 375]
@@ -39,6 +40,8 @@ def main():
 
     failures = 0
     try:
+        if args.grayscale_dir:
+            args.grayscale_dir.mkdir(parents=True, exist_ok=True)
         with sync_playwright() as playwright:
             browser = playwright.chromium.launch(executable_path=args.chrome)
             with browser.new_context(viewport={'width': widths[0], 'height': 844}) as context:
@@ -66,8 +69,14 @@ def main():
                     suffix = f'，最低已测文字对比 {contrast:.2f}∶1' if contrast is not None else ''
                     print(f"{width}px 已检查 {len(report['titles'])} 个标题、{len(report['gaps'])} 处普通正文段距"
                           f"{suffix}，ERROR {errors}，WARNING {len(report['findings']) - errors}。")
+                    if args.grayscale_dir:
+                        output = args.grayscale_dir / f'{args.article.stem}-{width}px-gray.png'
+                        grayscale = page.add_style_tag(content='html {filter:grayscale(1);}')
+                        page.screenshot(path=str(output), full_page=True)
+                        grayscale.evaluate('node => node.remove()')
+                        print(f'灰度审阅图已保存到 {output}')
             browser.close()
-    except Error as error:
+    except (Error, OSError) as error:
         print(f'未完成渲染检查：{str(error).splitlines()[0]}')
         return 2
     return int(bool(failures))

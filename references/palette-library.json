@@ -22,7 +22,14 @@
     "theme-lattice-label": "celadon-seal",
     "theme-form-lexicon": "nordic-cobalt",
     "theme-arch-route": "seaside-lemon",
-    "theme-subject-dossier": "nordic-cobalt"
+    "theme-subject-dossier": "nordic-cobalt",
+    "theme-primary-form": "primary-ink",
+    "theme-precision-dial": "dial-orange",
+    "theme-ink-print": "ink-carmine",
+    "theme-concrete-space": "cement-umber",
+    "theme-noir-focus": "noir-amber",
+    "theme-soft-plinth": "ivory-bronze",
+    "theme-data-slices": "teal-rust"
   },
   "layoutAliases": {
     "图记 · 叶光": {
@@ -1004,6 +1011,552 @@
       "keyword": "#EBD5FF",
       "keywordInk": "#282041",
       "inspiration": "液态设计中深蓝紫背景上流动的蓝白高光与粉色反射。"
+    },
+    {
+      "id": "primary-ink",
+      "name": "钴蓝朱黄",
+      "group": "视觉设计配色",
+      "hint": "钴蓝标出章节，朱红与明黄只做几何定位，蓝底编号用白字。",
+      "paper": "#FFFEF9",
+      "ink": "#1B2027",
+      "heading": "#153BB5",
+      "caption": "#535A6A",
+      "main": "#153BB5",
+      "surface": "#E7EDFF",
+      "accent": "#DF381E",
+      "quote": "#E7EDFF",
+      "quoteLine": "#F4C82B",
+      "rule": "#BCC8DF",
+      "strong": "#153BB5",
+      "inverse": "#FFFFFF",
+      "paleInk": "#1B2027",
+      "keyword": "#FFE58B",
+      "keywordInk": "#241F10",
+      "inspiration": "蓝色长条、朱红圆形和明黄方块共同组成的几何题头。"
+    },
+    {
+      "id": "dial-orange",
+      "name": "松灰信号橙",
+      "group": "视觉设计配色",
+      "hint": "松灰写条件与读数，橙色只点一根刻度或一条引线。",
+      "paper": "#F4F5F2",
+      "ink": "#222723",
+      "heading": "#25342E",
+      "caption": "#4C5B53",
+      "main": "#25342E",
+      "surface": "#E2E8E2",
+      "accent": "#D3460E",
+      "quote": "#F4F5F2",
+      "quoteLine": "#D3460E",
+      "rule": "#ABB6AE",
+      "strong": "#25342E",
+      "inverse": "#FFFFFF",
+      "paleInk": "#222723",
+      "keyword": "#FFE0C1",
+      "keywordInk": "#3A2914",
+      "inspiration": "精密仪表上的灰绿机身、深色读数和橙色指示线。"
+    },
+    {
+      "id": "ink-carmine",
+      "name": "纸墨朱砂",
+      "group": "视觉设计配色",
+      "hint": "暖纸衬墨字，朱砂承载报头，黑墨用于短线和编号。",
+      "paper": "#FCF4E5",
+      "ink": "#221B18",
+      "heading": "#A11E17",
+      "caption": "#6E5144",
+      "main": "#A11E17",
+      "surface": "#F2DDCB",
+      "accent": "#20201E",
+      "quote": "#FCF4E5",
+      "quoteLine": "#221B18",
+      "rule": "#BC8A74",
+      "strong": "#A11E17",
+      "inverse": "#FCF4E5",
+      "paleInk": "#221B18",
+      "keyword": "#F8CEB5",
+      "keywordInk": "#551611",
+      "inspiration": "双色丝网印刷里朱砂色面、墨色印线和纸张露白的关系。"
+    },
+    {
+      "id": "cement-umber",
+      "name": "水泥暖褐",
+      "group": "视觉设计配色",
+      "hint": "用深灰定边线，浅灰分开体块，一处暖褐提示转场。",
+      "paper": "#F4F3EF",
+      "ink": "#252827",
+      "heading": "#303C3C",
+      "caption": "#535D58",
+      "main": "#303C3C",
+      "surface": "#E2E3DE",
+      "accent": "#81502D",
+      "quote": "#E2E3DE",
+      "quoteLine": "#81502D",
+      "rule": "#ABB1AB",
+      "strong": "#303C3C",
+      "inverse": "#FFFFFF",
+      "paleInk": "#252827",
+      "keyword": "#E3D5C2",
+      "keywordInk": "#312319",
+      "inspiration": "清水混凝土的冷灰留缝和木质构件的暖褐断面。"
+    },
+    {
+      "id": "noir-amber",
+      "name": "夜幕琥珀",
+      "group": "视觉设计配色",
+      "hint": "暗青底逐层抬亮，浅字写记录，琥珀与暖橘标出题签和段落转折。",
+      "paper": "#101F20",
+      "ink": "#E4E9E4",
+      "heading": "#F0C68F",
+      "caption": "#B6C7C3",
+      "main": "#F0C68F",
+      "surface": "#263A39",
+      "accent": "#F4A06D",
+      "quote": "#101F20",
+      "quoteLine": "#536A68",
+      "rule": "#536A68",
+      "strong": "#263A39",
+      "inverse": "#E4E9E4",
+      "paleInk": "#E4E9E4",
+      "keyword": "#F1D8AE",
+      "keywordInk": "#27221A",
+      "inspiration": "暗场里的暖色侧光、受光边缘和仍可辨认的青色暗部。"
+    },
+    {
+      "id": "ivory-bronze",
+      "name": "象牙浅铜",
+      "group": "视觉设计配色",
+      "hint": "象牙白围住主体，淡米色托住图版，深铜色用于题名。",
+      "paper": "#FFFDF9",
+      "ink": "#322B23",
+      "heading": "#71482E",
+      "caption": "#715F4C",
+      "main": "#71482E",
+      "surface": "#F3ECE2",
+      "accent": "#98602C",
+      "quote": "#F3ECE2",
+      "quoteLine": "#98602C",
+      "rule": "#CCB99D",
+      "strong": "#71482E",
+      "inverse": "#FFFFFF",
+      "paleInk": "#322B23",
+      "keyword": "#F6DFBA",
+      "keywordInk": "#472B17",
+      "inspiration": "单品展台上的象牙白背景、铜色轮廓和浅暖投影。"
+    },
+    {
+      "id": "teal-rust",
+      "name": "松石锈橙",
+      "group": "视觉设计配色",
+      "hint": "松石色固定标尺和数值，锈橙只标需要核对的一组，单位直接写出。",
+      "paper": "#FFFFFF",
+      "ink": "#132B32",
+      "heading": "#006359",
+      "caption": "#46635F",
+      "main": "#006359",
+      "surface": "#E3F2EE",
+      "accent": "#BC4920",
+      "quote": "#E3F2EE",
+      "quoteLine": "#BC4920",
+      "rule": "#AFCDC6",
+      "strong": "#006359",
+      "inverse": "#FFFFFF",
+      "paleInk": "#132B32",
+      "keyword": "#C7EDDC",
+      "keywordInk": "#083B32",
+      "inspiration": "白纸统计表上的松石色标尺、浅绿底纹和一条锈橙色对照线。"
     }
-  ]
+  ],
+  "coveragePlans": {
+    "quiet": {
+      "paper": 80,
+      "surface": 13,
+      "main": 6,
+      "accent": 1
+    },
+    "standard": {
+      "paper": 75,
+      "surface": 15,
+      "main": 8,
+      "accent": 2
+    },
+    "graphic": {
+      "paper": 68,
+      "surface": 19,
+      "main": 10,
+      "accent": 3
+    },
+    "dark": {
+      "paper": 78,
+      "surface": 11,
+      "main": 9,
+      "accent": 2
+    }
+  },
+  "designProfiles": {
+    "theme-cloud-white-page": {
+      "method": "低饱和灰调",
+      "lightness": "浅纸与浅卡同色，用留白分段",
+      "saturation": "苔绿压灰，茶褐仅作短线",
+      "use": "长篇书评、口述史",
+      "coverage": "quiet"
+    },
+    "theme-mocha-edition": {
+      "method": "邻近色",
+      "lightness": "深棕题头衔接奶白摘句",
+      "saturation": "棕与砖红逐步加深暖意，红只点转折",
+      "use": "人物特写、城市随笔",
+      "coverage": "quiet"
+    },
+    "theme-ink-annotations": {
+      "method": "高明度配色",
+      "lightness": "白纸托浅米注释，墨绿辨章题",
+      "saturation": "压低绿色纯度，少量赭红标出校注",
+      "use": "诗文批注、古籍导读",
+      "coverage": "quiet"
+    },
+    "theme-close-reading": {
+      "method": "青橙冷暖分离",
+      "lightness": "深蓝标题压住亮纸，浅蓝隔开图说",
+      "saturation": "蓝色串联观察次序，橙色只点细节",
+      "use": "读图、影视构图分析",
+      "coverage": "standard"
+    },
+    "theme-leaflight-photo-notes": {
+      "method": "邻近色",
+      "lightness": "深绿题头与浅绿说明拉开距离",
+      "saturation": "深叶绿固定骨架，黄绿作短标",
+      "use": "自然观察、植物摄影",
+      "coverage": "quiet"
+    },
+    "theme-mist-photo-notes": {
+      "method": "低饱和灰调",
+      "lightness": "白纸与雾青底轻分层",
+      "saturation": "青灰与木褐都降彩度，给原片让出空间",
+      "use": "展览图记、街头摄影",
+      "coverage": "quiet"
+    },
+    "theme-classic-blue-report": {
+      "method": "青橙冷暖分离",
+      "lightness": "白底配蓝灰浅表，深蓝标出层级",
+      "saturation": "冷蓝为主，暖赭只圈出关键差值",
+      "use": "数据复盘、行业观察",
+      "coverage": "standard"
+    },
+    "theme-violet-debate": {
+      "method": "高明度配色",
+      "lightness": "浅紫分辨引文与白底正文",
+      "saturation": "主张用偏灰紫，异议用少量陶红并配文字",
+      "use": "观点辨析、读者来信",
+      "coverage": "standard"
+    },
+    "theme-copper-compare": {
+      "method": "青橙冷暖分离",
+      "lightness": "白纸与浅青分组，深青写条件",
+      "saturation": "青色固定共同基准，铜橙只标差异",
+      "use": "方案评估、工具选型",
+      "coverage": "standard"
+    },
+    "theme-greenery-handbook": {
+      "method": "高明度配色",
+      "lightness": "浅绿步骤卡衔接白底操作说明",
+      "saturation": "绿紫都控制纯度，紫色留给检查点",
+      "use": "操作教程、故障排查",
+      "coverage": "standard"
+    },
+    "theme-lemon-diagram": {
+      "method": "单色阶",
+      "lightness": "浅黄提示与深褐字拉开明暗",
+      "saturation": "柠黄用于图形，较暗的金褐用于文字",
+      "use": "原理图解、流程说明",
+      "coverage": "graphic"
+    },
+    "theme-graphite-faq": {
+      "method": "中性色＋单点强调",
+      "lightness": "灰白分组，深石墨写问题",
+      "saturation": "收灰至近中性，肉桂色点出例外",
+      "use": "问答索引、服务说明",
+      "coverage": "standard"
+    },
+    "theme-wisteria-map": {
+      "method": "高明度配色",
+      "lightness": "浅紫分组衬托深色词头",
+      "saturation": "紫与绿控制在中低彩度，以文字标明路线",
+      "use": "专题目录、学习路径",
+      "coverage": "standard"
+    },
+    "theme-vermilion-brief": {
+      "method": "单色阶",
+      "lightness": "由浅粉标注过渡到朱红和深红",
+      "saturation": "主色与重点沿用红调，靠深浅拉开层次",
+      "use": "事件简报、重要通知",
+      "coverage": "standard"
+    },
+    "theme-sunny-action": {
+      "method": "邻近色",
+      "lightness": "淡橙底、深陶棕题与暖橙标记分层",
+      "saturation": "棕色承载结构，明快橙红只点行动",
+      "use": "活动招募、投稿征集",
+      "coverage": "graphic"
+    },
+    "theme-peach-memo": {
+      "method": "邻近色",
+      "lightness": "奶黄浅卡与偏深的莓色标题分层",
+      "saturation": "保留粉褐与陶橘的暖调，黄用作浅底",
+      "use": "个人复盘、读书计划",
+      "coverage": "standard"
+    },
+    "theme-night-runbook": {
+      "method": "暗色分层",
+      "lightness": "深紫纸面上抬亮状态卡，交接区切浅底",
+      "saturation": "浅紫标时间，青柠只点关键状态并配文字",
+      "use": "系统事件、技术交接",
+      "coverage": "dark"
+    },
+    "sky-lemon": {
+      "method": "高明度配色",
+      "lightness": "浅蓝目录与暖白纸面相接，标题用深蓝",
+      "saturation": "主色和柠黄都偏亮，控制色块面积",
+      "use": "知识图鉴、系列目录",
+      "coverage": "graphic"
+    },
+    "mint-lime": {
+      "method": "高明度配色",
+      "lightness": "近白纸面叠淡薄荷分区，文字用深绿",
+      "saturation": "青柠只点条目，保留薄荷的轻透感",
+      "use": "植物图鉴、生活指南",
+      "coverage": "standard"
+    },
+    "lilac": {
+      "method": "高明度配色",
+      "lightness": "浅紫观察区衬深紫题名",
+      "saturation": "紫色压灰，亮粉仅作局部引线",
+      "use": "作品赏析、图像细读",
+      "coverage": "quiet"
+    },
+    "party": {
+      "method": "高明度配色",
+      "lightness": "亮蓝块上用深字，浅蓝底收束长文",
+      "saturation": "高彩蓝粉只分配给少数主形与标记",
+      "use": "配色教学、节日策划",
+      "coverage": "graphic"
+    },
+    "warm": {
+      "method": "邻近色",
+      "lightness": "暖白纸、浅桃色卡与深棕字形成三档",
+      "saturation": "西柚红过渡到橙黄，减少同时铺色",
+      "use": "生活方式、旅行札记",
+      "coverage": "standard"
+    },
+    "peach": {
+      "method": "邻近色",
+      "lightness": "浅粉底衬深色标题，局部加橙色",
+      "saturation": "桃粉铺小面，较浓橘色只点节点",
+      "use": "校园活动、手作图文",
+      "coverage": "standard"
+    },
+    "sage": {
+      "method": "低饱和灰调",
+      "lightness": "奶油纸与米色卡靠浅深和间距区分",
+      "saturation": "灰绿压低彩度，奶黄只作少量暖色",
+      "use": "静物摄影、家居记录",
+      "coverage": "quiet"
+    },
+    "sunrise-indigo": {
+      "method": "分裂互补色",
+      "lightness": "藏蓝标题对浅米纸，局部用较亮金棕",
+      "saturation": "以藏蓝为主，朱红与金棕分任短签和引线",
+      "use": "日出旅行、城市导览",
+      "coverage": "standard"
+    },
+    "twig-linen": {
+      "method": "低饱和灰调",
+      "lightness": "白纸、灰米卡和深橄榄字保持轻重",
+      "saturation": "橄榄、陶灰都收灰，避免大面积艳色",
+      "use": "散文、静物小品",
+      "coverage": "quiet"
+    },
+    "kiln-night": {
+      "method": "低明度配色",
+      "lightness": "深陶褐铺底，浅砂卡只露出一小块",
+      "saturation": "暖棕灰底压低彩度，窑火橙作局部亮点",
+      "use": "陶艺工序、夜间纪实",
+      "coverage": "dark"
+    },
+    "oak-sage": {
+      "method": "低饱和灰调",
+      "lightness": "浅木纸与薄绿卡分区，深苔绿落题",
+      "saturation": "灰绿为主，橡木棕只留在边线",
+      "use": "木作记录、自然笔记",
+      "coverage": "quiet"
+    },
+    "celadon-seal": {
+      "method": "分裂互补色",
+      "lightness": "深松绿与青蓝分辨题名及引线，浅瓷底托字",
+      "saturation": "以朱红为小焦点，松绿和青花蓝用于结构",
+      "use": "器物导览、文物图录",
+      "coverage": "standard"
+    },
+    "ink-mist": {
+      "method": "中性色＋单点强调",
+      "lightness": "纸白、灰卡、墨字分层",
+      "saturation": "灰阶为主，朱砂只用于关键转场",
+      "use": "诗文选读、书画评论",
+      "coverage": "quiet"
+    },
+    "wave-ochre": {
+      "method": "青橙冷暖分离",
+      "lightness": "杏纸与深靛字拉开亮度",
+      "saturation": "蓝绿用于结构，砖红点出地标",
+      "use": "沿海游记、路线介绍",
+      "coverage": "standard"
+    },
+    "seoul-berry": {
+      "method": "高明度配色",
+      "lightness": "近白纸与浅蓝卡衬深靛题签",
+      "saturation": "靛青和莓红纯度都高，避免两色铺满",
+      "use": "潮流观察、活动回顾",
+      "coverage": "graphic"
+    },
+    "nordic-cobalt": {
+      "method": "分裂互补色",
+      "lightness": "暖白纸托钴蓝模块，亮黄只做明亮标记",
+      "saturation": "蓝为主，黄与朱红分担局部形状和摘句线",
+      "use": "术语科普、产品解析",
+      "coverage": "graphic"
+    },
+    "seaside-lemon": {
+      "method": "青橙冷暖分离",
+      "lightness": "暖白底衬深海蓝，浅蓝分出行程",
+      "saturation": "海蓝统领，柠黄和陶橙只点转场",
+      "use": "旅行记事、港口散步",
+      "coverage": "standard"
+    },
+    "signal-ink": {
+      "method": "中性色＋单点强调",
+      "lightness": "柔白、浅灰和铅黑分出三级",
+      "saturation": "保持灰阶，朱红只点一个位置",
+      "use": "摄影评论、产品解析",
+      "coverage": "quiet"
+    },
+    "marquee-gold": {
+      "method": "低明度配色",
+      "lightness": "黑棕大面衬暖白字，香槟色放在题名与短线",
+      "saturation": "黑底接近中性，少量金色区分转场",
+      "use": "展演介绍、典藏专辑",
+      "coverage": "dark"
+    },
+    "teak-lagoon": {
+      "method": "青橙冷暖分离",
+      "lightness": "暖纸托深青标题，浅绿灰区分图注",
+      "saturation": "青绿收敛，柚木橙仅作局部色块",
+      "use": "家具设计、空间解读",
+      "coverage": "standard"
+    },
+    "comic-primary": {
+      "method": "分裂互补色",
+      "lightness": "浅黄面上用深色字，深蓝块承载浅字",
+      "saturation": "借深蓝、亮黄和红色分工，减少满版纯色",
+      "use": "漫画导读、通俗科普",
+      "coverage": "graphic"
+    },
+    "violet-sunset": {
+      "method": "暗色分层",
+      "lightness": "深紫纸上略亮的紫色承载面衬浅字",
+      "saturation": "橙与玫红都鲜明，分别点题和转折",
+      "use": "演出报道、音乐回顾",
+      "coverage": "dark"
+    },
+    "gum-turquoise": {
+      "method": "分裂互补色",
+      "lightness": "浅纸与粉面衬深字，青绿作为色块",
+      "saturation": "青绿为主，粉和黄只标局部关系",
+      "use": "拼贴教学、创意活动",
+      "coverage": "graphic"
+    },
+    "concrete-ember": {
+      "method": "中性色＋单点强调",
+      "lightness": "水泥灰到炭黑的层次衔接浅灰底",
+      "saturation": "灰色骨架配锈橙节点，细字用深色",
+      "use": "建筑观察、工艺记录",
+      "coverage": "standard"
+    },
+    "neon-tide": {
+      "method": "暗色分层",
+      "lightness": "暗紫底与略亮紫卡分层，浅字承载长文",
+      "saturation": "粉与青各自控制在少量线面，避免大块相邻",
+      "use": "数字文化、音乐专栏",
+      "coverage": "dark"
+    },
+    "pearl-frost": {
+      "method": "高明度配色",
+      "lightness": "冰蓝纸与浅蓝卡柔和过渡，靛蓝字定层级",
+      "saturation": "蓝紫与珠粉降低色彩冲突，文字区用纯底",
+      "use": "材料观察、数字插画",
+      "coverage": "quiet"
+    },
+    "pixel-apricot": {
+      "method": "分裂互补色",
+      "lightness": "杏色纸配深青章题，黄线标出节点",
+      "saturation": "青色压住结构，珊瑚与金黄分别标状态与短线",
+      "use": "数字复古、界面故事",
+      "coverage": "standard"
+    },
+    "liquid-dusk": {
+      "method": "暗色分层",
+      "lightness": "深蓝纸到稍亮蓝紫卡逐层提高明度",
+      "saturation": "蓝白主形保持一致，粉色只标视觉焦点",
+      "use": "视觉实验、设计作品集",
+      "coverage": "dark"
+    },
+    "primary-ink": {
+      "method": "分裂互补色",
+      "lightness": "微暖白纸上用深钴蓝定层级，雾蓝区分功能组",
+      "saturation": "蓝色主导，红黄只点几何形，浅黄留给关键词",
+      "use": "设计入门、科普分解",
+      "coverage": "graphic"
+    },
+    "dial-orange": {
+      "method": "中性色＋单点强调",
+      "lightness": "浅灰纸与淡灰绿区分行组，深松灰写参数",
+      "saturation": "灰绿压低彩度，橙色只标正在观察的刻度",
+      "use": "产品操作、设备记录",
+      "coverage": "standard"
+    },
+    "ink-carmine": {
+      "method": "中性色＋单点强调",
+      "lightness": "朱红题框配浅纸色字，表头用深墨色承载浅字",
+      "saturation": "红色集中在题头和章题，正文以纸色与墨色为主",
+      "use": "文化短评、展览随笔",
+      "coverage": "graphic"
+    },
+    "cement-umber": {
+      "method": "低饱和灰调",
+      "lightness": "灰白大面接浅灰内墙，深灰区分标题与边界",
+      "saturation": "冷灰维持统一，少量暖褐标出起止",
+      "use": "空间观察、建筑走访",
+      "coverage": "quiet"
+    },
+    "noir-amber": {
+      "method": "暗色分层",
+      "lightness": "深青底上稍亮的青灰面承载浅字，浅金关键词切换为深字",
+      "saturation": "冷暗背景压低彩度，暖色只点标题与少数标记",
+      "use": "人物口述、夜间纪实",
+      "coverage": "dark"
+    },
+    "ivory-bronze": {
+      "method": "邻近色",
+      "lightness": "纸白与米色面柔和分层，深棕字承载图注和题名",
+      "saturation": "褐与铜沿暖色相过渡，减少对实物颜色的干扰",
+      "use": "单品特写、材料工艺",
+      "coverage": "quiet"
+    },
+    "teal-rust": {
+      "method": "青橙冷暖分离",
+      "lightness": "白纸和浅绿界定读数区，深色数字与单位保持清晰",
+      "saturation": "冷青色贯穿同组标尺，锈橙只突出关键变化",
+      "use": "实验复盘、分组数据比较",
+      "coverage": "standard"
+    }
+  }
 }

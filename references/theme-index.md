@@ -1,6 +1,6 @@
 # 公众号排版主题索引
 
-23 套版式按读者需要完成的阅读任务分类。版式和配色可分别指定。省略配色时沿用下表对应的默认搭配，图记默认用叶光。[配色库](palette-library.md)另外列出全部 45 款可用配色。建议字数按中文正文估算，目录识别色用于辅助选型。
+30 套版式按读者需要完成的阅读任务分类。版式和配色可分别指定。省略配色时沿用下表对应的默认搭配，图记默认用叶光。[配色库](palette-library.md)另外列出全部 52 款可用配色。建议字数按中文正文估算，目录识别色用于辅助选型。
 
 [样张画廊](preview-gallery.html) · [统一预览与属性对照](all-theme-preview.html) · [版式与配色独立试配](layout-palette-mixer.html) · [公众号文章排版规范](article-layout.md)
 
@@ -13,6 +13,8 @@
 | 墨笺小集 | 古典阅读、博物馆导读、文本研读 | 诗文导读、文献释读、展品题记 | 原文先行 → 逐句释义 → 旁批对读 → 题跋收束 | 700–2,200 | `#2F463A` ／ `#EDE1C5` | 松墨绿 `#12392C` | [组件库（24）](theme-ink-annotations.md) · [样张](all-theme-preview.html?view=full#theme-ink-annotations) |
 | 一图细读 | 绘本专栏、插画解读、封面拆解 | 插画赏析、绘本跨页、封面解读 | 提出观看问题 → 给出全图 → 按画面位置读局部 → 回到问题 | 450–1,300 | 海岸蓝橙 `#3673B5` ／ `#E4F2FC` | 海岸蓝 `#3673B5` | [组件库（28）](theme-close-reading.md) · [样张](all-theme-preview.html?view=full#theme-close-reading) |
 | 日式留白册页 | 旅行随笔、亲子共读、生活札记 | 散文、共读记录、生活随笔 | 半月开卷 → 一画一记 → 页边旁记 → 末页回望 | 600–1,800 | 枝影米白 `#555B37` ／ `#E2E7CB` | 橄榄绿 `#555B37` | [组件库（26）](theme-still-folio.md) · [样张](all-theme-preview.html?view=full#theme-still-folio) |
+| 赤墨印场 | 文化评论、艺术随笔、街区专栏 | 现场评论、文化随笔、人物短访 | 双色报头 → 现场短章 → 跨栏引文 → 记录附页 | 900–2,800 | 纸墨朱砂 `#A11E17` ／ `#F8CEB5` | 朱砂 `#A11E17` | [组件库（25）](theme-ink-print.md) · [样张](all-theme-preview.html?view=full#theme-ink-print) |
+| 暗场聚焦 | 夜间纪实、人物专访、夜读栏目 | 人物特写、夜读随笔、现场纪实 | 暗场序幕 → 现场细节 → 独立引语 → 亮面记录 | 900–3,000 | 夜幕琥珀 `#F0C68F` ／ `#F1D8AE` | 暖金 `#F0C68F` | [组件库（25）](theme-noir-focus.md) · [样张](all-theme-preview.html?view=full#theme-noir-focus) |
 
 ## 影像与展陈
 
@@ -22,6 +24,8 @@
 | 主题图鉴 | 多条目专题、绘本选读、街区小专题 | 图文清单、季节专题、选读推荐 | 条目总览 → 逐项图文 → 横向回看 | 500–1,600 | 晴空柠檬 `#91D1F0` ／ `#FFF3BF` | 晴空蓝 `#91D1F0` | [组件库（26）](theme-topic-atlas.md) · [同文样张](all-theme-preview.html#theme-topic-atlas) |
 | 中式花窗展签 | 美术导览、器物图录、地方文化 | 展览导读、器物图录、地方文化志 | 花窗展名 → 编号看图 → 著录与解说 → 展品回查 | 800–2,400 | 青瓷印朱 `#234939` ／ `#F2DECB` | 松墨绿 `#234939` | [组件库（26）](theme-lattice-label.md) · [样张](all-theme-preview.html?view=full#theme-lattice-label) |
 | 地中海拱窗路书 | 街区漫步、研学路线、看展攻略 | 旅行路书、研学游记、看展攻略 | 起程与路线 → 逐站看景 → 转弯提示 → 回程清单 | 800–2,200 | 海湾柠黄 `#1566AA` ／ `#FDE99E` | 海湾蓝 `#1566AA` | [组件库（26）](theme-arch-route.md) · [样张](all-theme-preview.html?view=full#theme-arch-route) |
+| 清水构筑 | 建筑走访、空间导览、展陈观察 | 空间纪行、建筑案例、展厅导览 | 入口留缝 → 空间全景 → 体块分段 → 现场批注 | 800–2,600 | 水泥暖褐 `#303C3C` ／ `#E3D5C2` | 岩灰 `#303C3C` | [组件库（25）](theme-concrete-space.md) · [样张](all-theme-preview.html?view=full#theme-concrete-space) |
+| 微光展台 | 工业设计、器物鉴赏、工艺观察 | 单品介绍、工艺细读、使用手记 | 展签 → 物件全貌 → 细节注释 → 观察记录 | 500–1,800 | 象牙浅铜 `#71482E` ／ `#F6DFBA` | 栗铜 `#71482E` | [组件库（25）](theme-soft-plinth.md) · [样张](all-theme-preview.html?view=full#theme-soft-plinth) |
 
 ## 分析与决策
 
@@ -30,6 +34,7 @@
 | 蓝线观察报告 | 经营会议、项目复盘、行业研究 | 数据报告、横向测评、趋势观察 | 结论先行 → 指标与基准 → 分组证据 → 局限和口径 | 1,600–3,800 | `#173E68` ／ `#DCE6F0` | 钴蓝 `#1E56C5` | [组件库（24）](theme-classic-blue-report.md) · [样张](all-theme-preview.html?view=full#theme-classic-blue-report) |
 | 紫刊论场 | 行业讨论、专栏研判、争议回应 | 观点文章、正反评论、议题研判 | 提出争点 → 立论与证据 → 回应异议 → 给出条件结论 | 1,500–3,500 | `#4D3774` ／ `#E9DFF4` | 莓紫 `#8039A4` | [组件库（24）](theme-violet-debate.md) · [样张](all-theme-preview.html?view=full#theme-violet-debate) |
 | 铜青双案 | 团队选型、方案评审、决策沟通 | 工具选型、方案对比、改版前后对照 | 列可比条件 → 逐维度对读 → 说清取舍 → 分情境建议 | 1,100–2,600 | `#164E53` ／ `#D5E8E3` | 湖青 `#22A293` | [组件库（24）](theme-copper-compare.md) · [样张](all-theme-preview.html?view=full#theme-copper-compare) |
+| 数据切片 | 运营复盘、指标解读、实验观察 | 指标对比、运营复盘、小样本观察 | 记录表头 → 问题界定 → 操作条件 → 同尺度横条与口径 | 800–2,400 | 松石锈橙 `#006359` ／ `#C7EDDC` | 松石 `#006359` | [组件库（25）](theme-data-slices.md) · [样张](all-theme-preview.html?view=full#theme-data-slices) |
 
 ## 知识与教程
 
@@ -42,6 +47,8 @@
 | 紫藤专题地图 | 专题主页、学习栏目、资料整理 | 资源导航、专题合集、学习路线 | 给出总图 → 按目标分路线 → 选择起点 → 延伸阅读 | 900–2,200 | `#3D336B` ／ `#E5DDF4` | 藤花紫 `#AA87D8` | [组件库（25）](theme-wisteria-map.md) · [样张](all-theme-preview.html?view=full#theme-wisteria-map) |
 | 北欧几何词典 | 设计术语、科普专栏、双语教学 | 术语解释、设计科普、双语词条 | 词头索引 → 释义与例图 → 辨析 → 相关词回看 | 600–2,000 | 北欧钴黄 `#0352AE` ／ `#FAE38A` | 钴蓝 `#0352AE` | [组件库（26）](theme-form-lexicon.md) · [样张](all-theme-preview.html?view=full#theme-form-lexicon) |
 | 瑞士风格排版 | 风格识别、单品介绍、案例解读 | 设计风格介绍、产品解析、概念科普 | 题名与背景 → 主图与关键词 → 特征配实例 → 回看要点 | 600–1,800 | 北欧钴黄 `#0352AE` ／ `#FAE38A` | 钴蓝 `#0352AE` | [组件库（26）](theme-subject-dossier.md) · [样张](all-theme-preview.html?view=full#theme-subject-dossier) |
+| 原色构成 | 设计课堂、科学启蒙、动手工作坊 | 设计拆解、原理科普、课堂实验 | 几何题头 → 现场叙述 → 色块步骤 → 分组比较 | 700–2,000 | 钴蓝朱黄 `#153BB5` ／ `#FFE58B` | 钴蓝 `#153BB5` | [组件库（25）](theme-primary-form.md) · [样张](all-theme-preview.html?view=full#theme-primary-form) |
+| 精密刻度 | 设备调节、产品说明、测试记录 | 操作指南、参数解读、校准复盘 | 仪表铭牌 → 条件记录 → 顺序操作 → 读数表 | 800–2,400 | 松灰信号橙 `#25342E` ／ `#FFE0C1` | 松灰 `#25342E` | [组件库（25）](theme-precision-dial.md) · [样张](all-theme-preview.html?view=full#theme-precision-dial) |
 
 ## 资讯与行动
 
@@ -58,6 +65,8 @@
 | 夜紫运行志 | 工程值班、变更交接、技术实验 | 故障复盘、变更记录、技术实验日志 | 先报状态 → 按时间列证据 → 分析原因 → 复验与交接 | 900–2,600 | `#C0B5F4` ／ `#E2DBF3` | 深夜紫 `#251747` | [组件库（24）](theme-night-runbook.md) · [样张](all-theme-preview.html?view=full#theme-night-runbook) |
 
 ## 共用配方
+
+- [阅读灯同文对照](seven-studies.html)保留原色构成、精密刻度、赤墨印场、清水构筑、暗场聚焦、微光展台和数据切片的同图样稿。七套版式都可在[统一预览](all-theme-preview.html#theme-primary-form)与其他版式并排阅读。
 
 - 「瑞士平面风」可直接调用[瑞士风格排版](theme-subject-dossier.md)。讲解一种风格时让特征与实例逐条对应，多种风格并列选读时用「主题图鉴」。想突出黑白图与红色标记，可指定「瑞士风格排版 × 铅黑朱红」。
 

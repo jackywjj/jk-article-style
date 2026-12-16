@@ -2,6 +2,7 @@
 """Validate inline HTML before delivery."""
 
 import argparse
+import json
 from dataclasses import dataclass, field
 from html.parser import HTMLParser
 from pathlib import Path
@@ -20,6 +21,23 @@ HALF_WIDTH = r"[,.;:!?()\[\]\"']"
 CHINESE_PUNCTUATION = re.compile(rf"(?<={CJK}){HALF_WIDTH}|{HALF_WIDTH}(?={CJK})")
 LITERAL_TEXT = re.compile(r"(?:https?://|mailto:)[^\s<>\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+", re.I)
 PLACEHOLDER = re.compile(r"\{\{[^{}\n]+\}\}")
+ZERO_INDENT = re.compile(r"[+-]?(?:0+(?:\.0+)?|\.0+)(?:[a-z]+|%)?", re.I)
+LEADING_VISIBLE_SPACE = re.compile(r"^[ \t\r\n\f]*[\u00a0\u2000-\u200a\u202f\u205f\u3000]")
+MONOSPACE = re.compile(r"(?:^|,)\s*monospace\s*$", re.I)
+SOLID_HEX = re.compile(r"#[0-9a-f]{3}(?:[0-9a-f]{3})?", re.I)
+
+
+def contrast(first, second):
+    """sRGB contrast for two opaque hex colors."""
+    def luminance(color):
+        if len(color) == 4:
+            color = "#" + "".join(digit * 2 for digit in color[1:])
+        rgb = [int(color[part:part + 2], 16) / 255 for part in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in rgb]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+    low, high = sorted((luminance(first), luminance(second)))
+    return (high + 0.05) / (low + 0.05)
 
 
 def inline_styles(value):
@@ -43,14 +61,21 @@ class Element:
     leaf: bool
     verbatim: bool
     font_size: str
+    role: str
+    has_header: bool = False
+    keyword_count: int = 0
     paragraph_sizes: set[str] = field(default_factory=set)
     has_content: bool = False
+    leading_visible_space: bool = False
+    has_prose: bool = False
 
 
 class FragmentValidator(HTMLParser):
-    def __init__(self, article):
+    def __init__(self, article, palette=None):
         super().__init__(convert_charrefs=True)
         self.article = article
+        self.palette = palette
+        self.anchor_count = 0
         self.roots = 0
         self.stack = []
         self.errors = []
@@ -82,6 +107,11 @@ class FragmentValidator(HTMLParser):
             self.error(f"<p> 内不能放置 <{tag}> 块级元素。")
 
         attributes = dict(attrs)
+        role = attributes.get("data-jk-role", "")
+        if role == "anchor":
+            self.anchor_count += 1
+            if self.article and self.anchor_count == 6:
+                self.error("全文强锚点最多 5 处，请合并或减弱次要强调。")
         for name in attributes:
             if name in {"class", "id"} or name.startswith("on"):
                 self.error(f"禁止使用 {name} 属性。")
@@ -107,6 +137,8 @@ class FragmentValidator(HTMLParser):
                 self.error(f"禁止使用 {name}: {value}。")
             if tag == "strong" and (name == "font-size" or name.startswith("border-bottom")):
                 self.error("字号和下边框不能设在 <strong> 上。")
+            if name == "text-indent" and not ZERO_INDENT.fullmatch(value):
+                self.error("段落必须顶格，text-indent 请省略或设为 0。")
 
         if tag == "img":
             src = (attributes.get("src") or "").strip()
@@ -127,7 +159,7 @@ class FragmentValidator(HTMLParser):
             inherited_size = self.stack[-1].font_size if self.stack else ""
             self.stack.append(Element(
                 tag, self.getpos()[0], declarations, leaf, verbatim,
-                declarations.get("font-size", inherited_size),
+                declarations.get("font-size", inherited_size), role,
             ))
 
     def handle_startendtag(self, tag, attrs):
@@ -143,34 +175,84 @@ class FragmentValidator(HTMLParser):
             self.error(f"</{tag}> 没有匹配的开始标签，或嵌套顺序错误。")
             return
         element = self.stack.pop()
-        if tag == "p" and len(element.paragraph_sizes) > 1:
-            self.error("同一 <p> 内只能使用一种文字字号。", element.line)
+        if tag == "table" and self.article and not element.has_header:
+            self.error("数据表格需要带文字的表头 <th>。", element.line)
+        if tag == "p":
+            if len(element.paragraph_sizes) > 1:
+                self.error("同一 <p> 内只能使用一种文字字号。", element.line)
+            if element.leading_visible_space and element.has_prose:
+                self.error("段落必须顶格，去掉段首用于缩进的可见空格。", element.line)
         if tag in {"p", "section"} and element.styles and not element.has_content:
             self.error('装饰性空元素中应放 <span leaf=""><br></span>。', element.line)
         if element.has_content and self.stack:
             self.stack[-1].has_content = True
 
+    def check_text_colors(self, text):
+        styles = text.styles
+        background = styles.get("background-color") or styles.get("background")
+        bold = styles.get("font-weight", "").lower() in {"700", "bold"}
+        highlight = bool(bold and background)
+        if text.role == "keyword" and not highlight:
+            self.error("浅底关键词需在 leaf 上设置背景色与 700 字重。")
+        if not highlight and not any(node.role in {"body-paragraph", "caption"} for node in self.stack):
+            return
+        ink = next((node.styles["color"] for node in reversed(self.stack) if "color" in node.styles), "")
+        if highlight:
+            pair = (background.upper(), ink.upper())
+            if self.article and self.highlights and pair not in self.highlights:
+                self.error("同一篇文章的浅底关键词应统一背景色和文字色。")
+            self.highlights.add(pair)
+            if self.palette and pair != (self.palette["keyword"].upper(), self.palette["keywordInk"].upper()):
+                self.error(f"浅底关键词与配色「{self.palette['name']}」的 keyword / keywordInk 不一致。")
+        # Transparent layers, gradients and CSS functions need the browser's computed values.
+        for node in reversed(self.stack):
+            if "background-image" in node.styles or "opacity" in node.styles:
+                return
+            surface = node.styles.get("background-color") or node.styles.get("background")
+            if surface:
+                if SOLID_HEX.fullmatch(ink) and SOLID_HEX.fullmatch(surface) and contrast(ink, surface) < 4.5:
+                    self.error(f"文字 {ink} 与底色 {surface} 的对比度低于 4.5∶1。")
+                return
+
     def handle_data(self, data):
+        text = self.stack[-1] if self.stack else None
+        paragraph = None
+        if text and text.leaf:
+            paragraph = next((element for element in reversed(self.stack) if element.tag == "p"), None)
+            if paragraph and not paragraph.paragraph_sizes and LEADING_VISIBLE_SPACE.match(data):
+                paragraph.leading_visible_space = True
         if not data.strip():
             if self.text_parts:
                 self.text_parts.append(data)
             return
-        if not self.stack or not self.stack[-1].leaf:
+        if not text or not text.leaf:
             self.error(f'文字必须直接包在 <span leaf=""> 内：{data.strip()[:30]}。')
             return
-        text = self.stack[-1]
+        if not text.has_content:
+            for parent in reversed(self.stack):
+                if parent.tag == "table":
+                    break
+                if parent.tag == "th":
+                    table = next((item for item in reversed(self.stack) if item.tag == "table"), None)
+                    if table:
+                        table.has_header = True
+                    break
+            if paragraph and paragraph.role == "body-paragraph" and text.role == "keyword":
+                paragraph.keyword_count += 1
+                if paragraph.keyword_count == 4:
+                    self.error("同一正文段落的关键词最多标记 3 处。")
         text.has_content = True
-        paragraph = next((element for element in reversed(self.stack) if element.tag == "p"), None)
+        styles = text.styles
+        monospace = bool(MONOSPACE.search(styles.get("font-family", "")))
         if paragraph:
             paragraph.paragraph_sizes.add(text.font_size)
-        styles = text.styles
+            paragraph.has_prose |= not monospace
+        self.check_text_colors(text)
         if styles.get("font-weight") in {"700", "bold"}:
-            if color := styles.get("background-color"):
-                self.highlights.add((color.upper(), styles.get("color", "").upper()))
             if any(name.startswith("border-bottom") or "underline" in value.lower().split()
                    for name, value in styles.items() if name.startswith(("border-bottom", "text-decoration"))):
                 self.error("关键词强调使用浅底加粗或纯粗体。")
-        if text.verbatim or re.search(r"(?:^|,)\s*monospace\s*$", styles.get("font-family", ""), re.I):
+        if text.verbatim or monospace:
             self.check_punctuation()
             return
         if self.article and PLACEHOLDER.search(data):
@@ -189,8 +271,8 @@ class FragmentValidator(HTMLParser):
         self.error("正文禁止使用 HTML 标记声明。")
 
 
-def inspect_fragment(html, *, article=True):
-    validator = FragmentValidator(article)
+def inspect_fragment(html, *, article=True, palette=None):
+    validator = FragmentValidator(article, palette)
     validator.feed(html.removeprefix("\ufeff"))
     validator.close()
     validator.check_punctuation()
@@ -206,10 +288,21 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("files", nargs="*", type=Path, help="待验收的单根正文片段")
     parser.add_argument("--stdin", action="store_true", help="从标准输入读取正文")
+    parser.add_argument("--palette", help="按已登记配色名称或 ID 核对浅底关键词")
     args = parser.parse_args()
     if args.stdin == bool(args.files):
         parser.error("请指定文件，或单独使用 --stdin。")
 
+    palette = None
+    if args.palette:
+        registry = Path(__file__).resolve().parents[1] / "references/palette-library.json"
+        try:
+            records = json.loads(registry.read_text(encoding="utf-8"))["palettes"]
+        except (OSError, KeyError, ValueError) as error:
+            parser.error(str(error))
+        palette = next((item for item in records if args.palette in (item["id"], item["name"])), None)
+        if not palette:
+            parser.error(f"未找到配色「{args.palette}」。")
     sources = {"标准输入": sys.stdin.read()} if args.stdin else {}
     for path in args.files:
         try:
@@ -218,7 +311,7 @@ def main():
             parser.error(str(error))
     failures = 0
     for name, html in sources.items():
-        errors = inspect_fragment(html).errors
+        errors = inspect_fragment(html, palette=palette).errors
         failures += len(errors)
         for error in errors:
             print(f"{name}: ERROR {error}")

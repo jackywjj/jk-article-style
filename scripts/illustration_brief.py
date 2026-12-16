@@ -8,6 +8,10 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCES = ROOT / "references"
+ART_DETAILS = (
+    "lighting", "material", "lens", "composition", "negativeSpace",
+    "subjectScale", "colorStrategy", "consistency", "avoid",
+)
 
 
 def read_json(path):
@@ -28,18 +32,23 @@ def illustration_brief(layout, palette=None):
     if not colors:
         raise ValueError(f"未找到配色「{selected}」。自定义配色请按试排的实际色值交接。")
     guide = guides[key]
-    return {
+    brief = {
         "layout": {"id": key, "name": guide["name"]},
         "palette": {"id": colors["id"], "name": colors["name"]},
         "colors": {role: colors[role] for role in ("paper", "main", "surface", "accent")},
         "style": guide["style"],
         "cover": guide["cover"],
         "inline": guide["inline"],
+        **{field: guide[field] for field in ART_DETAILS if guide.get(field)},
     }
+    profile = library.get("designProfiles", {}).get(colors["id"])
+    if profile:
+        brief["paletteGuide"] = {field: profile[field] for field in ("method", "lightness", "saturation")}
+    return brief
 
 
 def main():
-    parser = argparse.ArgumentParser(description="为配图 Skill 或流程输出简短的风格定义（JSON）。")
+    parser = argparse.ArgumentParser(description="为配图 Skill 或流程输出版式、实际配色与构图指导（JSON）。")
     parser.add_argument("--layout", required=True, help="版式名、历史别名或 ID")
     parser.add_argument("--palette", help="明确选用的配色名或 ID，省略时沿用版式搭配")
     args = parser.parse_args()
