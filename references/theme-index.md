@@ -1,6 +1,6 @@
 # 公众号排版主题索引
 
-18 套版式按读者需要完成的阅读任务分类。版式和配色可分别指定。省略配色时沿用下表对应的默认搭配，图记默认用叶光。[配色库](palette-library.md)另外列出全部 24 款可用配色。建议字数按中文正文估算，目录识别色用于辅助选型。
+23 套版式按读者需要完成的阅读任务分类。版式和配色可分别指定。省略配色时沿用下表对应的默认搭配，图记默认用叶光。[配色库](palette-library.md)另外列出全部 45 款可用配色。建议字数按中文正文估算，目录识别色用于辅助选型。
 
 [样张画廊](../article-style-demo/index.html) · [统一预览与属性对照](../article-style-demo/all-theme-preview.html) · [版式与配色独立试配](../article-style-demo/layout-palette-mixer/index.html) · [公众号文章排版规范](../docs/公众号文章排版规范.md)
 
@@ -12,6 +12,7 @@
 | 暖棕副刊 | 人物访谈、媒体副刊、机构故事 | 人物特写、故事型书评、纪实随笔 | 现场入场 → 按片段叙事 → 插入原声 → 首尾照应 | 1,800–4,200 | `#69483B` ／ `#EAD9CD` | 烘焙棕 `#8A4D2A` | [组件库（27）](theme-mocha-edition.md) · [样张](../article-style-demo/theme-previews/theme-mocha-edition.html) |
 | 墨笺小集 | 古典阅读、博物馆导读、文本研读 | 诗文导读、文献释读、展品题记 | 原文先行 → 逐句释义 → 旁批对读 → 题跋收束 | 700–2,200 | `#2F463A` ／ `#EDE1C5` | 松墨绿 `#12392C` | [组件库（24）](theme-ink-annotations.md) · [样张](../article-style-demo/theme-previews/theme-ink-annotations.html) |
 | 一图细读 | 绘本专栏、插画解读、封面拆解 | 插画赏析、绘本跨页、封面解读 | 提出观看问题 → 给出全图 → 按画面位置读局部 → 回到问题 | 450–1,300 | 海岸蓝橙 `#3673B5` ／ `#E4F2FC` | 海岸蓝 `#3673B5` | [组件库（28）](theme-close-reading.md) · [样张](../article-style-demo/harbor-layout-comparison/close-reading-components.html) |
+| 日式留白册页 | 旅行随笔、亲子共读、生活札记 | 散文、共读记录、生活随笔 | 半月开卷 → 一画一记 → 页边旁记 → 末页回望 | 600–1,800 | 枝影米白 `#555B37` ／ `#E2E7CB` | 橄榄绿 `#555B37` | [组件库（26）](theme-still-folio.md) · [样张](../article-style-demo/theme-previews/theme-still-folio.html) |
 
 ## 影像与展陈
 
@@ -19,6 +20,8 @@
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 图记 | 自然观察、摄影专栏、展览与街区采风 | 自然特写、摄影图文、展览纪行 | 首图与图注 → 居中短题 → 图组与观察短记 → 尾图 | 350–1,300 | 叶光 `#054204` ／ `#E5F1C8`；雾蓝 `#375C62` ／ `#DCEAE6` | 透光叶绿 `#79B425`；雾海蓝 `#6BA9D1` | [共用骨架与两份样张](theme-photo-notes.md) · [叶光一键复制](../article-style-demo/leaflight-photo-notes-copy.html) |
 | 主题图鉴 | 多条目专题、绘本选读、街区小专题 | 图文清单、季节专题、选读推荐 | 条目总览 → 逐项图文 → 横向回看 | 500–1,600 | 晴空柠檬 `#91D1F0` ／ `#FFF3BF` | 晴空蓝 `#91D1F0` | [组件库（26）](theme-topic-atlas.md) · [同文样张](../article-style-demo/attachment-palette-demos/index.html#atlas) |
+| 中式花窗展签 | 美术导览、器物图录、地方文化 | 展览导读、器物图录、地方文化志 | 花窗展名 → 编号看图 → 著录与解说 → 展品回查 | 800–2,400 | 青瓷印朱 `#234939` ／ `#F2DECB` | 松墨绿 `#234939` | [组件库（26）](theme-lattice-label.md) · [样张](../article-style-demo/theme-previews/theme-lattice-label.html) |
+| 地中海拱窗路书 | 街区漫步、研学路线、看展攻略 | 旅行路书、研学游记、看展攻略 | 起程与路线 → 逐站看景 → 转弯提示 → 回程清单 | 800–2,200 | 海湾柠黄 `#1566AA` ／ `#FDE99E` | 海湾蓝 `#1566AA` | [组件库（26）](theme-arch-route.md) · [样张](../article-style-demo/theme-previews/theme-arch-route.html) |
 
 ## 分析与决策
 
@@ -37,6 +40,8 @@
 | 配色示范 | 色彩搭配教程、封面示范、图文设计经验 | 配色应用、设计练习、色彩演示 | 交代用途 → 颜色分工 → 跨载体演示 → 配方回看 | 600–1,800 | 钴蓝花火 `#6198EE` ／ `#FBE8EF` | 钴蓝 `#6198EE` | [组件库（28）](theme-palette-recipe.md) · [用色样张](../article-style-demo/attachment-palette-demos/index.html#recipe) |
 | 石墨问答索引 | 客服答疑、社群置顶、规则更新 | FAQ、规则说明、服务指南 | 高频问题置顶 → 分组定位 → 一问一答 → 条件和例外 | 500–1,800 | `#525560` ／ `#E2E4EB` | 石墨灰 `#525560` | [组件库（27）](theme-graphite-faq.md) · [样张](../article-style-demo/theme-previews/theme-graphite-faq.html) |
 | 紫藤专题地图 | 专题主页、学习栏目、资料整理 | 资源导航、专题合集、学习路线 | 给出总图 → 按目标分路线 → 选择起点 → 延伸阅读 | 900–2,200 | `#3D336B` ／ `#E5DDF4` | 藤花紫 `#AA87D8` | [组件库（25）](theme-wisteria-map.md) · [样张](../article-style-demo/theme-previews/theme-wisteria-map.html) |
+| 北欧几何词典 | 设计术语、科普专栏、双语教学 | 术语解释、设计科普、双语词条 | 词头索引 → 释义与例图 → 辨析 → 相关词回看 | 600–2,000 | 北欧钴黄 `#0352AE` ／ `#FAE38A` | 钴蓝 `#0352AE` | [组件库（26）](theme-form-lexicon.md) · [样张](../article-style-demo/theme-previews/theme-form-lexicon.html) |
+| 瑞士风格排版 | 风格识别、单品介绍、案例解读 | 设计风格介绍、产品解析、概念科普 | 题名与背景 → 主图与关键词 → 特征配实例 → 回看要点 | 600–1,800 | 北欧钴黄 `#0352AE` ／ `#FAE38A` | 钴蓝 `#0352AE` | [组件库（26）](theme-subject-dossier.md) · [样张](../article-style-demo/theme-previews/theme-subject-dossier.html) |
 
 ## 资讯与行动
 
@@ -53,6 +58,10 @@
 | 夜紫运行志 | 工程值班、变更交接、技术实验 | 故障复盘、变更记录、技术实验日志 | 先报状态 → 按时间列证据 → 分析原因 → 复验与交接 | 900–2,600 | `#C0B5F4` ／ `#E2DBF3` | 深夜紫 `#251747` | [组件库（24）](theme-night-runbook.md) · [样张](../article-style-demo/theme-previews/theme-night-runbook.html) |
 
 ## 共用配方
+
+- 「瑞士平面风」可直接调用[瑞士风格排版](theme-subject-dossier.md)。讲解一种风格时让特征与实例逐条对应，多种风格并列选读时用「主题图鉴」。想突出黑白图与红色标记，可指定「瑞士风格排版 × 铅黑朱红」。
+
+- [地域美学图册](../article-style-demo/regional-studies/index.html)展示四套版式与十款地域配色的取材和配图建议。旧名「留白册页、花窗展签、几何词典、拱窗路书」沿用各自默认配色，也可另选配色。
 
 - [图记](theme-photo-notes.md) 提供叶光与雾蓝两种配色。沿用「叶光图记」和「雾蓝图记」名称调用时，会选中对应配色。
 - [书评共用配方](book-review-recipe.md) 适用于云白书页与暖棕副刊。云白用于连续细读，暖棕用于场景叙事与人物特写。

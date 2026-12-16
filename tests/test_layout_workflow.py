@@ -1,19 +1,37 @@
+import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURE = ROOT / "tests/fixtures/theme-acceptance.html"
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import check_theme_library as library
 from validate_gzh_html import inspect_fragment
 
 
 class LayoutValidationTests(unittest.TestCase):
+    def test_shared_default_is_valid_but_duplicate_palette_is_rejected(self):
+        errors = []
+        preview, _ = library.load_demo("all-theme-preview.html", "theme-data", errors)
+        for layout in ("theme-form-lexicon", "theme-subject-dossier"):
+            self.assertEqual(preview[layout]["paletteId"], "nordic-cobalt")
+        library.check_palette_registry(preview, errors)
+        self.assertEqual(errors, [])
+
+        registry = json.loads(library.read(library.REGISTRY))
+        original = next(p for p in registry["palettes"] if p["id"] == "nordic-cobalt")
+        registry["palettes"].append(dict(original, id="duplicate", name="重复测试"))
+        with patch.object(library, "read", return_value=json.dumps(registry)):
+            library.check_palette_registry(preview, errors)
+        self.assertEqual(errors, ["duplicate 与 nordic-cobalt 使用相同的三层配色。"])
+
     def test_accepts_article_with_mixed_content(self):
         result = inspect_fragment(FIXTURE.read_text(encoding="utf-8"))
         self.assertEqual(result.errors, [])

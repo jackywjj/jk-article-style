@@ -31,6 +31,7 @@ def refreshed_demo():
         raise ValueError("统一预览缺少主题数据。")
     articles = dict(ARTICLE.findall(source))
     registry = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    guides = json.loads((REGISTRY.parent / "illustration-guides.json").read_text(encoding="utf-8"))
     defaults = registry["layoutDefaults"]
     layouts = []
     templates = []
@@ -41,7 +42,7 @@ def refreshed_demo():
             continue
         article = articles[entry["id"]].strip()
         layouts.append({"id": key, "name": entry["name"].split(" · ", 1)[0],
-                        "group": entry["group"], "defaultPalette": palette})
+                        "group": entry["group"], "defaultPalette": palette, "art": guides[key]})
         templates.append(f'<template id="article-{key}">\n{article}\n</template>')
     if {layout["id"] for layout in layouts} != defaults.keys() or len(layouts) != len(defaults):
         raise ValueError("版式默认配色与统一预览的样文不一致。")

@@ -114,13 +114,20 @@ def check_palette_registry(preview, errors):
         errors.append("配色库包含重复的名称或 ID。")
     roles = ("paper", "ink", "heading", "caption", "main", "surface", "accent", "quote", "quoteLine",
              "rule", "strong", "inverse", "paleInk", "keyword", "keywordInk")
+    # 多套版式可以共用同一个配色 ID，三层颜色只在独立配色之间去重。
+    triples = {}
     for key, palette in palettes.items():
         if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", key):
             errors.append(f"配色 ID 格式错误：{key}。")
         invalid = [role for role in roles if not HEX.fullmatch(palette.get(role, ""))]
         if invalid:
             errors.append(f"{key} 缺少有效色值：{', '.join(invalid)}。")
-        elif contrast(palette["keywordInk"], palette["keyword"]) < 4.5:
+            continue
+        triple = tuple(palette[role].upper() for role in ("main", "surface", "accent"))
+        if triple in triples:
+            errors.append(f"{key} 与 {triples[triple]} 使用相同的三层配色。")
+        triples[triple] = key
+        if contrast(palette["keywordInk"], palette["keyword"]) < 4.5:
             errors.append(f"{key} 的关键词文字对比低于 4.5:1。")
 
     defaults = {}
@@ -169,7 +176,6 @@ def main():
                 errors.append(f"主题索引重复登记：{name}。")
             rows[name] = line
     index_colors = defaultdict(set)
-    palettes = {}
     snippets = 0
     for key, theme in preview.items():
         if not THEME_ID.fullmatch(key) or not 12 <= len(key) <= 40:
@@ -186,10 +192,6 @@ def main():
         for role in COLOR_FIELDS:
             if not colors.get(role) or colors[role] != palette.get(role):
                 errors.append(f"{key} 的{role}在组件库与统一预览不一致。")
-        triple = tuple(palette.get(role) for role in COLOR_FIELDS)
-        if triple in palettes:
-            errors.append(f"{key} 与 {palettes[triple]} 使用相同的三层配色。")
-        palettes[triple] = key
         if key in gallery and (theme["name"], theme["palette"]) != (gallery[key]["name"], gallery[key]["palette"]):
             errors.append(f"{key} 的名称或三层配色在画廊和统一预览不一致。")
 
@@ -211,7 +213,7 @@ def main():
             used = check_fragment(read(sample), str(sample.relative_to(ROOT)), errors, expected=expected)
             if expected not in used:
                 errors.append(f"{sample.name} 缺少关键词浅底示例。")
-        if (original := theme.get("originalPreview")) and not (DEMO / original).is_file():
+        if (original := theme.get("originalPreview")) and not (DEMO / unquote(urlsplit(original).path)).is_file():
             errors.append(f"{key} 的原始样张链接目标缺失：{original}。")
         for templates, page, prefixes in (
             (preview_templates, "统一预览", ("article", "catalog")), (gallery_templates, "画廊", ("article",)),

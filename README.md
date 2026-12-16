@@ -6,8 +6,10 @@
 
 - [样张画廊](article-style-demo/index.html)汇总所有主题，可按风格分组或搜索，查看配色和手机样张。
 - [统一预览](article-style-demo/all-theme-preview.html)可用同一篇文章查看各主题排版、并排同步滚动，并对照组件和属性。
-- [版式与配色试配](article-style-demo/layout-palette-mixer/index.html)用同一篇文章独立切换版式和配色。左栏展示原配，右栏展示当前试配。
+- [版式与配色试配](article-style-demo/layout-palette-mixer/index.html)用同一篇文章独立切换 23 套版式和 45 款配色。左栏展示原配，右栏展示当前试配，可复制当前搭配的配图建议。
+- [瑞士风格排版](article-style-demo/all-theme-preview.html#theme-subject-dossier)用一幅主图和逐条对应的实例讲清一个对象。[组件说明](references/theme-subject-dossier.md)记录理论来源和手机上的排法。[11 款平面设计配色](references/palette-library.md#平面设计配色)可与全部版式搭配。
 - [附件配色样张](article-style-demo/attachment-palette-demos/index.html)展示已入库的七款附件配色与对应参照。
+- [地域美学图册](article-style-demo/regional-studies/index.html)比较日式留白册页、中式花窗展签、北欧几何词典、地中海拱窗路书与十款地域配色。切换版式或配色后，可查看设计取材并复制配图建议。
 - [首屏实测](article-style-demo/opening-test/index.html)和[首屏留白对照](article-style-demo/opening-spacing/index.html)用于比较不同开头和留白处理。
 - [长标题与深色模式对照](article-style-demo/layout-quality/index.html)用同一篇文章检查标题断行、图注和关键词在深底上的可读性。
 
@@ -27,6 +29,17 @@ python3 -m http.server 8000 --bind 127.0.0.1 --directory article-style-demo
 python3 scripts/validate_gzh_html.py 正文.html
 python3 scripts/build_copy_page.py 正文.html 复制页.html --title 文章名
 ```
+
+## 把风格交给配图流程
+
+选定版式和配色后，Skill 在正文外提供简短的配图建议。自动化流程可直接读取以下命令的 JSON 输出。版式和配色可传中文名或 ID，省略配色时沿用版式默认值或别名指定的颜色。
+
+```sh
+python3 scripts/illustration_brief.py --layout 北欧几何词典 --palette 莓红靛青
+python3 scripts/illustration_brief.py --layout 雾蓝图记
+```
+
+将文章主体与 `style`、`colors` 一起传给配图流程。封面取 `cover`，文内图取 `inline`。颜色分别用于背景、主体、辅助面和点睛。命令只输出建议，不调用生图服务。
 
 ## 维护主题与配色
 
