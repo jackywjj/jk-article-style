@@ -2,7 +2,7 @@
 
 以场景、引语和页尾出处串起的低密度副刊。适用于书评、人物特写、人文随笔。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-mocha-edition.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-mocha-edition)
 
 ## 1. 设计变量速查表
 

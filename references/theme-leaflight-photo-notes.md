@@ -2,7 +2,7 @@
 
 图先于文。用白底、深绿标题、居中图注和图间留白串起从全景到局部的观看顺序。适用于自然观察、摄影图文与户外随笔。
 
-[确认样稿](../article-style-demo/leaflight-photo-notes.html) · [一键复制](../article-style-demo/leaflight-photo-notes-copy.html) · [48 个区块样张](../article-style-demo/theme-previews/theme-leaflight-photo-notes.html)
+[示例](leaflight-photo-notes.html) · [一键复制](leaflight-photo-notes-copy.html) · [48 个区块样张](all-theme-preview.html?view=full#theme-leaflight-photo-notes)
 
 按[图记共享骨架](theme-photo-notes.md)选型，本页提供叶光配色的组件和样式。
 
@@ -302,5 +302,5 @@
 | 表格 | 图目对照表，保留表头、单位和行序 |
 | 有序、无序或勾选列表 | 图序索引或逐条段落，保留原顺序和状态 |
 | 分隔线与题签 | 使用原稿需要的留白、双色短线或细分隔线 |
-| 链接与参考资料 | 引用来源页，保留来源名称并按项目规范处理链接 |
+| 链接与参考资料 | 引用来源页，保留来源名称并按正文排版要求处理链接 |
 | 作者与摄影署名 | 尾页作者注 |

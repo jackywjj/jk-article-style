@@ -8,7 +8,7 @@ import re
 from validate_gzh_html import inspect_fragment
 
 
-INSPECTOR = Path(__file__).resolve().parents[1] / 'article-style-demo/layout-quality/inspect.js'
+INSPECTOR = Path(__file__).resolve().parents[1] / 'references/layout-inspect.js'
 
 
 def main():

@@ -2,7 +2,7 @@
 
 先列出条目，再用等权图文单元逐项介绍，篇末横向回看。
 
-[完整组件样张](../article-style-demo/theme-previews/theme-topic-atlas.html) · [原同文样张](../article-style-demo/attachment-palette-demos/index.html#atlas) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+[完整组件样张](all-theme-preview.html?view=full#theme-topic-atlas) · [同文预览](all-theme-preview.html#theme-topic-atlas) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 

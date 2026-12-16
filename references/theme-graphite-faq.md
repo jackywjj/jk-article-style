@@ -2,7 +2,7 @@
 
 每个问题先给一句答案，读者可以直接跳到自己的情况。适用于常见问题、规则说明、活动答疑。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-graphite-faq.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-graphite-faq)
 
 ## 1. 设计变量速查表
 

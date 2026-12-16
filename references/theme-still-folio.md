@@ -1,8 +1,10 @@
 # 日式留白册页 · 枝影米白
 
+**风格来源与特点**　借日式素瓶与水墨山水的留白，用半月、短线和偏右图版引导视线。
+
 每幅图配一段见闻，留一点空白给读者。末页用一句短句回到开头。
 
-版式 `theme-still-folio` · 默认配色 `twig-linen` · [完整组件样张](../article-style-demo/theme-previews/theme-still-folio.html) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+版式 `theme-still-folio` · 默认配色 `twig-linen` · [完整组件样张](all-theme-preview.html?view=full#theme-still-folio) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 

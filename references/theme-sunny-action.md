@@ -2,7 +2,7 @@
 
 在首屏说清对象和期限，全文收在一个真实的参与入口。适用于活动邀请、共创招募、征集公告。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-sunny-action.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-sunny-action)
 
 ## 1. 设计变量速查表
 

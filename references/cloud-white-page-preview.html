@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云白书页 · 灯下读书配色预览</title>
+
+<style>
+
+:root {
+  color-scheme: light;
+  --paper: #F0EEE9;
+  --ink: #302A25;
+  --moss: #455447;
+  --tea: #885739;
+  --line: #D9D2C5;
+  --margin-paper: color-mix(in srgb, var(--paper) 68%, var(--line));
+  --serif: "Noto Serif SC Preview", "Songti SC", STSong, SimSun, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--sans);
+  color: var(--ink);
+  background: var(--margin-paper);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+main {
+  width: min(1112px, calc(100% - 72px));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 416px);
+  gap: clamp(55px, 7.7vw, 108px);
+  align-items: start;
+  padding: 55px 0 53px;
+}
+.palette { min-width: 0; padding-top: 3px; }
+.marker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  color: var(--moss);
+}
+.marker::before { content: ""; width: 28px; height: 1px; background: var(--tea); }
+h1 {
+  margin: 20px 0 13px;
+  font: 650 clamp(45px, 5.6vw, 80px)/1.13 var(--serif);
+  letter-spacing: .09em;
+}
+.intro {
+  margin: 0;
+  max-width: 34em;
+  font-size: 15px;
+  line-height: 1.8;
+  color: var(--moss);
+}
+.intro a, .type-note a { color: var(--tea); text-underline-offset: 3px; }
+.strip {
+  display: flex;
+  height: 104px;
+  margin-top: 28px;
+  border: 1px solid var(--line);
+}
+.strip span:nth-child(1) { flex: 5; background: var(--paper); }
+.strip span:nth-child(2) { flex: 1.25; background: var(--ink); }
+.strip span:nth-child(3) { flex: 1.05; background: var(--moss); }
+.strip span:nth-child(4) { flex: .85; background: var(--tea); }
+.strip span:nth-child(5) { flex: .75; background: var(--line); }
+.swatches { margin: 11px 0 0; }
+.swatches div {
+  display: grid;
+  grid-template-columns: minmax(76px, 1fr) 82px minmax(90px, 1.2fr);
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.swatches dt { font-weight: 650; }
+.swatches dd { margin: 0; }
+.swatches .hex { font: 13px/1.35 ui-monospace, Menlo, Consolas, monospace; }
+.swatches .use { text-align: right; color: var(--moss); }
+.type-note {
+  margin: 23px 0 0;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--moss);
+}
+.type-note strong { font-weight: 650; color: var(--ink); }
+.sample-wrap { min-width: 0; }
+.sample-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 12px;
+  color: var(--moss);
+  font-size: 13px;
+  letter-spacing: .08em;
+}
+.sample-label span:last-child { letter-spacing: 0; }
+.sample {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 6px 8px 0 color-mix(in srgb, var(--line) 72%, transparent);
+  padding: 31px 33px 28px;
+  font-family: var(--serif);
+}
+.masthead {
+  letter-spacing: .22em;
+  font-size: 16px;
+  font-weight: 650;
+  color: var(--moss);
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--moss);
+}
+.book {
+  margin: 30px 0 11px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: .045em;
+  line-height: 1.45;
+}
+.meta { margin: 0; font-size: 16px; line-height: 1.7; color: var(--moss); }
+.sample h3 {
+  color: var(--moss);
+  font-size: 20px;
+  font-weight: 650;
+  margin: 32px 0 8px;
+  line-height: 1.5;
+}
+.sample .body {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 450;
+  line-height: 1.9;
+}
+.sample mark { color: var(--ink); background: #E5DED2; font-weight: 700; padding: 1px 4px; border-radius: 3px; }
+.sample .question {
+  margin: 25px 0 0;
+  padding: 5px 0 5px 15px;
+  border-left: 2px solid var(--tea);
+  color: var(--moss);
+  font-size: 18px;
+  line-height: 1.9;
+  font-weight: 550;
+}
+.sample footer {
+  margin-top: 40px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--moss);
+}
+@media (max-width: 830px) {
+  main { width: min(530px, calc(100% - 42px)); grid-template-columns: minmax(0, 1fr); gap: 33px; padding: 29px 0 35px; }
+  h1 { margin-top: 15px; font-size: clamp(42px, 11vw, 60px); }
+  .strip { height: 69px; margin-top: 20px; }
+  .swatches div { padding: 9px 0; }
+  .type-note { margin-top: 16px; }
+}
+@media (max-width: 425px) {
+  .swatches div { gap: 6px; grid-template-columns: minmax(70px, 1fr) 72px minmax(88px, 1.24fr); }
+  .sample { padding: 24px 23px 22px; }
+  .book { margin-top: 23px; }
+  .sample h3 { margin-top: 24px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section class="palette" aria-labelledby="palette-title">
+    <p class="marker">灯下读书 · 配色预览</p>
+    <h1 id="palette-title">云白书页</h1>
+    <p class="intro">云白书页以 <strong>#F0EEE9</strong> 为底色，搭配墨棕正文和苔绿栏头。</p>
+    <div class="strip" role="img" aria-label="云白、墨棕、苔绿、茶褐、暖灰五色色板"><span></span><span></span><span></span><span></span><span></span></div>
+    <dl class="swatches">
+      <div><dt>云白</dt><dd class="hex">#F0EEE9</dd><dd class="use">页面底色</dd></div>
+      <div><dt>墨棕</dt><dd class="hex">#302A25</dd><dd class="use">主标题、正文</dd></div>
+      <div><dt>苔绿</dt><dd class="hex">#455447</dd><dd class="use">栏头、小标题</dd></div>
+      <div><dt>茶褐</dt><dd class="hex">#885739</dd><dd class="use">关键词、引文线</dd></div>
+      <div><dt>暖灰</dt><dd class="hex">#D9D2C5</dd><dd class="use">分隔线</dd></div>
+    </dl>
+    <p class="type-note"><strong>Noto Serif SC · 简体宋体</strong><br>标题 24px，正文 18px，行高 1.9。</p>
+  </section>
+  <section class="sample-wrap" aria-label="手机宽度的排版样张">
+    <p class="sample-label"><span>排版样张</span></p>
+    <article class="sample" aria-labelledby="sample-title">
+      <header>
+        <div class="masthead">灯下读书</div>
+        <h2 class="book" id="sample-title">《太白金星有点烦》</h2>
+        <p class="meta">马伯庸 著 · 湖南文艺出版社</p>
+      </header>
+      <h3>从半杯茶开场</h3>
+      <p class="body">太白金星送完玄奘回来，喝下半杯才尝出是好茶，接着就掏出一摞<mark>玉简</mark>。</p>
+      <p class="question">唐僧已经上路，他为什么还在忙？</p>
+      <footer>茶馆主理人</footer>
+    </article>
+  </section>
+</main>
+</body>
+</html>

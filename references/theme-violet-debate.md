@@ -2,7 +2,7 @@
 
 用命题、证据、异议与回应组织观点文章。适用于观点、评论、专栏。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-violet-debate.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-violet-debate)
 
 ## 1. 设计变量速查表
 

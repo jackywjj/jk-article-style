@@ -2,7 +2,7 @@
 
 把一套配色拆成可复用的角色，再用封面与正文提示卡展示颜色落点。
 
-[完整组件样张](../article-style-demo/theme-previews/theme-palette-recipe.html) · [原同文样张](../article-style-demo/attachment-palette-demos/index.html#recipe) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+[完整组件样张](all-theme-preview.html?view=full#theme-palette-recipe) · [同文预览](all-theme-preview.html#theme-palette-recipe) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 

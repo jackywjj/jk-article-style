@@ -1,8 +1,8 @@
 # 新绿操作手册
 
-由目标、步骤和验收条件贯穿的操作文档。适用于操作教程、工作流指南、排错手册。
+由目标、步骤和验收条件贯穿的操作文档。适用于操作教程、操作指南、排错手册。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-greenery-handbook.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-greenery-handbook)
 
 ## 1. 设计变量速查表
 

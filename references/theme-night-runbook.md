@@ -2,7 +2,7 @@
 
 按时间和状态排布事件，归拢日志片段与验证证据。适用于系统变更、工程复盘、技术实验。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-night-runbook.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-night-runbook)
 
 ## 1. 设计变量速查表
 

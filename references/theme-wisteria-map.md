@@ -2,7 +2,7 @@
 
 先给整篇地图，再按目标提供读者自己可选的路径。适用于知识导览、专题合集、资源目录。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-wisteria-map.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-wisteria-map)
 
 ## 1. 设计变量速查表
 

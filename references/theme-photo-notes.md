@@ -20,5 +20,5 @@
 
 先按共享骨架选组件，再使用一种配色的内联样式。12–13px 图注、17px 正文和单列阅读节奏贯穿整篇。各配色的装饰、图注色和关键词底色按随附组件执行。
 
-- **叶光**　[配色组件](theme-leaflight-photo-notes.md) · [原确认样稿](../article-style-demo/leaflight-photo-notes.html) · [区块样张](../article-style-demo/theme-previews/theme-leaflight-photo-notes.html) · [一键复制](../article-style-demo/leaflight-photo-notes-copy.html)
-- **雾蓝**　[配色组件](theme-mist-photo-notes.md) · [原样张](../article-style-demo/theme-previews/theme-mist-photo-notes.html)
+- **叶光**　[配色组件](theme-leaflight-photo-notes.md) · [示例](leaflight-photo-notes.html) · [区块样张](all-theme-preview.html?view=full#theme-leaflight-photo-notes) · [一键复制](leaflight-photo-notes-copy.html)
+- **雾蓝**　[配色组件](theme-mist-photo-notes.md) · [原样张](all-theme-preview.html?view=full#theme-mist-photo-notes)

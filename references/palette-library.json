@@ -406,7 +406,7 @@
     {
       "id": "sky-lemon",
       "name": "晴空柠檬",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FFFDED",
       "heading": "#204F67",
       "main": "#91D1F0",
@@ -426,7 +426,7 @@
     {
       "id": "mint-lime",
       "name": "薄荷青柠",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#F7FCF6",
       "heading": "#24594B",
       "main": "#A5E3BA",
@@ -446,7 +446,7 @@
     {
       "id": "lilac",
       "name": "葡萄紫粉",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FFFAF6",
       "heading": "#533D6D",
       "main": "#AF97CD",
@@ -466,7 +466,7 @@
     {
       "id": "party",
       "name": "钴蓝花火",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FCF9EF",
       "heading": "#23497B",
       "main": "#6198EE",
@@ -486,7 +486,7 @@
     {
       "id": "warm",
       "name": "西柚日光",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FFFBF2",
       "heading": "#733A23",
       "main": "#EF8B6F",
@@ -506,7 +506,7 @@
     {
       "id": "peach",
       "name": "蜜桃橘光",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FEFEF1",
       "heading": "#713D47",
       "main": "#EEACAC",
@@ -526,7 +526,7 @@
     {
       "id": "sage",
       "name": "奶油鼠尾草",
-      "group": "附件配色",
+      "group": "精选配色",
       "paper": "#FAF6EB",
       "heading": "#43533F",
       "main": "#B4B99E",

@@ -1,0 +1,1182 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章排版样张 · Article Style Demo</title>
+<style>
+:root {
+  color-scheme: light;
+  --canvas: #edf2f6;
+  --paper: #fbfcfe;
+  --ink: #17243b;
+  --muted: #4c5c74;
+  --line: #d5dfea;
+  --accent: #2145c4;
+  --tint: #e6edff;
+  --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --display: "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  --mono: "SF Mono", Consolas, monospace;
+}
+body { margin: 0; color: var(--ink); background: var(--canvas); font: 15px/1.55 var(--sans); }
+[hidden] { display: none !important; }
+button, input { font: inherit; }
+button { cursor: pointer; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.wrap { width: min(1190px, calc(100% - 88px)); margin-inline: auto; }
+.mast { display: flex; align-items: center; justify-content: space-between; min-height: 60px; border-bottom: 1px solid var(--line); }
+.identity { display: inline-flex; align-items: center; gap: 11px; font: 650 13px/1.1 var(--mono); letter-spacing: -.02em; }
+.mark { display: inline-grid; gap: 3px; width: 17px; }
+.mark i { display: block; height: 2px; background: var(--accent); }
+.mark i:nth-child(2) { width: 70%; }
+.mark i:nth-child(3) { width: 42%; }
+.mast-actions { display: flex; align-items: center; gap: 18px; }
+.mast a { color: var(--accent); text-underline-offset: 4px; font-size: 13px; }
+.hero { display: grid; grid-template-columns: 1fr 0.88fr; align-items: end; gap: 56px; padding-block: 55px 43px; }
+.hero h1 { margin: 0; font: 700 clamp(42px, 5vw, 75px)/1.14 var(--display); letter-spacing: -.055em; }
+.hero p { margin: 15px 0 0; color: var(--muted); font-size: 15px; }
+.spectrum { margin: 0 0 2px; min-width: 0; }
+.spectrum figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 9px; font-size: 13px; color: var(--muted); }
+.spectrum figcaption strong { color: var(--ink); font-weight: 620; }
+.spectrum-colors { display: grid; grid-template-columns: repeat(var(--theme-count), minmax(0, 1fr)); overflow: hidden; border: 1px solid #bfc9d8; border-radius: 6px; }
+.color-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 9px; margin-top: 7px; font-size: 12px; color: var(--muted); }
+.spectrum-colors i { display: block; height: 26px; }
+.spectrum-colors.suggested i { height: 32px; }
+.spectrum-colors i + i { box-shadow: inset 1px 0 #FFFFFF23; }
+.controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 22px; padding: 15px 0; border-block: 1px solid var(--line); }
+.filters { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+.filter, .device button { padding: 7px 12px; border: 1px solid transparent; border-radius: 5px; color: var(--muted); background: transparent; font-size: 13px; line-height: 1.4; }
+.filter:hover, .device button:hover { background: #e0e8f2; color: var(--ink); }
+.filter[aria-pressed="true"], .device button[aria-pressed="true"] { border-color: #bdcbf0; color: var(--accent); background: var(--tint); font-weight: 650; }
+.search { box-sizing: border-box; min-width: 0; width: min(265px, 100%); padding: 8px 12px; border: 1px solid #c7d3e0; border-radius: 5px; color: var(--ink); background: var(--paper); font-size: 13px; }
+.search::placeholder { color: var(--muted); }
+.matches { margin: 16px 0 12px; color: var(--muted); font-size: 12px; }
+.gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; padding-bottom: 54px; }
+.card { position: relative; min-width: 0; background: var(--paper); border: 1px solid #ccd7e2; border-top: 3px solid var(--identity); border-radius: 8px; overflow: clip; }
+.card:hover, .card:focus-within { border-color: var(--accent); }
+.card:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 15px 0; }
+.samples { display: inline-flex; border: 1px solid #32425626; border-radius: 3px; overflow: hidden; }
+.samples i { display: block; width: 19px; height: 12px; }
+.card-group { color: var(--muted); font-size: 11px; }
+.mini { height: 195px; overflow: hidden; margin: 12px 14px 0; border: 1px solid #d5deea; border-radius: 4px; pointer-events: none; }
+.mini-sheet { width: 510px; transform: scale(var(--preview-scale, .65)); transform-origin: top left; }
+.card-info { padding: 12px 15px 15px; }
+.card-title { margin: 0; font-size: 18px; font-weight: 720; letter-spacing: -.02em; }
+.open-sample { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; padding: 0; border: 0; color: var(--ink); background: transparent; text-align: left; font-weight: inherit; }
+.open-sample::after { position: absolute; inset: 0; content: ""; }
+.open-sample:focus-visible { outline: none; }
+.open-sample:hover span:first-child { color: var(--accent); }
+.open-sample .arrow { color: var(--accent); font: 500 17px/1 var(--sans); }
+.selection-guide { display: grid; gap: 6px; margin: 10px 0 0; font-size: 12px; line-height: 1.55; }
+.selection-guide div { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; }
+.selection-guide dt { color: var(--muted); }
+.selection-guide dd { margin: 0; color: var(--ink); overflow-wrap: anywhere; }
+.card-info .selection-guide { position: relative; padding-top: 9px; border-top: 1px solid var(--line); }
+.reader-guide { box-sizing: border-box; margin: 14px auto 0; max-width: 677px; padding: 0 16px; }
+.reader-variants { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.reader-variants a { color: var(--accent); font-size: 12px; text-underline-offset: 3px; }
+.reader-guide .selection-guide { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 18px; }
+.reader-palette .suggestion { font-weight: 650; color: var(--ink); }
+.recommendations { scroll-margin-top: 24px; padding: 26px 0 60px; border-top: 1px solid var(--line); }
+.recommendations h2 { margin: 0 0 14px; font: 700 30px/1.25 var(--display); }
+.recommendation-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.recommendation { padding: 15px 17px; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; }
+.recommendation h3 { margin: 3px 0 4px; font-size: 15px; }
+.recommendation p { margin: 0; color: var(--muted); font-size: 13px; }
+.demo-links { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 0; margin: 0; list-style: none; }
+.demo-links a { color: var(--accent); text-underline-offset: 4px; }
+.empty { margin: 30px 0 90px; color: var(--muted); }
+.reader { box-sizing: border-box; width: min(920px, calc(100% - 32px)); max-width: none; max-height: min(90dvh, 960px); padding: 0; border: 1px solid #adbdd2; border-radius: 10px; color: var(--ink); background: var(--canvas); }
+.reader::backdrop { background: #111c31ab; }
+.reader-bar { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.reader-bar h2 { margin: 0; font-size: 18px; }
+.reader-actions, .device { display: flex; align-items: center; gap: 5px; }
+.close-reader { width: 34px; height: 34px; padding: 0; border: 1px solid #c7d3e0; border-radius: 5px; background: var(--paper); font-size: 22px; line-height: 1; }
+.close-reader:hover { background: var(--tint); }
+.reader-palette { display: flex; gap: 9px 17px; flex-wrap: wrap; max-width: 677px; margin: 15px auto; padding-inline: 16px; font-size: 11px; color: var(--muted); }
+.reader-palette span { display: inline-flex; gap: 5px; align-items: center; }
+.reader-palette i { box-sizing: border-box; width: 11px; height: 11px; border: 1px solid #32425630; border-radius: 2px; }
+.reader-palette code { font: 11px var(--mono); }
+.article-host { max-width: var(--article-width); margin: 0 auto 20px; background: var(--article-paper, white); }
+.article-host[data-device="phone"] { max-width: 390px; }
+@media (max-width: 975px) {
+  .wrap { width: calc(100% - 52px); }
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero { gap: 32px; }
+}
+@media (max-width: 635px) {
+  .wrap { width: calc(100% - 32px); }
+  .mast { min-height: 51px; }
+  .hero { grid-template-columns: 1fr; gap: 24px; padding-block: 32px 26px; }
+  .hero p { margin-top: 10px; font-size: 14px; }
+  .color-row { grid-template-columns: 72px 1fr; }
+  .mast-actions { gap: 12px; }
+  .recommendation-list, .reader-guide .selection-guide { grid-template-columns: 1fr; }
+  .controls { gap: 10px; }
+  .search { width: 100%; }
+  .gallery { grid-template-columns: 1fr; gap: 14px; }
+  .reader { width: calc(100% - 16px); max-height: 94dvh; }
+  .reader-bar { padding: 9px 10px; }
+  .reader-bar h2 { font-size: 16px; }
+  .device button { padding: 6px 8px; }
+}
+</style>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="identity"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>Article Style Demo</div>
+  <nav class="mast-actions" aria-label="页面导航">
+    <a href="#demo-links">更多演示</a>
+    <a href="all-theme-preview.html">统一预览 <span aria-hidden="true">↗</span></a>
+    <a href="layout-quality.html">长标题检查 <span aria-hidden="true">↗</span></a>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero" aria-labelledby="gallery-title">
+    <div>
+      <h1 id="gallery-title">文章排版样张</h1>
+      <p>点开卡片看开篇，再进入完整样文。<br>按风格筛选，或按文章类型和场景搜索。建议字数只计中文正文。</p>
+    </div>
+    <figure class="spectrum">
+      <figcaption><strong>配色对照</strong><span id="theme-total"></span></figcaption>
+      <div class="color-row"><span>样张主色</span><div class="spectrum-colors" id="current-colors"></div></div>
+      <div class="color-row"><span>目录识别色</span><div class="spectrum-colors suggested" id="spectrum-colors"></div></div>
+    </figure>
+  </section>
+  <section aria-label="筛选主题" class="controls">
+    <div class="filters" id="filters" role="group" aria-label="排版风格"></div>
+    <label class="sr-only" for="search">搜索主题、场景或文章类型</label>
+    <input class="search" type="search" id="search" placeholder="搜索主题、场景或文章类型" autocomplete="off">
+  </section>
+  <div class="matches" id="matches" aria-live="polite"></div>
+  <div class="gallery" id="gallery"></div>
+  <p class="empty" id="empty" hidden>没有符合条件的主题。试试其他关键词或切换风格。</p>
+  <section class="recommendations" id="recommendations" aria-labelledby="recommendations-title">
+    <h2 id="recommendations-title">本次整理</h2>
+    <div class="recommendation-list">
+      <article class="recommendation"><h3>图记 · 两种配色</h3><p>图先于文，按观看顺序串联图注与短记。自然特写选叶光，展览和街景组图选雾蓝。</p></article>
+      <article class="recommendation"><h3>云白书页 · 暖棕副刊</h3><p>书评共用从细节入题、展开阅读判断再回扣开篇的配方。云白适合连续细读，暖棕适合人物与场景叙事。</p></article>
+      <article class="recommendation"><h3>三套主题主色更新</h3><p>朱线简报用朱砂红，石墨问答索引用石墨灰，柠石图解用柠檬黄。</p></article>
+      <article class="recommendation"><h3>蓝线观察报告 · 铜青双案</h3><p>需要读指标与证据时选蓝线，需要按情境选择方案时选铜青。两套均可使用对照表。</p></article>
+    </div>
+  </section>
+  <section class="recommendations" id="demo-links" aria-labelledby="demo-links-title">
+    <h2 id="demo-links-title">更多演示</h2>
+    <ul class="demo-links">
+      <li><a href="all-theme-preview.html">同文排版与并排对比</a></li>
+      <li><a href="layout-palette-mixer.html">版式与配色独立试配</a></li>
+      <li><a href="all-theme-preview.html?view=full#theme-close-reading">一图细读组件</a></li>
+      <li><a href="cloud-white-page-preview.html">云白书页示例</a></li>
+      <li><a href="leaflight-photo-notes.html">叶光图记示例</a></li>
+      <li><a href="leaflight-photo-notes-copy.html">叶光图记复制页</a></li>
+    </ul>
+  </section>
+  <noscript><p>启用 JavaScript 可浏览画廊。也可以打开<a href="cloud-white-page-preview.html">云白书页样张</a>或<a href="leaflight-photo-notes.html">叶光图记样张</a>。</p></noscript>
+</main>
+<dialog class="reader" id="reader" aria-labelledby="reader-name">
+  <header class="reader-bar">
+    <h2 id="reader-name"></h2>
+    <div class="reader-actions">
+      <div class="device" role="group" aria-label="预览宽度">
+        <button type="button" data-device="desktop" aria-pressed="true">桌面</button>
+        <button type="button" data-device="phone" aria-pressed="false">手机</button>
+      </div>
+      <form method="dialog"><button class="close-reader" aria-label="关闭样张" value="close">×</button></form>
+    </div>
+  </header>
+  <div class="reader-guide" id="reader-guide">
+    <div class="reader-variants" id="reader-variants" hidden>
+      <div class="device" id="variant-buttons" role="group" aria-label="图记配色"></div>
+      <a id="original-sample" target="_blank" rel="noopener">原样张 ↗</a>
+    </div>
+    <div id="reader-selection"></div>
+    <p>开篇预览　<a id="full-article">查看完整样文 ↗</a></p>
+  </div>
+  <div class="reader-palette" id="reader-palette"></div>
+  <div class="article-host" id="article-host"></div>
+</dialog>
+<script type="application/json" id="themes">[{"id":"theme-cloud-white-page","name":"云白书页","group":"叙事与细读","scenes":["书评","读书札记","人文随笔"],"palette":[{"role":"主色","name":"苔绿","hex":"#455447"},{"role":"浅底","name":"云白","hex":"#F0EEE9"},{"role":"点睛色","name":"茶褐","hex":"#885739"}],"width":"648px","paper":"#F0EEE9","guide":{"identity":{"name":"暖砂白","hex":"#D2C1A2"},"scenarios":"读书栏目、长文阅读栏目","types":"书评、读书札记、人文随笔","narrative":"由一个细节入题 → 展开读感 → 回到主题","words":"1,400–3,200"}},{"id":"theme-mocha-edition","name":"暖棕副刊","group":"叙事与细读","scenes":["书评","人物特写","人文随笔"],"palette":[{"role":"主色","name":"摩卡棕","hex":"#69483B"},{"role":"浅底","name":"桃雾白","hex":"#FAF3EB"},{"role":"点睛色","name":"砖珊瑚","hex":"#A84034"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"烘焙棕","hex":"#8A4D2A"},"scenarios":"人物访谈、媒体副刊、机构故事","types":"人物特写、故事型书评、纪实随笔","narrative":"现场入场 → 按片段叙事 → 插入原声 → 首尾照应","words":"1,800–4,200"}},{"id":"theme-ink-annotations","name":"墨笺小集","group":"叙事与细读","scenes":["诗文导读","展品题记","文献释读"],"palette":[{"role":"主色","name":"松墨绿","hex":"#2F463A"},{"role":"浅底","name":"笺纸米","hex":"#F6F0DF"},{"role":"点睛色","name":"砂红","hex":"#9D442A"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"松墨绿","hex":"#12392C"},"scenarios":"古典阅读、博物馆导读、文本研读","types":"诗文导读、文献释读、展品题记","narrative":"原文先行 → 逐句释义 → 旁批对读 → 题跋收束","words":"700–2,200"}},{"id":"theme-close-reading","name":"一图细读","group":"叙事与细读","palette":[{"role":"主色","name":"海岸蓝","hex":"#3673B5"},{"role":"浅底","name":"海雾浅蓝","hex":"#E4F2FC"},{"role":"点睛色","name":"落日橙","hex":"#EE8D50"}],"scenes":["插画赏析","绘本跨页","封面解读"],"width":"677px","guide":{"identity":{"name":"海岸蓝","hex":"#3673B5"},"scenarios":"绘本专栏、插画解读、封面拆解","types":"插画赏析、绘本跨页、封面解读","narrative":"提出观看问题 → 给出全图 → 按画面位置读局部 → 回到问题","words":"450–1,300"},"paper":"#FFF8EE"},{"id":"theme-still-folio","name":"日式留白册页","alias":"留白册页","paletteId":"twig-linen","group":"叙事与细读","scenes":["旅行随笔","亲子共读","生活札记"],"palette":[{"role":"主色","name":"橄榄绿","hex":"#555B37"},{"role":"浅底","name":"暖麻白","hex":"#EEECE4"},{"role":"点睛色","name":"灰陶","hex":"#979070"}],"width":"677px","guide":{"identity":{"name":"橄榄绿","hex":"#555B37"},"scenarios":"旅行随笔、亲子共读、生活札记","types":"散文、共读记录、生活随笔","narrative":"半月开卷 → 一画一记 → 页边旁记 → 末页回望","words":"600–1,800"},"paper":"#F9F8F3"},{"id":"theme-leaflight-photo-notes","name":"图记 · 叶光","group":"影像与展陈","scenes":["自然观察","摄影图文","户外随笔"],"palette":[{"role":"主色","name":"叶脉深绿","hex":"#054204"},{"role":"浅底","name":"叶光浅白","hex":"#F7FBEE"},{"role":"点睛色","name":"亮叶绿","hex":"#79B425"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"透光叶绿","hex":"#79B425"},"scenarios":"自然栏目、户外记录、摄影发布","types":"自然观察、摄影随笔、图文日记","narrative":"首图与图注 → 居中短题 → 图组与观察短记 → 尾图","words":"350–1,300"},"family":"theme-photo-notes","familyName":"图记","variant":"叶光","alias":"叶光图记","originalPreview":"leaflight-photo-notes.html"},{"id":"theme-mist-photo-notes","name":"图记 · 雾蓝","group":"影像与展陈","scenes":["摄影","展览记录","生活观察"],"palette":[{"role":"主色","name":"灰雾蓝","hex":"#375C62"},{"role":"浅底","name":"雾绿白","hex":"#EEF4F2"},{"role":"点睛色","name":"烟棕","hex":"#735949"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"雾海蓝","hex":"#6BA9D1"},"scenarios":"摄影专栏、展览巡看、街区采风","types":"摄影组图、展览纪行、生活观察","narrative":"首图与图注 → 居中短题 → 图组与观察短记 → 尾图","words":"350–1,200"},"family":"theme-photo-notes","familyName":"图记","variant":"雾蓝","alias":"雾蓝图记","originalPreview":"all-theme-preview.html?view=full#theme-mist-photo-notes"},{"id":"theme-topic-atlas","name":"主题图鉴","paletteId":"sky-lemon","group":"影像与展陈","scenes":["绘本选读","街区专题","风格盘点"],"palette":[{"role":"主色","name":"晴空蓝","hex":"#91D1F0"},{"role":"浅底","name":"晴空浅蓝","hex":"#E9F6FC"},{"role":"点睛色","name":"柠檬黄","hex":"#FBEC7F"}],"width":"677px","guide":{"identity":{"name":"晴空蓝","hex":"#91D1F0"},"scenarios":"多条目专题、绘本选读、街区小专题","types":"图文清单、季节专题、选读推荐","narrative":"条目总览 → 逐项图文 → 横向回看","words":"500–1,600"},"paper":"#FFFDED"},{"id":"theme-lattice-label","name":"中式花窗展签","alias":"花窗展签","paletteId":"celadon-seal","group":"影像与展陈","scenes":["美术导览","器物图录","地方文化"],"palette":[{"role":"主色","name":"松墨绿","hex":"#234939"},{"role":"浅底","name":"青瓷白","hex":"#E4ECE3"},{"role":"点睛色","name":"印泥朱","hex":"#B33B28"}],"width":"677px","guide":{"identity":{"name":"松墨绿","hex":"#234939"},"scenarios":"美术导览、器物图录、地方文化","types":"展览导读、器物图录、地方文化志","narrative":"花窗展名 → 编号看图 → 著录与解说 → 展品回查","words":"800–2,400"},"paper":"#F9F5E9"},{"id":"theme-arch-route","name":"地中海拱窗路书","alias":"拱窗路书","paletteId":"seaside-lemon","group":"影像与展陈","scenes":["街区漫步","研学路线","看展攻略"],"palette":[{"role":"主色","name":"海湾蓝","hex":"#1566AA"},{"role":"浅底","name":"晴空白","hex":"#E2F1FC"},{"role":"点睛色","name":"柠檬黄","hex":"#FBC838"}],"width":"677px","guide":{"identity":{"name":"海湾蓝","hex":"#1566AA"},"scenarios":"街区漫步、研学路线、看展攻略","types":"旅行路书、研学游记、看展攻略","narrative":"起程与路线 → 逐站看景 → 转弯提示 → 回程清单","words":"800–2,200"},"paper":"#FFFBF3"},{"id":"theme-classic-blue-report","name":"蓝线观察报告","group":"分析与决策","scenes":["数据复盘","横向测评","行业观察"],"palette":[{"role":"主色","name":"深经典蓝","hex":"#173E68"},{"role":"浅底","name":"清雾灰","hex":"#F0F2F4"},{"role":"点睛色","name":"琥珀金","hex":"#805900"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"钴蓝","hex":"#1E56C5"},"scenarios":"经营会议、项目复盘、行业研究","types":"数据报告、横向测评、趋势观察","narrative":"结论先行 → 指标与基准 → 分组证据 → 局限和口径","words":"1,600–3,800"}},{"id":"theme-violet-debate","name":"紫刊论场","group":"分析与决策","scenes":["观点","评论","专栏"],"palette":[{"role":"主色","name":"深鸢尾紫","hex":"#4D3774"},{"role":"浅底","name":"淡雾紫","hex":"#F3EFF9"},{"role":"点睛色","name":"陶土红","hex":"#A2452D"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"莓紫","hex":"#8039A4"},"scenarios":"行业讨论、专栏研判、争议回应","types":"观点文章、正反评论、议题研判","narrative":"提出争点 → 立论与证据 → 回应异议 → 给出条件结论","words":"1,500–3,500"}},{"id":"theme-copper-compare","name":"铜青双案","group":"分析与决策","scenes":["工具选型","方案评估","前后对照"],"palette":[{"role":"主色","name":"深青","hex":"#164E53"},{"role":"浅底","name":"浅水绿","hex":"#EDF6F4"},{"role":"点睛色","name":"烧铜","hex":"#A94729"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"湖青","hex":"#22A293"},"scenarios":"团队选型、方案评审、决策沟通","types":"工具选型、方案对比、改版前后对照","narrative":"列可比条件 → 逐维度对读 → 说清取舍 → 分情境建议","words":"1,100–2,600"}},{"id":"theme-greenery-handbook","name":"新绿操作手册","group":"知识与教程","scenes":["操作教程","操作指南","排错手册"],"palette":[{"role":"主色","name":"叶影绿","hex":"#36562B"},{"role":"浅底","name":"嫩叶白","hex":"#F1F5EA"},{"role":"点睛色","name":"鸢尾紫","hex":"#5E4A96"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"常青绿","hex":"#1D7550"},"scenarios":"新人上手、日常操作、故障处理","types":"实操教程、SOP 指南、排错手册","narrative":"交代结果 → 备齐材料 → 编号操作 → 验收与排错","words":"900–2,400"}},{"id":"theme-lemon-diagram","name":"柠石图解","group":"知识与教程","scenes":["原理科普","方法框架","课堂讲义"],"palette":[{"role":"主色","name":"柠檬黄","hex":"#EDBE24"},{"role":"浅底","name":"浅柠黄","hex":"#FFF8D9"},{"role":"点睛色","name":"深芥黄","hex":"#786200"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"柠檬黄","hex":"#EDBE24"},"scenarios":"概念教学、培训课程、科普栏目","types":"原理科普、框架讲解、课堂讲义","narrative":"提出问题 → 一句定义 → 因果图解 → 用实例检验理解","words":"900–2,400"},"support":[{"role":"标题色","hex":"#443300"}]},{"id":"theme-palette-recipe","name":"配色示范","paletteId":"party","group":"知识与教程","scenes":["配色教程","封面搭配","设计经验"],"palette":[{"role":"主色","name":"钴蓝","hex":"#6198EE"},{"role":"浅底","name":"浅钴蓝","hex":"#EAF1FF"},{"role":"点睛色","name":"亮粉","hex":"#F096AD"}],"width":"677px","guide":{"identity":{"name":"钴蓝","hex":"#6198EE"},"scenarios":"色彩搭配教程、封面示范、图文设计经验","types":"配色应用、设计练习、色彩演示","narrative":"交代用途 → 颜色分工 → 跨载体演示 → 配方回看","words":"600–1,800"},"paper":"#FCF9EF"},{"id":"theme-graphite-faq","name":"石墨问答索引","group":"知识与教程","scenes":["常见问题","规则说明","活动答疑"],"palette":[{"role":"主色","name":"石墨灰","hex":"#525560"},{"role":"浅底","name":"冷雾","hex":"#F2F3F6"},{"role":"点睛色","name":"肉桂","hex":"#994628"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"石墨灰","hex":"#525560"},"scenarios":"客服答疑、社群置顶、规则更新","types":"FAQ、规则说明、服务指南","narrative":"高频问题置顶 → 分组定位 → 一问一答 → 条件和例外","words":"500–1,800"}},{"id":"theme-wisteria-map","name":"紫藤专题地图","group":"知识与教程","scenes":["知识导览","专题合集","资源目录"],"palette":[{"role":"主色","name":"深紫藤","hex":"#3D336B"},{"role":"浅底","name":"淡雾紫","hex":"#F1EFFA"},{"role":"点睛色","name":"冷杉绿","hex":"#356453"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"藤花紫","hex":"#AA87D8"},"scenarios":"专题主页、学习栏目、资料整理","types":"资源导航、专题合集、学习路线","narrative":"给出总图 → 按目标分路线 → 选择起点 → 延伸阅读","words":"900–2,200"}},{"id":"theme-form-lexicon","name":"北欧几何词典","alias":"几何词典","paletteId":"nordic-cobalt","group":"知识与教程","scenes":["设计术语","科普专栏","双语教学"],"palette":[{"role":"主色","name":"钴蓝","hex":"#0352AE"},{"role":"浅底","name":"冰川蓝","hex":"#E0ECF8"},{"role":"点睛色","name":"明黄","hex":"#F2C712"}],"width":"677px","guide":{"identity":{"name":"钴蓝","hex":"#0352AE"},"scenarios":"设计术语、科普专栏、双语教学","types":"术语解释、设计科普、双语词条","narrative":"词头索引 → 释义与例图 → 辨析 → 相关词回看","words":"600–2,000"},"paper":"#FBF8EF"},{"id":"theme-subject-dossier","name":"瑞士风格排版","alias":"瑞士平面风","paletteId":"nordic-cobalt","group":"知识与教程","scenes":["风格识别","单品介绍","案例解读"],"palette":[{"role":"主色","name":"钴蓝","hex":"#0352AE"},{"role":"浅底","name":"冰川蓝","hex":"#E0ECF8"},{"role":"点睛色","name":"明黄","hex":"#F2C712"}],"width":"677px","guide":{"identity":{"name":"钴蓝","hex":"#0352AE"},"scenarios":"风格识别、单品介绍、案例解读","types":"设计风格介绍、产品解析、概念科普","narrative":"题名与背景 → 主图与关键词 → 特征配实例 → 回看要点","words":"600–1,800","inspiration":"借鉴瑞士平面设计的网格与无衬线字级，用风格派的直角分区安排题头。题名、主图和图注左齐，特征与实例逐条对应。"},"paper":"#FBF8EF"},{"id":"theme-vermilion-brief","name":"朱线简报","group":"资讯与行动","scenes":["资讯简报","政策条目","活动笔记"],"palette":[{"role":"主色","name":"朱砂红","hex":"#B52E48"},{"role":"浅底","name":"浅朱白","hex":"#FCF3F5"},{"role":"点睛色","name":"深朱红","hex":"#8D2337"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"朱砂红","hex":"#B52E48"},"scenarios":"团队周报、要闻速览、政策或规则变动","types":"资讯简报、通告梳理、会议要点","narrative":"开头给三条要点 → 按优先级列事实和影响 → 给出待办","words":"300–1,000"}},{"id":"theme-sunny-action","name":"晴橙行动帖","group":"资讯与行动","scenes":["活动邀请","共创招募","征集公告"],"palette":[{"role":"主色","name":"深陶棕","hex":"#6F341C"},{"role":"浅底","name":"奶橙白","hex":"#FFF3E5"},{"role":"点睛色","name":"橙红","hex":"#B04412"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"日照橙","hex":"#D56B19"},"scenarios":"活动运营、社群动员、征集招募","types":"活动邀请、共创招募、征集公告","narrative":"先写对象与期限 → 给行动步骤 → 列所需材料 → 引向单一入口","words":"400–1,200"}},{"id":"theme-peach-memo","name":"桃黄便笺","group":"记录与复盘","scenes":["读书计划","个人周记","练习记录"],"palette":[{"role":"主色","name":"梅桃色","hex":"#7A3F58"},{"role":"浅底","name":"日晒浅黄","hex":"#FFF7DD"},{"role":"点睛色","name":"陶橘","hex":"#9C4E2D"}],"width":"677px","paper":"#FFFFFF","guide":{"identity":{"name":"桃粉","hex":"#EB8CA0"},"scenarios":"个人周计划、读书打卡、练习日志","types":"个人周记、读书计划、练习记录","narrative":"设今日行动 → 按时段记录 → 勾选进度 → 留下次续做点","words":"350–1,100"}},{"id":"theme-night-runbook","name":"夜紫运行志","group":"记录与复盘","scenes":["系统变更","工程复盘","技术实验"],"palette":[{"role":"主色","name":"浅电紫","hex":"#C0B5F4"},{"role":"浅底","name":"淡雾白","hex":"#EFECFA"},{"role":"点睛色","name":"青柠黄绿","hex":"#CCE376"}],"width":"677px","paper":"#181524","guide":{"identity":{"name":"深夜紫","hex":"#251747"},"scenarios":"工程值班、变更交接、技术实验","types":"故障复盘、变更记录、技术实验日志","narrative":"先报状态 → 按时间列证据 → 分析原因 → 复验与交接","words":"900–2,600"}}]</script>
+<template id="article-theme-cloud-white-page">
+<section style="width:100%;max-width:648px;box-sizing:border-box;margin:0 auto;padding:28px 22px 30px;background-color:#F0EEE9;color:#302A25;font-family:&#x27;Noto Serif SC&#x27;,&#x27;Source Han Serif SC&#x27;,&#x27;Songti SC&#x27;,STSong,SimSun,serif;font-size:18px;line-height:1.9;overflow-wrap:break-word;font-weight:450;">
+<section style="padding:0 0 18px;border-bottom:1px solid #D9D2C5;margin:0 0 25px;">
+<h2 style="margin:0;color:#455447;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0;text-align:left;border-top:1px solid #455447;padding-top:8px;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#455447;font-size:20px;font-weight:650;line-height:1.45;padding:0 0 5px;border-bottom:1px solid #D9D2C5;margin-bottom:16px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E5DED2;color:#302A25;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #885739;padding:8px 13px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#455447;font-size:20px;font-weight:650;line-height:1.45;padding:0 0 5px;border-bottom:1px solid #D9D2C5;margin-bottom:16px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E5DED2;color:#302A25;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 16px;">
+<section style="padding:8px 0;border-bottom:1px solid #D9D2C5;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D9D2C5;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D9D2C5;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#455447;font-size:20px;font-weight:650;line-height:1.45;padding:0 0 5px;border-bottom:1px solid #D9D2C5;margin-bottom:16px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 16px;">
+<section style="padding:8px 0 8px 11px;border-left:2px solid #D9D2C5;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 8px 11px;border-left:2px solid #D9D2C5;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#455447;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#455447;font-size:20px;font-weight:650;line-height:1.45;padding:0 0 5px;border-bottom:1px solid #D9D2C5;margin-bottom:16px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D9D2C5;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D9D2C5;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:18px;color:#302A25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D9D2C5;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-leaflight-photo-notes">
+<section lang="zh-CN" style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 28px;background-color:#FFFFFF;color:#25342A;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+
+  <section style="margin:0 0 27px;">
+    <span leaf=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAEMCAMAAADeXtyrAAADAFBMVEXy6NlhW3enipDwvokAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABpa1AcAAADzUlEQVR42u3cUXLbSAxAQQi5/51T+7GVXceWKZnEAMN+FwjQJXJYjqgISZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSZIkSQf79ScYFcqs65RZFzKjrnMmXcSMus6ZdJUz6Spn0lXOpKucSVc5kwa9mTPpKmfSoDdzJg0atN5xJg0aNOdfpEGDBg0aNGjQoEGDAw0aNGh/6wAt0P6HBTRo0L7XIdC+e0eaM2jf+Jd3WLyVJe8ZenPWu+Dy6wZ+r0N+gcZvKr1V+pWwGudMV0wJc6IucyZd5Yy6ipl0mTPpKmfUVcybSOcA5w2oey2Rual0ry3yeZvcD9s7j6XutkfmjtLtFsmDbcG8cJHMDaUbbpK5n3TDVfLFNmEuXyVzO+mOu+Rb7cJct0zmbtI9t8n324f5+m3yR23EfPE6mVtJZ9d9MnMj6sym+2TbydZtc8VCfSdbucz5C7UdbDXzuStl44/Aeubzdur7CWjCfNJOmbtI56X1HG475p8u1flS66X8s60yt5DOujrOtyHze3u1vqe1ZX59sdb3tM7Mry3W/fRozfzCYr0Pj/bMh/fK7ud0c+aDW3U/pfszH1uq+yndX/nYSv2fh/ozH9io/ePQCObvF+r/PDSC+dt1BjwQjWD+ZpsJJ/UM5ue7jDiqZzA/XWXIQ9EI5iebTDmtZzB/vceY43oG81drzDlHZih/tcSgg2QI8+c7DLrDTWH+bINJt7gxzJ8sMOoeN4b57/mH3eWmMH+cftjVN4f5w/Djrr8xzP8ffdwFOIf5v5OnK7BkcBPXjD1u5MyJ0OOGzhwJXfxvPvKG1Ts//umO0PXKt6SONcz3o45VzHeTjmXMN6OOdcr3oo6lzDeijsXMt6GO5cw3oY71yvegjhbMvakfraEfL9dU+aTZogtzR+ozZ4s2yt2oT54tOjG3ob5guOjF3IH6muGiG/Na6uuGi3bK66gvHS46Mi+gvny46MlcK10xXTRlLqOuGi+6KpdQF44XjZmvpS4eL1ozX0ZdP140Z76Aes140V35ZOpl48UA5rOol44XI5hPkF49YMxg/hl1hwFjiPL71E0GjDnMb1A3GjAmMb9G3WvAmMV8lLrfgDFM+Qh1ywljHvNT6rYTxkTmr6Q7jxgjmT+h7j5izFT+sMeAEWMs8797PGZ8GmIw85SeQuM5mToo11AH5poC8xJoIBXQNEqgWZRAkyiB5lABDaEEGgFo0AINGrRAgxZo0KAFGrRAgwYt0KAFGjRogQYt0KBBCzRogQYNWqBBCzRo0AINWqBBgxZo0AINGrQu7TdbYSB79RJGFQAAAABJRU5ErkJggg==" width="800" height="595" alt="从下方仰看一片被阳光照亮的绿叶，蓝天衬出叶缘" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:2px;"></span>
+    <p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:#1D6517;text-align:center;"><span leaf="">仰看 · 蓝天衬出叶片的弧线</span></p>
+  </section>
+
+
+  <section style="margin:0 0 35px;padding:16px 10px 21px;border-bottom:1px solid #D0DFCE;text-align:center;">
+    <p style="margin:0 0 10px;font-size:13px;line-height:1.55;color:#1D6517;font-weight:650;letter-spacing:0.10em;"><span leaf="">自然观察</span></p>
+    <h1 style="margin:0 0 9px;color:#054204;font-size:24px;line-height:1.45;font-weight:700;letter-spacing:0.08em;"><span leaf="">从一片叶子的背面看光</span></h1>
+    <p style="margin:0;font-size:17px;line-height:1.9;"><span leaf="">从叶缘的亮，到叶柄的暗。</span></p>
+    <section style="width:27px;height:3px;margin:14px auto 0;border-left:13px solid #C0DE7B;background-color:#79B425;font-size:0;line-height:0;"><span leaf=""><br></span></section>
+  </section>
+
+
+  <section style="margin:0 0 24px;">
+    <h2 style="margin:0 0 8px;color:#054204;font-size:20px;line-height:1.5;font-weight:700;"><span leaf="">叶缘先亮起来</span></h2>
+    <p style="margin:0;font-size:17px;line-height:1.9;"><span leaf="">抬头时，最先看见的是</span><span leaf="" style="background-color:#E5F1C8;color:#25342A;font-weight:700;padding:1px 4px;border-radius:2px;">一圈透亮的叶缘</span><span leaf="">。视线沿着边缘往里走，细脉逐渐清晰，几道粗脉一路收向叶柄。</span></p>
+  </section>
+
+
+  <section style="margin:0 0 30px;">
+    <span leaf=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAChCAMAAADdq9UvAAADAFBMVEXW59hDXlV7m4P53YoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACuab9rAAACW0lEQVR42u3aC07rQBBE0Xaz/z0jRIQgxPFvpqdqfO8Kqs+LA3o4goiIiIiIiIiIiIiIiIiIiIiIiIiIiIhm6eM7ICqUsS5khrrOGekiZqjrnJEGejJnpKuckQZ6MmekgQaazjgjDTTQBDTQQAMNNL9HE9BA8793BDR/YSH+Zgg073UQbyrx7h3N/TZp8n50CfNXPDAlzFiXKUNdxwx1GfMs1mnA7E+tdEVuxc+cEmZTarFDcncz/MAZdkkeagrlAafk8aZALj4mTzaJctU1eaFZkAvOyYvNo9zzoGzSPMidDspUXTb2msYnqe4SQG55lOgsIeUWR6XwJ0AI+epZuh8AReXTh6n+8wsjn7lM+lFTVj50mfKDZqC89y7h58wCeedV6t9pBsp7TtL+SvNA3j5I/kvNRHnjnDT4XrNAfn+LwQNno/zmEotHzgV59Y50eepclF8f4fJx8EF+eYLPB8JI+f8BTh8JH+Tn+VZjrZT/bDeb64T8e7ndYCvln91ptzndGrF5yRtWzbw8AroA+ZbWMUj5dtYxDPlm1jES+U7YMRrZwHqRhl4Op0jcbl1oIOtZt14XOsoq1n3mhRLycOuO+0IMeZR1932hh1xsXTQwJJGLsCv3hSxyV+v6gSGt3MN60MIQR25pPXRh6CM3sBaYGBbIF6xVNoYL8nFrrY1hhLzbWnFkmClvYctuDD/kFWvxkWGJ/HSGw8pwRbZqBRqYDgXIA6DhKICGogAahgJoCIAGmoAGGmgCGmgCGmigCWigCWiggSaggSaggQaagAaagAYaaAIaaDrUJ5avpnVpFlTxAAAAAElFTkSuQmCC" width="500" height="224" alt="透光的叶面局部，细脉在黄绿的叶肉上分叉" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:2px;"></span>
+    <p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:#1D6517;text-align:center;"><span leaf="">近看 · 细脉在亮处一层层分开</span></p>
+  </section>
+
+
+  <section style="margin:0 0 34px;padding:15px 16px;background-color:#E4F1F5;border-left:3px solid #55A6C3;border-radius:2px;text-align:center;">
+    <p style="margin:0 0 4px;font-size:13px;line-height:1.55;color:#1D6517;font-weight:650;letter-spacing:0.08em;"><span leaf="">图间手记</span></p>
+    <p style="margin:0;color:#054204;font-size:17px;line-height:1.9;"><span leaf="">“顺着叶脉往下看，光也有了方向。”</span></p>
+  </section>
+</section>
+</template>
+<template id="article-theme-mocha-edition">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#29231F;font-family:&#x27;Songti SC&#x27;,STSong,SimSun,serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 15px;background-color:#FAF3EB;border-top:4px solid #69483B;margin:0 0 28px;">
+<h2 style="margin:0;color:#69483B;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><section style="margin:10px 0;width:34px;height:2px;font-size:0;line-height:0;background-color:#A84034;">
+<span leaf=""><br></span>
+</section><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#69483B;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#69483B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #69483B;margin-bottom:16px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#EAD9CD;color:#29231F;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #A84034;padding:11px 14px;background-color:#FAF3EB;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#69483B;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#69483B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #69483B;margin-bottom:16px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#EAD9CD;color:#29231F;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 16px;">
+<section style="padding:8px 0;border-bottom:1px solid #E2D5CA;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#69483B;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #E2D5CA;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#69483B;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #E2D5CA;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#69483B;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#69483B;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#69483B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #69483B;margin-bottom:16px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 16px;">
+<section style="padding:8px 0 8px 11px;border-left:2px solid #E2D5CA;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#69483B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 8px 11px;border-left:2px solid #E2D5CA;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#69483B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#69483B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #69483B;margin-bottom:16px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E2D5CA;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E2D5CA;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#29231F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E2D5CA;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-greenery-handbook">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#20291F;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:16px;background-color:#F1F5EA;border-radius:8px;border-top:3px solid #36562B;margin:0 0 24px;">
+<h2 style="margin:0;color:#36562B;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#36562B;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#36562B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #36562B;margin-bottom:15px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#DFEACF;color:#20291F;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #5E4A96;padding:11px 14px;background-color:#F1F5EA;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#36562B;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#36562B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #36562B;margin-bottom:15px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#DFEACF;color:#20291F;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 15px;">
+<section style="padding:7px 0 8px 11px;border-left:2px solid #36562B;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#36562B;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #36562B;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#36562B;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #36562B;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#36562B;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#36562B;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#36562B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #36562B;margin-bottom:15px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 15px;">
+<section style="padding:10px 12px;border-radius:8px;border:1px solid #D5DFCE;background-color:#F1F5EA;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#36562B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:10px 12px;border-radius:8px;border:1px solid #D5DFCE;background-color:#F1F5EA;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#36562B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#36562B;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #36562B;margin-bottom:15px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D5DFCE;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D5DFCE;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#20291F;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D5DFCE;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-classic-blue-report">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#202832;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.8;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 16px;background-color:#173E68;border-top:4px solid #805900;margin:0 0 23px;">
+<h2 style="margin:0;color:#FFFFFF;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#FFFFFF;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#FFFFFF;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#173E68;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #173E68;margin-bottom:14px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#DCE6F0;color:#202832;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #805900;padding:8px 13px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#173E68;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#173E68;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #173E68;margin-bottom:14px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#DCE6F0;color:#202832;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 14px;">
+<section style="padding:8px 0;border-bottom:1px solid #D2D9E1;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#173E68;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D2D9E1;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#173E68;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D2D9E1;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#173E68;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#173E68;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#173E68;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #173E68;margin-bottom:14px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 14px;">
+<section style="padding:8px 0 9px;border-top:1px solid #D2D9E1;margin-bottom:7px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#173E68;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #D2D9E1;margin-bottom:7px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#173E68;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#173E68;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #173E68;margin-bottom:14px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D2D9E1;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D2D9E1;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#202832;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D2D9E1;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-vermilion-brief">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#2A2B32;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.8;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:12px 0 16px;border-top:5px solid #B52E48;border-bottom:2px solid #8D2337;margin:0 0 22px;">
+<h2 style="margin:0;color:#B52E48;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#B52E48;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#B52E48;font-size:20px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #E8CAD2;margin-bottom:14px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#F5DCE2;color:#2A2B32;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:3px solid #8D2337;padding:4px 11px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#B52E48;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#B52E48;font-size:20px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #E8CAD2;margin-bottom:14px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#F5DCE2;color:#2A2B32;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 14px;">
+<section style="padding:7px 0;border-top:1px solid #E8CAD2;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#B52E48;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #E8CAD2;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#B52E48;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #E8CAD2;margin:0 0 6px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#B52E48;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 14px;line-height:1.8;font-size:13px;color:#B52E48;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#B52E48;font-size:20px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #E8CAD2;margin-bottom:14px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 14px;">
+<section style="padding:5px 0;margin-bottom:7px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#B52E48;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:5px 0;margin-bottom:7px;">
+<p style="margin:0 0 14px;line-height:1.8;font-size:16px;color:#B52E48;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#B52E48;font-size:20px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #E8CAD2;margin-bottom:14px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E8CAD2;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E8CAD2;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 14px;line-height:1.8;font-size:17px;color:#2A2B32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E8CAD2;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-violet-debate">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#2D2635;font-family:&#x27;Songti SC&#x27;,STSong,SimSun,serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 15px;background-color:#F3EFF9;border-top:4px solid #4D3774;margin:0 0 27px;">
+<h2 style="margin:0;color:#4D3774;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#4D3774;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 27px;">
+<h3 style="margin:0;color:#4D3774;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #4D3774;margin-bottom:17px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E9DFF4;color:#2D2635;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:3px solid #A2452D;padding:4px 11px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#4D3774;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 27px;">
+<h3 style="margin:0;color:#4D3774;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #4D3774;margin-bottom:17px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E9DFF4;color:#2D2635;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 17px;">
+<section style="padding:8px 0;border-bottom:1px solid #DED5EA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#4D3774;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #DED5EA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#4D3774;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #DED5EA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#4D3774;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#4D3774;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 27px;">
+<h3 style="margin:0;color:#4D3774;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #4D3774;margin-bottom:17px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 17px;">
+<section style="padding:8px 12px;border-left:3px solid #4D3774;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#4D3774;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 12px;border-right:3px solid #A2452D;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#A2452D;margin:0 0 3px;font-weight:700;text-align:right;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0;text-align:right;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 27px;">
+<h3 style="margin:0;color:#4D3774;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #4D3774;margin-bottom:17px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DED5EA;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DED5EA;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#2D2635;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DED5EA;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-mist-photo-notes">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#2D3838;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:23px 12px 19px;border-bottom:1px solid #D4E1DD;margin:0 0 34px;">
+<h2 style="margin:0;color:#375C62;font-size:24px;font-weight:700;line-height:1.45;text-align:center;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0 0 10px;text-align:center;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:13px;color:#375C62;margin:0;text-align:center;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 34px;">
+<h3 style="margin:0;color:#375C62;font-size:20px;font-weight:700;line-height:1.45;text-align:center;padding:5px 5px 10px;border-bottom:1px solid #D4E1DD;margin-bottom:18px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#DCEAE6;color:#2D3838;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-top:1px solid #D4E1DD;border-bottom:1px solid #D4E1DD;padding:13px 10px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;text-align:center;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:13px;color:#375C62;margin:6px 0 0;text-align:center;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 34px;">
+<h3 style="margin:0;color:#375C62;font-size:20px;font-weight:700;line-height:1.45;text-align:center;padding:5px 5px 10px;border-bottom:1px solid #D4E1DD;margin-bottom:18px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#DCEAE6;color:#2D3838;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0;border-bottom:1px solid #D4E1DD;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#375C62;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D4E1DD;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#375C62;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D4E1DD;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#375C62;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:9px 0;border-top:1px solid #D4E1DD;border-bottom:1px solid #D4E1DD;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 18px;line-height:1.9;font-size:13px;color:#375C62;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 34px;">
+<h3 style="margin:0;color:#375C62;font-size:20px;font-weight:700;line-height:1.45;text-align:center;padding:5px 5px 10px;border-bottom:1px solid #D4E1DD;margin-bottom:18px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0 9px;border-top:1px solid #D4E1DD;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#375C62;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #D4E1DD;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#375C62;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 34px;">
+<h3 style="margin:0;color:#375C62;font-size:20px;font-weight:700;line-height:1.45;text-align:center;padding:5px 5px 10px;border-bottom:1px solid #D4E1DD;margin-bottom:18px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4E1DD;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4E1DD;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#2D3838;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4E1DD;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-topic-atlas">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FFFDED;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 16px;padding:10px 11px;background-color:#E9F6FC;border-left:4px solid #FBEC7F;border-bottom:2px solid #91D1F0;">
+<h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#204F67;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 9px;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 13px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 13px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#FFF3BF;color:#292522;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="padding:9px 12px;border-left:3px solid #FBEC7F;background-color:#F9F5DE;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:5px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 13px;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#FFF3BF;color:#292522;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0;border-bottom:1px solid #D4DFD9;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#204F67;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D4DFD9;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#204F67;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #D4DFD9;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#204F67;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="margin:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 13px;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0 9px;border-top:1px solid #D4DFD9;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#204F67;margin:0 0 3px;font-weight:700;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #D4DFD9;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#204F67;margin:0 0 3px;font-weight:700;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 13px;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #D4DFD9;">
+<h3 style="margin:0 0 8px;color:#204F67;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4DFD9;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4DFD9;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #D4DFD9;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-ink-annotations">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#282C23;font-family:Kaiti SC,STKaiti,KaiTi,&#x27;Songti SC&#x27;,serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:19px 14px;background-color:#F6F0DF;border-top:1px solid #2F463A;border-bottom:1px solid #2F463A;margin:0 0 28px;">
+<h2 style="margin:0;color:#2F463A;font-size:24px;font-weight:700;line-height:1.45;text-align:center;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0 0 10px;text-align:center;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#2F463A;margin:0;text-align:center;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#2F463A;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #2F463A;margin-bottom:17px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#EDE1C5;color:#282C23;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:3px solid #2F463A;padding:11px 14px;background-color:#F6F0DF;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#2F463A;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#2F463A;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #2F463A;margin-bottom:17px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#EDE1C5;color:#282C23;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 17px;">
+<section style="padding:7px 0 8px 11px;border-left:2px solid #2F463A;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#2F463A;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #2F463A;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#2F463A;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #2F463A;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#2F463A;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#2F463A;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#2F463A;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #2F463A;margin-bottom:17px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 17px;">
+<section style="padding:8px 0 8px 11px;border-left:2px solid #DDD4BE;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#2F463A;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 8px 11px;border-left:2px solid #DDD4BE;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#2F463A;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#2F463A;font-size:20px;font-weight:700;line-height:1.45;padding:0 0 0 10px;border-left:2px solid #2F463A;margin-bottom:17px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DDD4BE;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DDD4BE;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#282C23;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DDD4BE;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-close-reading">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFF8EE;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 20px;">
+<h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 9px;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 20px;padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 13px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 13px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E4F2FC;color:#292522;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="padding:9px 12px;border-left:3px solid #EE8D50;background-color:#FCEAD8;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:5px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 20px;padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 13px;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E4F2FC;color:#292522;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0;border-bottom:1px solid #A1CDEF;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#1B4E78;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #A1CDEF;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#1B4E78;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #A1CDEF;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#1B4E78;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="margin:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 20px;padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 13px;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0 9px;border-top:1px solid #A1CDEF;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#1B4E78;margin:0 0 3px;font-weight:700;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #A1CDEF;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#1B4E78;margin:0 0 3px;font-weight:700;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 13px;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 20px;padding-left:13px;border-left:1px solid #A1CDEF;">
+<h3 style="margin:0 0 8px;font:700 19px/1.45 'Songti SC',STSong,SimSun,serif;color:#1B4E78;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #A1CDEF;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #A1CDEF;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #A1CDEF;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-night-runbook">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#181524;color:#ECEAF4;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.8;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:17px 14px;background-color:#252136;border-radius:4px;border-top:3px solid #CCE376;margin:0 0 22px;">
+<h2 style="margin:0;color:#C0B5F4;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#C0B5F4;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#C0B5F4;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #C0B5F4;margin-bottom:15px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E2DBF3;color:#302740;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:3px solid #CCE376;padding:11px 14px;background-color:#252136;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#C0B5F4;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#C0B5F4;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #C0B5F4;margin-bottom:15px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E2DBF3;color:#302740;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 15px;">
+<section style="padding:7px 0 8px 11px;border-left:2px solid #C0B5F4;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#C0B5F4;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #C0B5F4;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#C0B5F4;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0 8px 11px;border-left:2px solid #C0B5F4;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#C0B5F4;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#C0B5F4;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#C0B5F4;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #C0B5F4;margin-bottom:15px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 15px;">
+<section style="padding:8px 0 9px;border-top:1px solid #50476A;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#C0B5F4;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #50476A;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#C0B5F4;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 22px;">
+<h3 style="margin:0;color:#C0B5F4;font-size:20px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #C0B5F4;margin-bottom:15px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0 0 7px;padding:7px 10px;border-left:2px solid #50476A;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0 0 7px;padding:7px 10px;border-left:2px solid #50476A;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#ECEAF4;margin:0 0 7px;padding:7px 10px;border-left:2px solid #50476A;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-peach-memo">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#3C2E33;font-family:&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:16px;background-color:#FFF7DD;border-radius:10px;border-top:3px solid #7A3F58;margin:0 0 26px;">
+<h2 style="margin:0;color:#7A3F58;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#7A3F58;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 26px;">
+<h3 style="margin:0;color:#7A3F58;font-size:20px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#FFF7DD;border-radius:10px;margin-bottom:16px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#F7E6B7;color:#3C2E33;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border:1px solid #EAD9BC;border-radius:10px;padding:12px 14px;background-color:#FFF7DD;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#7A3F58;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 26px;">
+<h3 style="margin:0;color:#7A3F58;font-size:20px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#FFF7DD;border-radius:10px;margin-bottom:16px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#F7E6B7;color:#3C2E33;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 16px;">
+<section style="padding:9px 11px;border-radius:10px;background-color:#FFF7DD;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#7A3F58;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:9px 11px;border-radius:10px;background-color:#FFF7DD;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#7A3F58;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:9px 11px;border-radius:10px;background-color:#FFF7DD;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#7A3F58;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#7A3F58;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 26px;">
+<h3 style="margin:0;color:#7A3F58;font-size:20px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#FFF7DD;border-radius:10px;margin-bottom:16px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 16px;">
+<section style="padding:10px 12px;border-radius:10px;border:1px solid #EAD9BC;background-color:#FFF7DD;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#7A3F58;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:10px 12px;border-radius:10px;border:1px solid #EAD9BC;background-color:#FFF7DD;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#7A3F58;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 26px;">
+<h3 style="margin:0;color:#7A3F58;font-size:20px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#FFF7DD;border-radius:10px;margin-bottom:16px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0 0 7px;padding:7px 10px;border-left:2px solid #EAD9BC;background-color:#FFF7DD;border-radius:10px;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0 0 7px;padding:7px 10px;border-left:2px solid #EAD9BC;background-color:#FFF7DD;border-radius:10px;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#3C2E33;margin:0 0 7px;padding:7px 10px;border-left:2px solid #EAD9BC;background-color:#FFF7DD;border-radius:10px;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-graphite-faq">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#272C32;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.8;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 15px;background-color:#F2F3F6;border-top:4px solid #525560;margin:0 0 23px;">
+<h2 style="margin:0;color:#525560;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#525560;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#525560;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #DADCE5;margin-bottom:15px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E2E4EB;color:#272C32;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #994628;padding:8px 13px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#525560;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#525560;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #DADCE5;margin-bottom:15px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E2E4EB;color:#272C32;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 15px;">
+<section style="padding:7px 0;border-top:1px solid #DADCE5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#525560;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #DADCE5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#525560;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #DADCE5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#525560;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 15px;line-height:1.8;font-size:13px;color:#525560;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#525560;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #DADCE5;margin-bottom:15px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 15px;">
+<section style="padding:5px 0;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#525560;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:5px 0;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.8;font-size:16px;color:#525560;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 23px;">
+<h3 style="margin:0;color:#525560;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #DADCE5;margin-bottom:15px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DADCE5;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DADCE5;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 15px;line-height:1.8;font-size:17px;color:#272C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DADCE5;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-copper-compare">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#24363A;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:12px 0 16px;border-top:5px solid #164E53;border-bottom:2px solid #A94729;margin:0 0 24px;">
+<h2 style="margin:0;color:#164E53;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#164E53;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#164E53;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #CFDEDC;margin-bottom:16px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#D5E8E3;color:#24363A;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #A94729;padding:8px 13px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#164E53;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#164E53;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #CFDEDC;margin-bottom:16px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#D5E8E3;color:#24363A;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 16px;">
+<section style="padding:7px 0;border-top:1px solid #CFDEDC;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#164E53;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #CFDEDC;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#164E53;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:7px 0;border-top:1px solid #CFDEDC;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#164E53;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 16px;line-height:1.85;font-size:13px;color:#164E53;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#164E53;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #CFDEDC;margin-bottom:16px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 16px;">
+<section style="padding:10px 13px;border-left:3px solid #164E53;background-color:#EDF6F4;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#164E53;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:10px 13px;border-left:3px solid #A94729;border-top:1px solid #CFDEDC;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.85;font-size:16px;color:#A94729;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 24px;">
+<h3 style="margin:0;color:#164E53;font-size:19px;font-weight:700;line-height:1.45;padding:7px 0 0;border-top:1px solid #CFDEDC;margin-bottom:16px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0 0 7px;padding:7px 10px;border-left:2px solid #CFDEDC;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0 0 7px;padding:7px 10px;border-left:2px solid #CFDEDC;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 16px;line-height:1.85;font-size:17px;color:#24363A;margin:0 0 7px;padding:7px 10px;border-left:2px solid #CFDEDC;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-lemon-diagram">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#282C32;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 15px;background-color:#EDBE24;border-top:4px solid #443300;margin:0 0 28px;">
+<h2 style="margin:0;color:#443300;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#443300;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#443300;font-size:19px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #EDBE24;margin-bottom:16px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#F4E5A5;color:#282C32;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #786200;padding:11px 14px;background-color:#FFF8D9;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#443300;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#443300;font-size:19px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #EDBE24;margin-bottom:16px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#F4E5A5;color:#282C32;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 16px;">
+<section style="padding:9px 12px;border-left:2px solid #786200;background-color:#FFF8D9;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#443300;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:9px 12px;border-left:2px solid #786200;background-color:#FFF8D9;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#443300;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:9px 12px;border-left:2px solid #786200;background-color:#FFF8D9;margin:0 0 6px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#443300;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:9px 10px;background-color:#FFF8D9;border-left:2px solid #786200;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 16px;line-height:1.9;font-size:13px;color:#443300;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#443300;font-size:19px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #EDBE24;margin-bottom:16px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 16px;">
+<section style="padding:8px 0 8px 11px;border-left:2px solid #E5DDB9;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#443300;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 8px 11px;border-left:2px solid #E5DDB9;margin-bottom:7px;">
+<p style="margin:0 0 16px;line-height:1.9;font-size:16px;color:#443300;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#443300;font-size:19px;font-weight:700;line-height:1.45;padding:0 0 0 12px;border-left:3px solid #EDBE24;margin-bottom:16px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E5DDB9;background-color:#FFF8D9;border-radius:2px;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E5DDB9;background-color:#FFF8D9;border-radius:2px;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 16px;line-height:1.9;font-size:17px;color:#282C32;margin:0 0 7px;padding:7px 10px;border-left:2px solid #E5DDB9;background-color:#FFF8D9;border-radius:2px;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-palette-recipe">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 26px;background-color:#FCF9EF;color:#292522;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="margin:0 0 17px;padding:12px 13px;background-color:#EAF1FF;border-top:3px solid #6198EE;border-bottom:2px solid #F1A863;">
+<h2 style="margin:0 0 10px;font:700 24px/1.4 'Songti SC',STSong,SimSun,serif;color:#23497B;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 9px;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #F1A863;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 13px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 13px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#FBE8EF;color:#292522;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="padding:9px 12px;border-left:3px solid #F096AD;background-color:#FBE8EF;">
+<p style="margin:0;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:5px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #F1A863;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 13px;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#FBE8EF;color:#292522;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 18px;">
+<section style="padding:8px 0;border-bottom:1px solid #F1A863;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#23497B;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #F1A863;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#23497B;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:8px 0;border-bottom:1px solid #F1A863;margin:0 0 6px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#23497B;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="margin:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:#444E47;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #F1A863;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 13px;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 14px;padding:9px 10px;background-color:#EAF1FF;border-left:4px solid #F096AD;border-bottom:2px solid #F1A863;">
+<section style="padding:8px 0 9px;border-top:1px solid #F1A863;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#23497B;margin:0 0 3px;font-weight:700;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 9px;border-top:1px solid #F1A863;margin-bottom:7px;">
+<p style="margin:0 0 18px;line-height:1.9;font-size:16px;color:#23497B;margin:0 0 3px;font-weight:700;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 13px;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 17px;padding:9px 0 0;border-top:1px solid #F1A863;">
+<h3 style="margin:0 0 8px;color:#23497B;font:700 20px/1.42 'Songti SC',STSong,SimSun,serif;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F1A863;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F1A863;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 18px;line-height:1.9;font-size:17px;color:#292522;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F1A863;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-wisteria-map">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#302B43;font-family:&#x27;Songti SC&#x27;,STSong,SimSun,serif;font-size:17px;line-height:1.9;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:19px 14px;background-color:#F1EFFA;border-radius:8px;border-top:3px solid #3D336B;margin:0 0 28px;">
+<h2 style="margin:0;color:#3D336B;font-size:24px;font-weight:700;line-height:1.45;text-align:center;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0 0 10px;text-align:center;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#3D336B;margin:0;text-align:center;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#3D336B;font-size:19px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#F1EFFA;border-radius:8px;margin-bottom:17px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#E5DDF4;color:#302B43;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border-left:2px solid #356453;padding:11px 14px;background-color:#F1EFFA;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#3D336B;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#3D336B;font-size:19px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#F1EFFA;border-radius:8px;margin-bottom:17px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#E5DDF4;color:#302B43;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 17px;">
+<section style="padding:9px 11px;border-left:3px solid #3D336B;border-radius:8px;background-color:#F1EFFA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#3D336B;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:9px 11px;border-left:3px solid #3D336B;border-radius:8px;background-color:#F1EFFA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#3D336B;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:9px 11px;border-left:3px solid #3D336B;border-radius:8px;background-color:#F1EFFA;margin:0 0 6px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#3D336B;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 17px;line-height:1.9;font-size:13px;color:#3D336B;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#3D336B;font-size:19px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#F1EFFA;border-radius:8px;margin-bottom:17px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 17px;">
+<section style="padding:10px 12px;border-radius:8px;border:1px solid #DFD9EF;background-color:#F1EFFA;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#3D336B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:10px 12px;border-radius:8px;border:1px solid #DFD9EF;background-color:#F1EFFA;margin-bottom:7px;">
+<p style="margin:0 0 17px;line-height:1.9;font-size:16px;color:#3D336B;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 28px;">
+<h3 style="margin:0;color:#3D336B;font-size:19px;font-weight:700;line-height:1.45;padding:7px 12px;background-color:#F1EFFA;border-radius:8px;margin-bottom:17px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DFD9EF;background-color:#F1EFFA;border-radius:8px;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DFD9EF;background-color:#F1EFFA;border-radius:8px;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 17px;line-height:1.9;font-size:17px;color:#302B43;margin:0 0 7px;padding:7px 10px;border-left:2px solid #DFD9EF;background-color:#F1EFFA;border-radius:8px;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-sunny-action">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 16px;background-color:#FFFFFF;color:#3D2D25;font-family:-apple-system,BlinkMacSystemFont,&#x27;PingFang SC&#x27;,&#x27;Microsoft YaHei&#x27;,sans-serif;font-size:17px;line-height:1.85;overflow-wrap:break-word;letter-spacing:0.5px;">
+<section style="padding:18px 15px;background-color:#FFF3E5;border-radius:6px;border-left:5px solid #B04412;margin:0 0 25px;">
+<h2 style="margin:0;color:#6F341C;font-size:24px;font-weight:700;line-height:1.45;text-align:left;margin-bottom:8px;"><span leaf="">一场不排长队的社区换书日</span></h2><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0 0 10px;text-align:left;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#6F341C;margin:0;text-align:left;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#6F341C;font-size:19px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #6F341C;margin-bottom:15px;"><span leaf="">第一本书进门以后</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;background-color:#F5D8C0;color:#3D2D25;border-radius:3px;padding:1px 4px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section style="border:1px solid #F0D8C4;border-radius:6px;padding:12px 14px;background-color:#FFF3E5;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;text-align:left;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#6F341C;margin:6px 0 0;text-align:left;"><span leaf="">一位志愿者在复盘时说</span></p>
+</section>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#6F341C;font-size:19px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #6F341C;margin-bottom:15px;"><span leaf="">把一张桌子拆成三个环节</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;background-color:#F5D8C0;color:#3D2D25;border-radius:3px;padding:1px 4px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="margin:0 0 15px;">
+<section style="padding:9px 11px;border-radius:6px;background-color:#FFF3E5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#6F341C;margin:0 0 2px;font-weight:700;"><span leaf="">入口检查</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p>
+</section><section style="padding:9px 11px;border-radius:6px;background-color:#FFF3E5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#6F341C;margin:0 0 2px;font-weight:700;"><span leaf="">按标签上架</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p>
+</section><section style="padding:9px 11px;border-radius:6px;background-color:#FFF3E5;margin:0 0 6px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#6F341C;margin:0 0 2px;font-weight:700;"><span leaf="">出口核对</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p>
+</section>
+</section><section style="padding:0;">
+<span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span><p style="margin:0 0 15px;line-height:1.85;font-size:13px;color:#6F341C;margin:6px 0 0;text-align:center;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p>
+</section>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#6F341C;font-size:19px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #6F341C;margin-bottom:15px;"><span leaf="">自由入场和分时入场，怎么选</span></h3><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;"><span leaf="">两种方式都能用，先看</span><span leaf="" style="font-weight:700;">现场能容纳多少人</span><span leaf="">，再看读者能不能提前确定时间。以下方案用同一场地、相同的交换规则比较。</span></p><section style="margin:0 0 15px;">
+<section style="padding:8px 0 8px 11px;border-left:2px solid #F0D8C4;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#6F341C;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案甲　自由入场</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;text-align:left;"><span leaf="">读者可以在开放时段随时来。时间上比较灵活。如果大家集中到达，入口旁边要留出等待空间。</span></p>
+</section><section style="padding:8px 0 8px 11px;border-left:2px solid #F0D8C4;margin-bottom:7px;">
+<p style="margin:0 0 15px;line-height:1.85;font-size:16px;color:#6F341C;margin:0 0 3px;font-weight:700;text-align:left;"><span leaf="">方案乙　分时入场</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0;text-align:left;"><span leaf="">读者先选到场时段。入场会更分散。组织者需要处理改期、临时到访和没有收到确认的人。</span></p>
+</section>
+</section><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;"><span leaf="">这次选自由入场，留一个人引导队伍。若换到更窄的场地，可以先试分时入场，再看实际等待时间决定要不要保留。</span></p>
+</section>
+<section style="margin:0 0 25px;">
+<h3 style="margin:0;color:#6F341C;font-size:19px;font-weight:700;line-height:1.45;padding:8px 0 0;border-top:2px solid #6F341C;margin-bottom:15px;"><span leaf="">开门前核对三件事</span></h3><section style="">
+<p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F0D8C4;background-color:#FFF3E5;border-radius:6px;"><span leaf="">把</span><span leaf="" style="font-weight:700;">书况标准</span><span leaf="">贴在入口，让读者排队前就知道什么书能交换。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F0D8C4;background-color:#FFF3E5;border-radius:6px;"><span leaf="">把读者问问题的位置挪出入口动线，给容易堵的地方留一名可以调配的志愿者。</span></p><p style="margin:0 0 15px;line-height:1.85;font-size:17px;color:#3D2D25;margin:0 0 7px;padding:7px 10px;border-left:2px solid #F0D8C4;background-color:#FFF3E5;border-radius:6px;"><span leaf="">给行动不便的读者预留座位，并确认出口不会被离场的人挡住。</span></p>
+</section>
+</section>
+</section>
+</template>
+<template id="article-theme-still-folio">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#F9F8F3;color:#383832;font-family:'Songti SC',STSong,SimSun,serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="display:flex;align-items:center;justify-content:space-between;margin:5px -20px 0 0;"><h2 style="margin:0;font:500 24px/1.55 'Songti SC',STSong,SimSun,serif;letter-spacing:2px;color:#30342B;"><span leaf="">一场不排长队的<br>社区换书日</span></h2><section style="font-size:0;line-height:0;background-color:#EEECE4;width:46px;height:92px;border-radius:50px 0 0 56px;"><span leaf=""><br></span></section></section><section style="font-size:0;line-height:0;width:32px;height:1px;background-color:#979070;margin:21px 0 15px;"><span leaf=""><br></span></section><p style="margin:0;text-wrap:pretty;color:#383832;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#62645B;margin-top:9px;letter-spacing:1px;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+<section style="margin-top:38px;"><section style="margin-bottom:13px;"><section style="font-size:0;line-height:0;width:22px;height:1px;background-color:#979070;margin:0 0 10px;"><span leaf=""><br></span></section><h3 style="margin:0;font-size:20px;letter-spacing:2px;line-height:1.55;font-weight:600;color:#30342B;"><span leaf="">第一本书进门以后</span></h3></section><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.9;margin-bottom:24px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.9;margin-bottom:24px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;color:#303820;background-color:#E2E7CB;padding:1px 2px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section data-jk-role="quote" style="margin-left:9%;padding:4px 10px 4px 15px;border-left:1px solid #899269;"><p style="margin:0;font-size:17px;font-style:normal;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0;text-align:right;margin-top:6px;font-size:13px;"><span leaf="">一位志愿者在复盘时说</span></p></section></section>
+</section>
+</template>
+<template id="article-theme-lattice-label">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#F9F5E9;color:#242C29;font-family:'Songti SC',STSong,SimSun,serif;font-size:17px;line-height:1.85;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="background-color:#1C4136;border:3px double #F9F5E9;padding:5px;margin-bottom:17px;"><section style="padding:12px 4px;border:1px solid #FFF9EE;border-radius:14px 0 14px 0;"><p style="margin:0;text-align:center;line-height:1;"><span leaf="" style="display:inline-block;vertical-align:middle;width:24%;height:1px;line-height:0;font-size:0;background-color:#FFF9EE;"><br></span><span leaf="" style="display:inline-block;vertical-align:middle;width:6px;height:6px;line-height:0;font-size:0;border-radius:50%;background-color:#B33B28;border-radius:0;margin:0 13px;"><br></span><span leaf="" style="display:inline-block;vertical-align:middle;width:24%;height:1px;line-height:0;font-size:0;background-color:#FFF9EE;"><br></span></p><section style="padding:8px 0;"><h2 style="margin:0;font:700 24px/1.6 'Songti SC',STSong,SimSun,serif;letter-spacing:2px;text-align:center;color:#FFF9EE;"><span leaf="">一场不排长队的<br>社区换书日</span></h2></section><p style="margin:0;text-align:center;line-height:1;"><span leaf="" style="display:inline-block;vertical-align:middle;width:24%;height:1px;line-height:0;font-size:0;background-color:#FFF9EE;"><br></span><span leaf="" style="display:inline-block;vertical-align:middle;width:6px;height:6px;line-height:0;font-size:0;border-radius:50%;background-color:#B33B28;border-radius:0;margin:0 13px;"><br></span><span leaf="" style="display:inline-block;vertical-align:middle;width:24%;height:1px;line-height:0;font-size:0;background-color:#FFF9EE;"><br></span></p></section></section><p style="margin:0;text-wrap:pretty;font-family:'Songti SC',STSong,SimSun,serif;text-align:center;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#4F625B;margin-top:9px;text-align:center;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+<section style="margin-top:30px;"><section style="margin-bottom:13px;"><h3 style="margin:0;font-size:20px;font-weight:700;line-height:1.65;color:#1B392F;text-align:center;letter-spacing:2px;"><span leaf="" style="padding:3px 10px;border-bottom:3px double #234939;">第一本书进门以后</span></h3></section><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.85;margin-bottom:22px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.85;margin-bottom:22px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;color:#542C22;background-color:#F2DECB;padding:1px 2px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section data-jk-role="quote" style="border-top:1px solid #305572;border-bottom:1px solid #305572;background-color:#EDF0EF;color:#253936;padding:13px 15px;"><p style="margin:0;font-size:17px;text-align:center;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0;text-align:right;margin-top:6px;font-size:13px;"><span leaf="">一位志愿者在复盘时说</span></p></section></section>
+<section style="margin-top:30px;"><section style="margin-bottom:13px;"><h3 style="margin:0;font-size:20px;font-weight:700;line-height:1.65;color:#1B392F;text-align:center;letter-spacing:2px;"><span leaf="" style="padding:3px 10px;border-bottom:3px double #234939;">把一张桌子拆成三个环节</span></h3></section><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.85;margin-bottom:22px;"><span leaf="">下一次，我们把动作分开。入口只确认书况。读者自己按书架标签分类，准备离场时再去出口核对。三处各做一件事，读者在任何一点停下，也</span><span leaf="" style="font-weight:700;color:#542C22;background-color:#F2DECB;padding:1px 2px;">不会卡住整条路线</span><span leaf="">。</span></p><section style="border-top:1px solid #C5CFBF;padding:12px 4%;"><p style="margin:0;font-weight:700;color:#1B392F;line-height:1.6;margin-bottom:4px;text-wrap:balance;"><span leaf="">入口检查</span></p><p style="margin:0;"><span leaf="">确认书能完整翻阅，告诉读者下一处在哪里。</span></p></section><section style="border-top:1px solid #C5CFBF;padding:12px 4%;"><p style="margin:0;font-weight:700;color:#1B392F;line-height:1.6;margin-bottom:4px;text-wrap:balance;"><span leaf="">按标签上架</span></p><p style="margin:0;"><span leaf="">读者把书放进相应书架，志愿者只处理难归类的书。</span></p></section><section style="border-top:1px solid #C5CFBF;padding:12px 4%;"><p style="margin:0;font-weight:700;color:#1B392F;line-height:1.6;margin-bottom:4px;text-wrap:balance;"><span leaf="">出口核对</span></p><p style="margin:0;"><span leaf="">准备离场的人在这里确认自己带走的书。</span></p></section><section style="margin-top:18px;"><section style="line-height:0;padding:5px;border:1px solid #234939;border-radius:16px 0 16px 0;"><span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span></section><p style="margin:0;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#4F625B;text-align:center;padding-top:6px;"><span leaf="">图一　入口检查、分类上架和出口核对依次排开。</span></p></section></section>
+</section>
+</template>
+<template id="article-theme-form-lexicon">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FBF8EF;color:#201F1C;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.8;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="border-top:2px solid #101112;padding:13px 0 15px;"><h2 style="margin:0;font:900 24px/1.32 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:0;color:#101112;"><span leaf="">一场不排长队的<br>社区换书日</span></h2></section><section style="font-size:0;line-height:0;letter-spacing:0;"><section style="font-size:0;line-height:0;display:inline-block;vertical-align:top;background-color:#0352AE;width:23%;height:56px;border-radius:0 0 72px 0;"><span leaf=""><br></span></section><section style="font-size:0;line-height:0;display:inline-block;vertical-align:top;background-color:#D72A19;width:17%;height:56px;border-radius:50%;"><span leaf=""><br></span></section><section style="font-size:0;line-height:0;display:inline-block;vertical-align:top;background-color:#076741;width:20%;height:56px;border-radius:64px 0 0 0;"><span leaf=""><br></span></section><section style="font-size:0;line-height:0;display:inline-block;vertical-align:top;background-color:#F2C712;width:22%;height:56px;border-radius:0 68px 0 0;"><span leaf=""><br></span></section><section style="font-size:0;line-height:0;display:inline-block;vertical-align:top;background-color:#101112;width:18%;height:56px;border-radius:0 0 0 64px;"><span leaf=""><br></span></section></section><section style="padding-top:14px;"><p style="margin:0;text-wrap:pretty;margin:0;font-weight:500;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p></section><p style="margin:0;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#54524B;margin-top:9px;font-weight:600;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+<section style="margin-top:24px;"><section style="margin-bottom:13px;"><h3 style="margin:0;font-size:20px;line-height:1.4;font-weight:850;color:#101112;padding:8px 0 0;border-top:3px solid #101112;"><span leaf="">第一本书进门以后</span></h3></section><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.8;margin-bottom:16px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.8;margin-bottom:16px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;color:#202116;background-color:#FAE38A;padding:1px 2px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section data-jk-role="quote" style="border-left:7px solid #D72A19;color:#1D2A30;background-color:#F7EDD0;padding:13px 15px;"><p style="margin:0;font-size:17px;font-weight:700;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0;text-align:right;margin-top:6px;font-size:13px;"><span leaf="">一位志愿者在复盘时说</span></p></section></section>
+</section>
+</template>
+<template id="article-theme-arch-route">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:24px 20px 30px;background-color:#FFFBF3;color:#203048;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.85;letter-spacing:0.5px;overflow-wrap:break-word;">
+<p style="margin:0;line-height:0;letter-spacing:0;font-size:0;"><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:0 100%;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#FBC838;border-radius:100% 0;"><br></span><span leaf="" style="display:inline-block;width:5%;height:12px;background-color:#1566AA;border-radius:0 100%;"><br></span></p><section style="margin:18px 0 12px;"><h2 style="margin:0;font:700 24px/1.5 'Songti SC',STSong,SimSun,serif;letter-spacing:1.5px;text-align:center;color:#18397C;"><span leaf="">一场不排长队的<br>社区换书日</span></h2></section><p style="margin:0;text-wrap:pretty;text-align:center;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font:500 13px/1.65 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;color:#485E72;margin-top:9px;text-align:center;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+<section style="margin-top:30px;"><section style="margin-bottom:13px;"><h3 style="margin:0;font:700 20px/1.55 'Songti SC',STSong,SimSun,serif;color:#18397C;"><span leaf="" style="display:inline-block;vertical-align:middle;width:11px;height:11px;line-height:0;font-size:0;border-radius:50%;background-color:#FBC838;margin-right:8px;"><br></span><span leaf="">第一本书进门以后</span></h3></section><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.85;margin-bottom:20px;"><span leaf="">周六下午，第一位读者捧着一本旧书站在门口。志愿者问她要不要交换，顺手检查了书况，又抄下书名。她往前走了几步，被问了第二次同样的问题。不到十分钟，队伍已经弯到了楼梯口。</span></p><p data-jk-role="body-paragraph" style="margin:0;font-size:17px;line-height:1.85;margin-bottom:20px;"><span leaf="">原本只要带一本书来，再选一本书走。可</span><span leaf="" style="font-weight:700;color:#2C3540;background-color:#FDE99E;padding:1px 2px;">入口同时做了三件事</span><span leaf="">，既要答疑，又要检查和登记。只要其中一项费时，后面的人就都要等。</span></p><section data-jk-role="quote" style="padding:14px 16px;background-color:#FFF2D4;color:#233851;border-radius:15px 15px 0 0;border-bottom:3px solid #D56C2F;"><p style="margin:0;font-size:17px;font-family:'Songti SC',STSong,SimSun,serif;"><span leaf="">“先让入口只回答一个问题，队伍就能自己往前走。”</span></p><p style="margin:0;text-align:right;margin-top:6px;font-size:13px;"><span leaf="">一位志愿者在复盘时说</span></p></section></section>
+</section>
+</template>
+<template id="article-theme-subject-dossier">
+<section style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 30px;background-color:#FBF8EF;color:#201F1C;text-align:left;font:400 17px/1.8 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;letter-spacing:0.5px;overflow-wrap:break-word;">
+<section style="font-size:0;line-height:0;letter-spacing:0;border-top:3px solid #101112;padding:13px 0 12px;"><section style="display:inline-block;vertical-align:top;width:72%;"><h2 style="margin:0;font-size:24px;line-height:1.35;color:#101112;font-weight:900;letter-spacing:0;text-wrap:balance;"><span leaf="">一场不排长队的<br>社区换书日</span></h2></section><section style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;vertical-align:top;width:28%;"><span leaf="" style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;box-sizing:border-box;vertical-align:top;width:72%;height:46px;background-color:#D72A19;"><br></span><span leaf="" style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;box-sizing:border-box;vertical-align:top;width:28%;height:46px;background-color:#F2C712;"><br></span><span leaf="" style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;box-sizing:border-box;vertical-align:top;width:100%;height:19px;background-color:#0352AE;"><br></span></section></section><p style="margin:0;font-weight:600;line-height:1.8;padding:0 0 10px;"><span leaf="">从一本旧书进门开始，看入场、交换和离场的三个环节怎样互相影响。</span></p><p style="margin:0;font-size:13px;line-height:1.65;color:#54524B;letter-spacing:1px;font-weight:600;padding:7px 0;border-top:1px solid #CECABB;"><span leaf="">社区阅读小组 · 示例文章</span></p>
+<section data-jk-role="figure" style="margin:14px 0 18px;"><section style="font-size:0;line-height:0;letter-spacing:0;"><span leaf=""><img src="exchange.png" alt="三阶段动线示意图" width="820" height="210" style="max-width:100%;height:auto;display:block;margin:0 auto;"></span></section><p data-jk-role="caption" style="margin:0;font-size:13px;line-height:1.65;color:#54524B;padding:7px 0 8px;border-bottom:1px solid #101112;"><span leaf="">图一　</span><span leaf="" style="display:inline-block;font-weight:800;color:#101112;border-top:4px solid #0352AE;padding:3px 0 0;">入口检查</span><span leaf="">、</span><span leaf="" style="display:inline-block;font-weight:800;color:#101112;border-top:4px solid #F2C712;padding:3px 0 0;">分类上架</span><span leaf="">和</span><span leaf="" style="display:inline-block;font-weight:800;color:#101112;border-top:4px solid #D72A19;padding:3px 0 0;">出口核对</span><span leaf="">依次排开。</span></p></section>
+<section style="font-size:0;line-height:0;letter-spacing:0;margin:26px 0 7px;"><span leaf="" style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;box-sizing:border-box;vertical-align:top;width:18%;height:5px;background-color:#0352AE;"><br></span><span leaf="" style="font-size:0;line-height:0;letter-spacing:0;display:inline-block;box-sizing:border-box;vertical-align:top;width:82%;height:1px;background-color:#101112;"><br></span></section>
+</section>
+</template>
+<script>
+"use strict";
+
+const byId = id => document.getElementById(id);
+const themes = JSON.parse(byId("themes").textContent);
+const spectrum = byId("spectrum-colors");
+const currentColors = byId("current-colors");
+const filters = byId("filters");
+const search = byId("search");
+const gallery = byId("gallery");
+const reader = byId("reader");
+const host = byId("article-host");
+const deviceButtons = [...reader.querySelectorAll("[data-device]")];
+const cards = [];
+const entries = themes.filter((theme, index) => !theme.family || themes.findIndex(option => option.family === theme.family) === index);
+const themeKey = theme => theme.family || theme.id;
+let activeGroup = "";
+let restoreFocus;
+
+function el(tag, className, content) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = content;
+  return node;
+}
+
+function themeArticle(theme) {
+  return byId("article-" + theme.id).content.firstElementChild;
+}
+
+function selectionGuide(theme) {
+  const list = el("dl", "selection-guide");
+  const guide = theme.guide;
+  for (const [label, value] of [
+    ["使用场景", guide.scenarios],
+    ["文章类型", guide.types],
+    ["叙事结构", guide.narrative],
+    ["建议字数", guide.words + " 字"],
+    ...(guide.inspiration ? [["理论来源", guide.inspiration]] : [])
+  ]) {
+    const row = el("div");
+    row.append(el("dt", "", label), el("dd", "", value));
+    list.append(row);
+  }
+  return list;
+}
+
+function openTheme(theme, trigger) {
+  restoreFocus = trigger;
+  byId("reader-name").textContent = theme.name;
+  byId("full-article").href = "all-theme-preview.html#" + theme.id;
+  byId("reader-selection").replaceChildren(selectionGuide(theme));
+  const variants = byId("reader-variants");
+  variants.hidden = !theme.family;
+  if (theme.family) {
+    byId("original-sample").href = theme.originalPreview;
+    byId("variant-buttons").replaceChildren(...themes.filter(option => option.family === theme.family).map(option => {
+      const button = el("button", "", option.variant);
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(option.id === theme.id));
+      button.addEventListener("click", () => {
+        openTheme(option, trigger);
+        byId("variant-buttons").querySelector('[aria-pressed="true"]').focus();
+      });
+      return button;
+    }));
+  }
+  const palette = byId("reader-palette");
+  const articleColors = theme.palette.map(color => ({ ...color, role: "样张" + color.role }));
+  const identity = { ...theme.guide.identity, role: "目录识别色" };
+  palette.replaceChildren(...[...articleColors, identity].map(color => {
+    const item = el("span", color === identity ? "suggestion" : "");
+    const chip = el("i");
+    chip.style.backgroundColor = color.hex;
+    chip.setAttribute("aria-hidden", "true");
+    item.append(chip, document.createTextNode(color.role + (color === identity ? " · " + color.name + " " : " ")), el("code", "", color.hex));
+    return item;
+  }));
+  host.style.setProperty("--article-width", theme.width);
+  host.style.setProperty("--article-paper", theme.paper);
+  host.replaceChildren(themeArticle(theme).cloneNode(true));
+  if (!reader.open) reader.showModal();
+  reader.scrollTop = 0;
+  history.replaceState(null, "", "#" + theme.id);
+}
+
+function setDevice(device) {
+  host.dataset.device = device;
+  for (const button of deviceButtons) {
+    button.setAttribute("aria-pressed", String(button.dataset.device === device));
+  }
+}
+
+const resizeMini = new ResizeObserver(entries => {
+  for (const { target, contentRect } of entries) {
+    if (contentRect.width) target.style.setProperty("--preview-scale", contentRect.width / 510);
+  }
+});
+
+function swatches(theme, className) {
+  const group = el("span", className);
+  for (const color of theme.palette) {
+    const chip = el("i");
+    chip.style.backgroundColor = color.hex;
+    group.append(chip);
+  }
+  return group;
+}
+
+function addCard(theme) {
+  const card = el("article", "card");
+  card.style.setProperty("--identity", theme.guide.identity.hex);
+  const top = el("div", "card-top");
+  const strip = swatches(theme, "samples");
+  strip.setAttribute("aria-label", theme.palette.map(color => color.role + " " + color.hex).join("，"));
+  strip.setAttribute("role", "img");
+  top.append(strip, el("span", "card-group", theme.family ? theme.group + " · 2 种配色" : theme.group));
+
+  const mini = el("div", "mini");
+  mini.style.backgroundColor = theme.paper;
+  mini.setAttribute("aria-hidden", "true");
+  mini.inert = true;
+  const sheet = el("div", "mini-sheet");
+  const source = themeArticle(theme);
+  const excerpt = source.cloneNode(false);
+  excerpt.append(...Array.from(source.children).slice(0, 3).map(part => part.cloneNode(true)));
+  sheet.append(excerpt);
+  mini.append(sheet);
+  resizeMini.observe(mini);
+
+  const info = el("div", "card-info");
+  const heading = el("h2", "card-title");
+  const button = el("button", "open-sample");
+  const arrow = el("span", "arrow", "↗");
+  arrow.setAttribute("aria-hidden", "true");
+  button.type = "button";
+  button.setAttribute("aria-haspopup", "dialog");
+  button.append(el("span", "", theme.familyName || theme.name), arrow);
+  button.addEventListener("click", () => openTheme(theme, button));
+  heading.append(button);
+  info.append(heading, selectionGuide(theme));
+  card.append(top, mini, info);
+  gallery.append(card);
+  const options = theme.family ? themes.filter(option => option.family === theme.family) : [theme];
+  const searchable = options.map(option => [option.name, option.alias, option.guide.scenarios, option.guide.types, ...option.scenes].join(" ")).join(" ").toLowerCase();
+  cards.push({ card, theme, button, searchable });
+}
+
+function updateGallery() {
+  const query = search.value.trim().toLowerCase();
+  let visible = 0;
+  for (const { card, theme, searchable } of cards) {
+    card.hidden = Boolean((activeGroup && theme.group !== activeGroup) || (query && !searchable.includes(query)));
+    if (!card.hidden) visible++;
+  }
+  byId("matches").textContent = visible + " 套排版";
+  byId("empty").hidden = visible !== 0;
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", String(button.dataset.group === activeGroup));
+  }
+}
+
+function addFilter(name, group) {
+  const button = el("button", "filter", name);
+  button.type = "button";
+  button.dataset.group = group;
+  button.addEventListener("click", () => {
+    activeGroup = group;
+    updateGallery();
+  });
+  filters.append(button);
+}
+
+function colorCell(theme, color) {
+  const chip = el("i");
+  chip.style.backgroundColor = color.hex;
+  chip.title = theme.name + " · " + color.name + " " + color.hex;
+  chip.setAttribute("role", "img");
+  chip.setAttribute("aria-label", chip.title);
+  return chip;
+}
+
+byId("theme-total").textContent = themes.length + " 款原配 · 完整配色库见试配页";
+for (const row of [currentColors, spectrum]) row.style.setProperty("--theme-count", themes.length);
+for (const theme of themes) {
+  currentColors.append(colorCell(theme, theme.palette[0]));
+  spectrum.append(colorCell(theme, theme.guide.identity));
+}
+for (const theme of entries) addCard(theme);
+
+addFilter("全部", "");
+for (const group of new Set(themes.map(theme => theme.group))) addFilter(group, group);
+search.addEventListener("input", updateGallery);
+for (const button of deviceButtons) {
+  button.addEventListener("click", () => setDevice(button.dataset.device));
+}
+reader.addEventListener("close", () => {
+  host.replaceChildren();
+  history.replaceState(null, "", location.pathname + location.search);
+  if (restoreFocus && !restoreFocus.closest("[hidden]")) restoreFocus.focus();
+});
+updateGallery();
+const initialTheme = themes.find(theme => "#" + theme.id === location.hash)
+  || entries.find(theme => "#" + themeKey(theme) === location.hash);
+if (initialTheme) {
+  const card = cards.find(({ theme }) => themeKey(theme) === themeKey(initialTheme));
+  openTheme(initialTheme, card.button);
+}
+</script>
+</body>
+</html>

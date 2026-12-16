@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the project's inline HTML before delivery or theme registration."""
+"""Validate inline HTML before delivery."""
 
 import argparse
 from dataclasses import dataclass, field

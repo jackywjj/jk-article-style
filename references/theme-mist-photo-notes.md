@@ -2,7 +2,7 @@
 
 影像先于文字，以图注、对照画幅和短记串起观察。适用于摄影、展览记录、生活观察。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-mist-photo-notes.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-mist-photo-notes)
 
 按[图记共享骨架](theme-photo-notes.md)选型，本页提供雾蓝配色的组件和样式。
 

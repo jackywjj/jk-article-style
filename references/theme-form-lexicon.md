@@ -1,8 +1,10 @@
 # 北欧几何词典 · 北欧钴黄
 
+**风格来源与特点**　借北欧家具海报的几何拼块与设计词典的粗黑词头，用横线分隔条目。
+
 先认词头，再找例图和辨认方法。末尾把容易混淆的词义放在一起读。
 
-版式 `theme-form-lexicon` · 默认配色 `nordic-cobalt` · [完整组件样张](../article-style-demo/theme-previews/theme-form-lexicon.html) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+版式 `theme-form-lexicon` · 默认配色 `nordic-cobalt` · [完整组件样张](all-theme-preview.html?view=full#theme-form-lexicon) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 

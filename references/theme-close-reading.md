@@ -2,7 +2,7 @@
 
 带着一个问题看全图，按画面位置或视线顺序逐处读细节，最后回到开头的问题。适用于插画赏析、绘本跨页和封面解读。
 
-[查看 48 个组件与渔港试排](../article-style-demo/harbor-layout-comparison/close-reading-components.html) · [查看库内同文预览](../article-style-demo/all-theme-preview.html#theme-close-reading)
+[查看一图细读组件](all-theme-preview.html?view=full#theme-close-reading) · [查看库内同文预览](all-theme-preview.html#theme-close-reading)
 
 ## 1. 设计变量速查表
 

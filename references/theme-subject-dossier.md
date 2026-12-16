@@ -1,18 +1,18 @@
 # 瑞士风格排版 · 北欧钴黄
 
-版式 `theme-subject-dossier` · 别名「瑞士平面风」 · 默认配色 `nordic-cobalt` · [完整组件样张](../article-style-demo/theme-previews/theme-subject-dossier.html) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+版式 `theme-subject-dossier` · 别名「瑞士平面风」 · 默认配色 `nordic-cobalt` · [完整组件样张](all-theme-preview.html?view=full#theme-subject-dossier) · [版式与配色试配](layout-palette-mixer.html)
 
 ### 理论来源与风格特点
 
-**理论来源**　主要借鉴[瑞士联邦外交部所述的瑞士平面设计传统](https://www.aboutswitzerland.eda.admin.ch/en/swiss-style-forever-the-story-of-a-graphic-design-tradition)，用网格安排图文，用无衬线字的大小和粗细区分层级。题头的直角色块另借鉴[纽约现代艺术博物馆介绍的风格派](https://www.moma.org/collection/terms/de-stijl)。《Graphic Design Visual Style Atlas》中的《瑞士风格》（参考图 5）让标题、照片与说明沿共同边线排列。《风格派》（参考图 3）用粗直线分开大小不同的矩形。
+**理论来源**　主要借鉴[瑞士联邦外交部所述的瑞士平面设计传统](https://www.aboutswitzerland.eda.admin.ch/en/swiss-style-forever-the-story-of-a-graphic-design-tradition)，用网格安排图文，用无衬线字的大小和粗细区分层级。题头的直角色块另借鉴[纽约现代艺术博物馆介绍的风格派](https://www.moma.org/collection/terms/de-stijl)。
 
-**手机上的排法**　题名、主图和图注共用左边线，读者先定位对象。主标题与图注分别用 24px 和 13px，扫读时一眼就能分清题名与说明。章首短粗线接长细线，提醒读者接下来要看另一项特征。手机上舍去海报的通栏网格线、多栏拼贴与图文叠压，纵向逐条展开。短特征与实例左右对读，长说明另起整行。这套从全貌到特征、再回看辨认依据的顺序是本项目的文章设计。
+**手机上的排法**　题名、主图和图注共用左边线，读者先定位对象。主标题与图注分别用 24px 和 13px，扫读时一眼就能分清题名与说明。章首短粗线接长细线，提醒读者接下来要看另一项特征。手机上舍去海报的通栏网格线、多栏拼贴与图文叠压，纵向逐条展开。短特征与实例左右对读，长说明另起整行。
 
 **使用边界**　适合一篇讲清一种设计风格、一件产品或一个概念。多个等权对象供读者选看时用[主题图鉴](theme-topic-atlas.md)，逐个查询术语时用[北欧几何词典](theme-form-lexicon.md)，按同一幅图的位置看细节时用[一图细读](theme-close-reading.md)。以上说明留在选型环节，正文只保留原稿已有的内容与出处。
 
 ## 1. 设计变量速查表
 
-默认复用北欧钴黄。取色来自家具海报里的钴蓝墙、明黄灯与红绿几何块。屏幕上用钴蓝画章线，明黄标出实例，红色标在引文左侧，森绿托住反白字。想贴近《瑞士风格》（参考图 5）的黑白摄影和朱红标记，可选[铅黑朱红](palette-library.md#平面设计配色)。换色保留图文对齐、字级和特征与实例的对应关系。
+默认复用北欧钴黄。屏幕上用钴蓝画章线，明黄标出实例，红色标在引文左侧，森绿托住反白字。想搭配黑白摄影和朱红标记，可选[铅黑朱红](palette-library.md#平面设计配色)。换色保留图文对齐、字级和特征与实例的对应关系。
 
 | 项目 | 值 | 配色字段 |
 | --- | --- | --- |

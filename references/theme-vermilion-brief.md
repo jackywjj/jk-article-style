@@ -2,7 +2,7 @@
 
 摘要直入，左轴对齐，按优先级铺开独立条目。适用于资讯简报、政策条目、活动笔记。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-vermilion-brief.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-vermilion-brief)
 
 ## 1. 设计变量速查表
 

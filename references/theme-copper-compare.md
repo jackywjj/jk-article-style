@@ -2,7 +2,7 @@
 
 从同一维度读两个方案，最后按适用情境作选择。适用于工具选型、方案评估、前后对照。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-copper-compare.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-copper-compare)
 
 ## 1. 设计变量速查表
 

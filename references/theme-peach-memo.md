@@ -2,7 +2,7 @@
 
 以时间盒、行动便签、勾选和复盘收拢短任务。适用于读书计划、个人周记、练习记录。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-peach-memo.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-peach-memo)
 
 ## 1. 设计变量速查表
 

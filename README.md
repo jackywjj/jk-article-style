@@ -1,66 +1,31 @@
-# JK 文章排版
+# Jacky 排版工坊 · v1.0.2
 
-把已有中文文章排成微信公众号正文、离线预览或一键复制页。可分别指定[版式](references/theme-index.md)和[配色](references/palette-library.md)，省略配色时使用该版式原来的默认搭配。
+把写好的中文文章排成微信公众号正文。23 套版式和 45 款配色可分别选择，也可以用同一篇稿子比较两种效果。
 
-## 看演示
+[使用指南](references/first-run.md) · [版式一览](references/theme-index.md) · [配色库](references/palette-library.md) · [更新记录](CHANGELOG.md)
 
-- [样张画廊](article-style-demo/index.html)汇总所有主题，可按风格分组或搜索，查看配色和手机样张。
-- [统一预览](article-style-demo/all-theme-preview.html)可用同一篇文章查看各主题排版、并排同步滚动，并对照组件和属性。
-- [版式与配色试配](article-style-demo/layout-palette-mixer/index.html)用同一篇文章独立切换 23 套版式和 45 款配色。左栏展示原配，右栏展示当前试配，可复制当前搭配的配图建议。
-- [瑞士风格排版](article-style-demo/all-theme-preview.html#theme-subject-dossier)用一幅主图和逐条对应的实例讲清一个对象。[组件说明](references/theme-subject-dossier.md)记录理论来源和手机上的排法。[11 款平面设计配色](references/palette-library.md#平面设计配色)可与全部版式搭配。
-- [附件配色样张](article-style-demo/attachment-palette-demos/index.html)展示已入库的七款附件配色与对应参照。
-- [地域美学图册](article-style-demo/regional-studies/index.html)比较日式留白册页、中式花窗展签、北欧几何词典、地中海拱窗路书与十款地域配色。切换版式或配色后，可查看设计取材并复制配图建议。
-- [首屏实测](article-style-demo/opening-test/index.html)和[首屏留白对照](article-style-demo/opening-spacing/index.html)用于比较不同开头和留白处理。
-- [长标题与深色模式对照](article-style-demo/layout-quality/index.html)用同一篇文章检查标题断行、图注和关键词在深底上的可读性。
+## 第一次用
 
-在浏览器直接打开画廊即可查看。也可以在项目根目录启动本地静态服务，再访问 [本地演示](http://127.0.0.1:8000/)。
+选择「Jacky 排版工坊」（Jacky's Design Workshop），附上 Markdown 或纯文本原稿。有图片时，一起提供原图和图注。下面这段话可以连同原稿一起发送。
 
-```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory article-style-demo
-```
+> 用瑞士平面风排这篇文章，配铅黑朱红。保留原文、图片和图注，给我手机预览和一键复制页。配图建议单独列出。
 
-## 使用主题
+拿不准用哪套时，试试「根据这篇文章的读者推荐两套版式，用同一份原稿给我做对照」。只说版式就会使用默认配色。
 
-1. 从 [主题索引](references/theme-index.md)选版式，按需从[配色库](references/palette-library.md)选颜色。例如「用主题图鉴排，配薄荷青柠」。只说「用主题图鉴」时采用晴空柠檬。
-2. 按 [Skill 说明](SKILL.md)套用组件，保留原文和图文顺序。交付前校验内联正文，并核对正文完整性以及桌面和手机宽度。
-3. 需要手动粘贴时，将正文片段生成离线复制页。生成时会再次验收正文。
+打开生成的复制页，点「复制公众号正文」，粘贴到公众号编辑器。用手机看一次标题、图片、图注和深色模式下的文字，再决定是否发布。
 
-```sh
-python3 scripts/validate_gzh_html.py 正文.html
-python3 scripts/build_copy_page.py 正文.html 复制页.html --title 文章名
-```
+## 先看样稿
 
-## 把风格交给配图流程
+如收到 ZIP，请先完整解压，再用浏览器打开下列页面。示例使用内置文章和轻量图片。给自己的文章排版时，请将原稿发给技能。
 
-选定版式和配色后，Skill 在正文外提供简短的配图建议。自动化流程可直接读取以下命令的 JSON 输出。版式和配色可传中文名或 ID，省略配色时沿用版式默认值或别名指定的颜色。
-
-```sh
-python3 scripts/illustration_brief.py --layout 北欧几何词典 --palette 莓红靛青
-python3 scripts/illustration_brief.py --layout 雾蓝图记
-```
-
-将文章主体与 `style`、`colors` 一起传给配图流程。封面取 `cover`，文内图取 `inline`。颜色分别用于背景、主体、辅助面和点睛。命令只输出建议，不调用生图服务。
-
-## 维护主题与配色
-
-按[新主题与配色工作流](docs/新主题与配色工作流.md)完成结构、同文试排、确认及登记。从仓库根目录运行以下检查。
-
-```sh
-python3 scripts/build_palette_mixer.py
-python3 scripts/check_theme_library.py
-python3 -m unittest discover -s tests -v
-```
-
-## 项目内容
-
-| 路径 | 内容 |
+| 想看什么 | 打开页面 |
 | --- | --- |
-| [SKILL.md](SKILL.md) | 选主题、排正文和交付规则 |
-| [references/](references/) | 主题索引、组件库、配色和文章配方 |
-| [docs/](docs/) | 文章排版与主题配色规范 |
-| [assets/](assets/) | Skill 使用的正文骨架和复制页模板 |
-| [scripts/](scripts/) | 正文校验、主题库检查、试配页重建和离线复制页生成 |
-| [tests/](tests/) | 校验与复制流程的回归测试和样例 |
-| [article-style-demo/](article-style-demo/) | 可直接打开的静态演示、样稿和演示图片 |
+| 按文章类型找版式 | [样张画廊](references/preview-gallery.html) |
+| 并排读同一篇样文 | [完整样文与对照](references/all-theme-preview.html) |
+| 试配颜色、复制配图建议 | [版式与配色试配](references/layout-palette-mixer.html) |
+| 查看手机断行、段距与明暗对比 | [长标题与深色对照](references/layout-quality.html) |
+| 试用复制按钮 | [叶光图记复制页](references/leaflight-photo-notes-copy.html) |
 
-上述项目文件和演示资源纳入版本管理。本机配置、知识库、缓存、凭据及临时输出由 [Git 忽略规则](.gitignore)排除。许可证见 [LICENSE](LICENSE)。
+浏览器可直接查看离线示例。正文校验、配图建议和复制页生成使用 Python 3.9+ 标准库，自动检查手机宽度下的显示效果另需 Playwright 与 Chromium。技能仅生成本地文件，不会自动发布。
+
+[作者](references/author.md) · [MIT 许可证](LICENSE)

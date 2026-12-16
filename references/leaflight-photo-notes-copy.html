@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叶光图记 · 公众号正文复制</title>
+  <style>
+    body {
+      margin: 0;
+      background: #fff;
+      color: #25342a;
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    .toolbar {
+      box-sizing: border-box;
+      width: min(100%, 677px);
+      margin: 0 auto;
+      padding: 20px;
+      border-bottom: 1px solid #d0dfce;
+      background: #f7fbee;
+    }
+    .toolbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar-row strong { color: #054204; }
+    button {
+      padding: 8px 14px;
+      border: 1px solid #054204;
+      border-radius: 5px;
+      background: #054204;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:focus-visible {
+      outline: 2px solid #1d6517;
+      outline-offset: 3px;
+    }
+    #copy-status { margin: 7px 0 0; }
+    #copy-status:empty { margin: 0; }
+  </style>
+</head>
+<body>
+  <header class="toolbar" aria-label="正文复制">
+    <div class="toolbar-row">
+      <strong>叶光图记</strong>
+      <button type="button" id="copy-button">复制公众号正文</button>
+    </div>
+    <p id="copy-status" role="status"></p>
+  </header>
+  <main id="copy-target">
+<section lang="zh-CN" style="width:100%;max-width:677px;box-sizing:border-box;margin:0 auto;padding:22px 20px 28px;background-color:#FFFFFF;color:#25342A;font-family:-apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;font-size:17px;line-height:1.9;letter-spacing:0.5px;overflow-wrap:break-word;">
+
+  <section style="margin:0 0 27px;">
+    <span leaf=""><img src="data:image/png;base64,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" width="800" height="595" alt="从下方仰看一片被阳光照亮的绿叶，蓝天衬出叶缘" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:2px;"></span>
+    <p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:#1D6517;text-align:center;"><span leaf="">仰看 · 蓝天衬出叶片的弧线</span></p>
+  </section>
+
+
+  <section style="margin:0 0 35px;padding:16px 10px 21px;border-bottom:1px solid #D0DFCE;text-align:center;">
+    <p style="margin:0 0 10px;font-size:13px;line-height:1.55;color:#1D6517;font-weight:650;letter-spacing:0.10em;"><span leaf="">自然观察</span></p>
+    <h1 style="margin:0 0 9px;color:#054204;font-size:24px;line-height:1.45;font-weight:700;letter-spacing:0.08em;"><span leaf="">从一片叶子的背面看光</span></h1>
+    <p style="margin:0;font-size:17px;line-height:1.9;"><span leaf="">从叶缘的亮，到叶柄的暗。</span></p>
+    <section style="width:27px;height:3px;margin:14px auto 0;border-left:13px solid #C0DE7B;background-color:#79B425;font-size:0;line-height:0;"><span leaf=""><br></span></section>
+  </section>
+
+
+  <section style="margin:0 0 24px;">
+    <h2 style="margin:0 0 8px;color:#054204;font-size:20px;line-height:1.5;font-weight:700;"><span leaf="">叶缘先亮起来</span></h2>
+    <p style="margin:0;font-size:17px;line-height:1.9;"><span leaf="">抬头时，最先看见的是</span><span leaf="" style="background-color:#E5F1C8;color:#25342A;font-weight:700;padding:1px 4px;border-radius:2px;">一圈透亮的叶缘</span><span leaf="">。视线沿着边缘往里走，细脉逐渐清晰，几道粗脉一路收向叶柄。</span></p>
+  </section>
+
+
+  <section style="margin:0 0 30px;">
+    <span leaf=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAAChCAMAAADdq9UvAAADAFBMVEXW59hDXlV7m4P53YoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACuab9rAAACW0lEQVR42u3aC07rQBBE0Xaz/z0jRIQgxPFvpqdqfO8Kqs+LA3o4goiIiIiIiIiIiIiIiIiIiIiIiIiIiIhm6eM7ICqUsS5khrrOGekiZqjrnJEGejJnpKuckQZ6MmekgQaazjgjDTTQBDTQQAMNNL9HE9BA8793BDR/YSH+Zgg073UQbyrx7h3N/TZp8n50CfNXPDAlzFiXKUNdxwx1GfMs1mnA7E+tdEVuxc+cEmZTarFDcncz/MAZdkkeagrlAafk8aZALj4mTzaJctU1eaFZkAvOyYvNo9zzoGzSPMidDspUXTb2msYnqe4SQG55lOgsIeUWR6XwJ0AI+epZuh8AReXTh6n+8wsjn7lM+lFTVj50mfKDZqC89y7h58wCeedV6t9pBsp7TtL+SvNA3j5I/kvNRHnjnDT4XrNAfn+LwQNno/zmEotHzgV59Y50eepclF8f4fJx8EF+eYLPB8JI+f8BTh8JH+Tn+VZjrZT/bDeb64T8e7ndYCvln91ptzndGrF5yRtWzbw8AroA+ZbWMUj5dtYxDPlm1jES+U7YMRrZwHqRhl4Op0jcbl1oIOtZt14XOsoq1n3mhRLycOuO+0IMeZR1932hh1xsXTQwJJGLsCv3hSxyV+v6gSGt3MN60MIQR25pPXRh6CM3sBaYGBbIF6xVNoYL8nFrrY1hhLzbWnFkmClvYctuDD/kFWvxkWGJ/HSGw8pwRbZqBRqYDgXIA6DhKICGogAahgJoCIAGmoAGGmgCGmgCGmigCWigCWiggSaggSaggQaagAaagAYaaAIaaDrUJ5avpnVpFlTxAAAAAElFTkSuQmCC" width="500" height="224" alt="透光的叶面局部，细脉在黄绿的叶肉上分叉" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:2px;"></span>
+    <p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:#1D6517;text-align:center;"><span leaf="">近看 · 细脉在亮处一层层分开</span></p>
+  </section>
+
+
+  <section style="margin:0 0 34px;padding:15px 16px;background-color:#E4F1F5;border-left:3px solid #55A6C3;border-radius:2px;text-align:center;">
+    <p style="margin:0 0 4px;font-size:13px;line-height:1.55;color:#1D6517;font-weight:650;letter-spacing:0.08em;"><span leaf="">图间手记</span></p>
+    <p style="margin:0;color:#054204;font-size:17px;line-height:1.9;"><span leaf="">“顺着叶脉往下看，光也有了方向。”</span></p>
+  </section>
+
+
+  <section style="margin:0 0 25px;">
+    <h2 style="margin:0 0 8px;color:#054204;font-size:20px;line-height:1.5;font-weight:700;"><span leaf="">叶脉收向同一个地方</span></h2>
+    <p style="margin:0 0 16px;font-size:17px;line-height:1.9;"><span leaf="">到了叶柄附近，</span><span leaf="" style="font-weight:700;">几道深绿的粗脉</span><span leaf="">在这里汇合。叶片下方露出一角蓝天，刚好能看清它弯下去的轮廓。</span></p>
+    <span leaf=""><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAWgAAACZCAMAAAA1glDvAAADAFBMVEXW59hDXlV7m4P53YoAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACuab9rAAACQElEQVR42u3aUW7DMAwEUZq9/52LovlogzixZZnalWZOQL7KQlA7goiIiIiIiIiIiIiIiIiIiIiIiIiIaOW+fgOiQhnrQmao65yRrnJGusoZ6SpnpKuckQZ6MmekgQaaWpyRBhpoAhpooIEGmt/RBDTQ/PeOgOYNC/HOkLfgfNdBfKnEt3c0+dekyZ+whPknGCqUE+s6ZqjLmOexTnXlGajF9si3cRVWKLtSy22SB5sAeeQqeaI5lEfskqebArl6mWxqEuS6dbK9aZTvXycvNg3yvQtlyo42ZpdbFtKdbOAq/VeSHUxAueNOqXwGFJC7LCV9BHSQr24lfAIElZv30j0AssgNe4k/a7rI5xbTftTklY9ulfK3mjbysZ30bzV55CMLyV9qFsqf1rG41wyQP+zicbM5IL/dJF0uNwfl3TVsnjoP5L0lnB48C+TXG6TTo+eB/GJ+s0Phovw8vNuxcEH+P7rdwD7If+e2GznNGjH1lgtWrbw9Wg96APKS2DEIeTnrGIe8lnUMRV7IOkYjr4IdCsji1psq9NaeGnG/yUIHWcm6/2ghhSyAfddkIYc8zPre0UIRudi6ZLYQRa6xLhwudJFvxS4fLsSV+1sPmi7kkbtZj50uHJCvWiuMFybIjdg644UR8hlrufnCC/mAteiAYYe8by09YTgiP6+yGZyGcEW26R00Ov2xA+SaAuRiaCgKoGEogIYAaKAJaKCBJqCBJqCBBpqABpqABhpoAhpoAhpooAlooAlooIEmoGfpG90Ynd78PBkRAAAAAElFTkSuQmCC" width="490" height="208" alt="深绿的几道叶脉在叶柄处汇合，下方露出一角蓝天" style="display:block;max-width:100%;height:auto;margin:0 auto;border-radius:2px;"></span>
+    <p style="margin:7px 0 0;font-size:13px;line-height:1.6;color:#1D6517;text-align:center;"><span leaf="">回望 · 深绿聚在叶柄，天蓝从画面下方透出</span></p>
+  </section>
+</section>
+  </main>
+  <script>
+    const article = document.getElementById("copy-target").firstElementChild;
+    const button = document.getElementById("copy-button");
+    const copyStatus = document.getElementById("copy-status");
+
+    function copyFromSelection(html, text) {
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNode(article);
+      selection.removeAllRanges();
+      selection.addRange(range);
+
+      function writeFormats(event) {
+        if (!event.clipboardData) return;
+        event.clipboardData.setData("text/html", html);
+        event.clipboardData.setData("text/plain", text);
+        event.preventDefault();
+      }
+
+      document.addEventListener("copy", writeFormats);
+      let copied = false;
+      try {
+        copied = document.execCommand("copy");
+      } catch {
+        // Keep the article selected for manual copy.
+      } finally {
+        document.removeEventListener("copy", writeFormats);
+      }
+      if (copied) selection.removeAllRanges();
+      return copied;
+    }
+
+    button.addEventListener("click", async () => {
+      const html = article.outerHTML;
+      const text = article.innerText;
+      let copied = false;
+      if (navigator.clipboard?.write && typeof ClipboardItem !== "undefined") {
+        try {
+          await navigator.clipboard.write([new ClipboardItem({
+            "text/html": new Blob([html], { type: "text/html" }),
+            "text/plain": new Blob([text], { type: "text/plain" })
+          })]);
+          copied = true;
+        } catch {
+          copied = copyFromSelection(html, text);
+        }
+      } else {
+        copied = copyFromSelection(html, text);
+      }
+      copyStatus.textContent = copied
+        ? "已复制正文，可粘贴到公众号编辑器。"
+        : "已选中正文，请按 ⌘C 或 Ctrl+C 复制。";
+    });
+  </script>
+</body>
+</html>

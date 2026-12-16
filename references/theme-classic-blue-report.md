@@ -2,7 +2,7 @@
 
 由结论、对照证据和统计口径贯穿的数据报告。适用于数据复盘、横向测评、行业观察。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-classic-blue-report.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-classic-blue-report)
 
 ## 1. 设计变量速查表
 

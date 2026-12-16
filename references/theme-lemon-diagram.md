@@ -2,7 +2,7 @@
 
 用定义、静态图解和实例讲清一个概念的作用机制。适用于原理科普、方法框架、课堂讲义。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-lemon-diagram.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-lemon-diagram)
 
 ## 1. 设计变量速查表
 

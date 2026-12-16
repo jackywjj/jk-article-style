@@ -18,7 +18,7 @@ def main():
     if args.article.resolve() == args.output.resolve():
         parser.error("正文与复制页需要分别保存。")
 
-    template = Path(__file__).resolve().parents[1] / "assets" / "wechat-copy.template.html"
+    template = Path(__file__).resolve().parents[1] / "templates" / "wechat-copy.template.html"
     try:
         source = args.article.read_text(encoding="utf-8-sig")
         shell = template.read_text(encoding="utf-8")

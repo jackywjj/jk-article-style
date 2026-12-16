@@ -2,7 +2,7 @@
 
 以原文、训释、旁批与出处组织文本细读。适用于诗文导读、展品题记、文献释读。
 
-[查看全部 48 个样张](../article-style-demo/theme-previews/theme-ink-annotations.html)
+[查看全部 48 个样张](all-theme-preview.html?view=full#theme-ink-annotations)
 
 ## 1. 设计变量速查表
 

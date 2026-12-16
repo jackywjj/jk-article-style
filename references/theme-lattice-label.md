@@ -1,8 +1,10 @@
 # 中式花窗展签 · 青瓷印朱
 
+**风格来源与特点**　借中式花窗的双线边框和篆刻方印，把作品编号、题名与图注居中排齐。
+
 先看展名和编号，再沿框线找到图版、著录和解说。篇末按编号查回原图。
 
-版式 `theme-lattice-label` · 默认配色 `celadon-seal` · [完整组件样张](../article-style-demo/theme-previews/theme-lattice-label.html) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+版式 `theme-lattice-label` · 默认配色 `celadon-seal` · [完整组件样张](all-theme-preview.html?view=full#theme-lattice-label) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 

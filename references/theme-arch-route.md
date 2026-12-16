@@ -1,8 +1,10 @@
 # 地中海拱窗路书 · 海湾柠黄
 
+**风格来源与特点**　借地中海海岸的拱门与陶砖花纹，用拱形图版框景，圆点串起各站。
+
 按行程顺序找地点和时间，透过拱窗看沿途细节，最后把路线收成一张清单。
 
-版式 `theme-arch-route` · 默认配色 `seaside-lemon` · [完整组件样张](../article-style-demo/theme-previews/theme-arch-route.html) · [版式与配色试配](../article-style-demo/layout-palette-mixer/index.html)
+版式 `theme-arch-route` · 默认配色 `seaside-lemon` · [完整组件样张](all-theme-preview.html?view=full#theme-arch-route) · [版式与配色试配](layout-palette-mixer.html)
 
 ## 1. 设计变量速查表
 
